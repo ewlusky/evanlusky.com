@@ -95,6 +95,7 @@ a { color: var(--link); text-underline-offset: 2px; }
 .vibe .kind { color: var(--kind); }
 .vibe p { margin: 0; font-size: 0.93rem; }
 .vibe audio { width: 100%; height: 2.4rem; }
+.vibe video { width: 100%; aspect-ratio: 16 / 9; border-radius: 6px; background: #000; }
 .btns { display: grid; grid-template-columns: 1fr 1fr; gap: 0.45rem; }
 .btns .go { min-height: 2.9rem; padding: 0.3rem 0.6rem; font-size: 0.95rem; flex-direction: column; gap: 0.1rem; }
 .btns .go small { display: block; font: 600 0.6rem/1.1 var(--mono); letter-spacing: 0.06em; opacity: 0.8; }
@@ -172,12 +173,13 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--link); outline-
 <p class="meta">Source: <a href="https://github.com/ewlusky/pikovibe">ewlusky/pikovibe</a></p>
 </li>
 <li class="vibe" data-kind="drums" data-id="pikovibe-next">
-<p class="legend"><span class="kind">Newer build &middot; not tried by ear</span><span>v<span data-v="pikovibe-next.version">1.0</span></span></p>
-<h3>PIKOVIBE 1.0</h3>
-<p>The contest build. Everything in 0.9, plus a tape loop for your guitar or mic (a loop pedal with layers and undo), 16 punch-in effects, and slices cut on the hits.</p>
+<p class="legend"><span class="kind">Newer build &middot; not tried by ear</span><span>v<span data-v="pikovibe-next.version">1.1</span></span></p>
+<h3>PIKOVIBE 1.1</h3>
+<p>The contest build. Everything in 0.9, plus a tape loop for your guitar or mic that is always listening (GRAB keeps the bars you just played), 16 punch-in effects, slices cut on the hits, and a big stage view in the Playground.</p>
+<video controls preload="none" playsinline poster="pikovibe-next/poster.jpg" src="pikovibe-next/demo.mp4" aria-label="PIKOVIBE 1.1 demo video, 55 seconds"></video>
 <div class="btns">
-<a class="go solid" href="pikovibe-next/pikovibe.wasm" download="pikovibe-1.0.wasm" data-file="pikovibe.wasm"><span>.wasm</span><small>Playground &middot; <span data-v="pikovibe-next.wasm">511 KB</span></small></a>
-<a class="go" href="pikovibe-next/pikovibe.zip" download="pikovibe-1.0.zip" data-file="pikovibe.zip"><span>.zip</span><small>App &middot; <span data-v="pikovibe-next.zip">219 KB</span></small></a>
+<a class="go solid" href="pikovibe-next/pikovibe.wasm" download="pikovibe-1.1.wasm" data-file="pikovibe.wasm"><span>.wasm</span><small>Playground &middot; <span data-v="pikovibe-next.wasm">590 KB</span></small></a>
+<a class="go" href="pikovibe-next/pikovibe.zip" download="pikovibe-1.1.zip" data-file="pikovibe.zip"><span>.zip</span><small>App &middot; <span data-v="pikovibe-next.zip">250 KB</span></small></a>
 </div>
 <details class="keys">
 <summary>On the FM-1</summary>
@@ -187,12 +189,13 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--link); outline-
 <dt>GLO + EDIT&hellip;SEQ</dt><dd>F1&ndash;F6.</dd>
 <dt>KNOB 1&ndash;4</dt><dd>The four values on the page.</dd>
 <dt>REC</dt><dd>The tape loop: record, play, overdub. The first loop sets the tempo.</dd>
+<dt>SEL on Tape</dt><dd>GRAB: keep the bars you just played as a loop or a layer.</dd>
 <dt>PLAY / SAVE + PLAY</dt><dd>Play / stop.</dd>
 </dl>
 <p>The FM-1's screen shows the knobs. For PIKOVIBE's own picture, press SEQ twice for Setup and turn KNOB 2 to PICTURE.</p>
 </details>
-<p class="caution">The tape needs an audio input: let the Playground use your microphone or audio interface.</p>
-<p class="meta">Same firmware id as 0.9, so loading one replaces the other. Source: the 1.0 pull request in <a href="https://github.com/ewlusky/pikovibe/pulls">ewlusky/pikovibe</a></p>
+<p class="caution">The tape needs an audio input: let the Playground use your microphone or audio interface. The Playground opens on the stage view; Esc shows the device.</p>
+<p class="meta">Same firmware id as 0.9, so loading one replaces the other. Source: the pull request in <a href="https://github.com/ewlusky/pikovibe/pulls">ewlusky/pikovibe</a></p>
 </li>
 <li class="vibe" data-kind="loop" data-id="looptron">
 <p class="legend"><span class="kind">Chiptune loop station</span><span>v<span data-v="looptron.version">1.0</span></span></p>

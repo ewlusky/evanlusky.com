@@ -7,7 +7,8 @@
 // current one: node tools/fm1-vibe.mjs looptron <folder> --slot looptron-next (the page needs a card with
 // data-id="looptron-next"). Without it the slot is the id.
 // <folder> holds <id>.wasm and <id>.zip (what `sh tools/build.sh <id>` leaves in the SDK's build/), and a
-// firmware.json beside them or in <folder>/source/. A demo.mp3 or <id>-demo.mp3 there is copied too.
+// firmware.json beside them or in <folder>/source/. A demo.mp3 / <id>-demo.mp3 and demo.mp4 / <id>-demo.mp4 there
+// are copied too.
 // The files land in public/fm1/vibes/<id>/ and public/fm1/vibes/vibes.json gets the new version, date and sizes,
 // which the page reads. Then commit and push as usual.
 import { copyFileSync, existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
@@ -46,6 +47,8 @@ copyFileSync(wasm, join(out, id + '.wasm'));
 copyFileSync(zip, join(out, id + '.zip'));
 const demo = [join(src, 'demo.mp3'), join(src, id + '-demo.mp3')].find(existsSync);
 if (demo) copyFileSync(demo, join(out, 'demo.mp3'));
+const video = [join(src, 'demo.mp4'), join(src, id + '-demo.mp4')].find(existsSync);
+if (video) copyFileSync(video, join(out, 'demo.mp4'));
 
 let manifest = { vibes: {} };
 try { manifest = JSON.parse(readFileSync(manifestPath, 'utf8')); } catch { /* first one */ }
@@ -58,7 +61,7 @@ manifest.vibes[slot] = {
   zipBytes: statSync(join(out, id + '.zip')).size,
 };
 writeFileSync(manifestPath, JSON.stringify(manifest, null, 2) + '\n');
-console.log(`${manifest.vibes[slot].name} ${manifest.vibes[slot].version} → public/fm1/vibes/${slot}/` + (demo ? ' (with demo.mp3)' : ''));
+console.log(`${manifest.vibes[slot].name} ${manifest.vibes[slot].version} → public/fm1/vibes/${slot}/` + (demo ? ' (with demo.mp3)' : '') + (video ? ' (with demo.mp4: give the card a <video>)' : ''));
 
 // the page also carries the numbers as plain text (seen before its script runs, or without it): keep them in step
 const pagePath = join(root, 'public', 'fm1', 'vibes', 'index.html');
