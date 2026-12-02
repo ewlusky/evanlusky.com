@@ -33,7 +33,7 @@ const need = (name) => {
 };
 const wasm = need(id + '.wasm');
 const zip = need(id + '.zip');
-const fwPath = [join(src, 'firmware.json'), join(src, 'source', 'firmware.json'), join(src, id, 'firmware.json')].find(existsSync);
+const fwPath = [join(src, 'firmware.json'), join(src, 'source', 'firmware.json'), join(src, id, 'firmware.json'), join(src, 'source', id, 'firmware.json')].find(existsSync);
 if (!fwPath) { console.error('no firmware.json in ' + src + ' or ' + join(src, 'source')); process.exit(1); }
 const fw = JSON.parse(readFileSync(fwPath, 'utf8'));
 
