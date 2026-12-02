@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>FM-1 Shortlist</title>
+<style>
+/* Layout: one column of rows. Each row is a firmware with its Install key on the right.
+   Legends are small mono capitals, like the printing on a synth panel; the keys are the
+   flat teal of a DX7's membrane buttons. */
+:root {
+  --bg: #1c1917; --panel: #26211e; --line: #3b332e; --fg: #f1e9df; --muted: #a89c8f;
+  --key: #4fb8ae; --key-ink: #0e2a28; --key-edge: #3a968d; --key-press: #429f96;
+  --mark: #e58aa6; --link: #b9a9e3; --warn: #e8b35a;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --bg: #ece8e3; --panel: #f8f5f1; --line: #d2cac1; --fg: #231e1b; --muted: #675d55;
+    --key: #1f7f78; --key-ink: #ffffff; --key-edge: #176058; --key-press: #1a6c65;
+    --mark: #b03c66; --link: #5943a6; --warn: #8a5a00;
+    color-scheme: light;
+  }
+}
+:root[data-theme="light"] {
+  --bg: #ece8e3; --panel: #f8f5f1; --line: #d2cac1; --fg: #231e1b; --muted: #675d55;
+  --key: #1f7f78; --key-ink: #ffffff; --key-edge: #176058; --key-press: #1a6c65;
+  --mark: #b03c66; --link: #5943a6; --warn: #8a5a00;
+  color-scheme: light;
+}
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.45 var(--sans); }
+.wrap {
+  max-width: 40rem; margin: 0 auto; padding-block: 1.5rem 3rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.legend {
+  font: 600 0.7rem/1.2 var(--mono); letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--muted); margin: 0;
+}
+header .legend { color: var(--key); margin-bottom: 0.6rem; }
+h1 { font-size: 1.9rem; line-height: 1.1; letter-spacing: -0.01em; margin: 0 0 0.5rem; text-wrap: balance; }
+.lede { margin: 0; color: var(--muted); max-width: 34rem; }
+.how {
+  margin-top: 1.5rem; padding: 1rem 1.1rem; background: var(--panel);
+  border: 1px solid var(--line); border-radius: 10px;
+}
+.how ol { margin: 0.7rem 0 0; padding-left: 1.3rem; display: flex; flex-direction: column; gap: 0.45rem; }
+.how .note { margin: 0.8rem 0 0; font-size: 0.9rem; color: var(--warn); }
+.group { margin-top: 2rem; }
+.group-head {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline;
+  gap: 0.3rem 1rem; padding-bottom: 0.6rem; border-bottom: 1px solid var(--line);
+}
+.group-head h2 { font: inherit; letter-spacing: inherit; margin: 0; }
+.group-note { margin: 0.6rem 0 0; font-size: 0.85rem; color: var(--muted); }
+.list { list-style: none; margin: 0; padding: 0; }
+.row { display: flex; align-items: center; gap: 1rem; padding: 0.95rem 0; border-bottom: 1px solid var(--line); }
+.what { flex: 1 1 auto; min-width: 0; }
+.what .legend { display: flex; flex-wrap: wrap; gap: 0.25rem 0.7rem; margin-bottom: 0.3rem; }
+.stick { color: var(--mark); }
+.row h3 { font-size: 1.12rem; line-height: 1.2; margin: 0; overflow-wrap: anywhere; }
+.desc { margin: 0.2rem 0 0; font-size: 0.95rem; }
+.meta { margin: 0.3rem 0 0; font-size: 0.85rem; color: var(--muted); }
+.caution { margin: 0.35rem 0 0; font-size: 0.85rem; color: var(--warn); }
+a { color: var(--link); text-underline-offset: 2px; }
+.go {
+  flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center;
+  min-width: 5.6rem; min-height: 2.9rem; padding: 0 1rem; border-radius: 8px;
+  background: var(--key); color: var(--key-ink); font-weight: 700; font-size: 1rem;
+  text-decoration: none; box-shadow: inset 0 -3px 0 var(--key-edge);
+}
+.go:active { background: var(--key-press); box-shadow: none; }
+.go.other { background: transparent; color: var(--key); border: 2px solid var(--key); box-shadow: none; }
+a:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; border-radius: 4px; }
+.foot { margin-top: 2rem; display: flex; flex-direction: column; gap: 0.7rem; font-size: 0.85rem; color: var(--muted); }
+.foot p { margin: 0; }
+.exits { display: flex; flex-wrap: wrap; gap: 0.4rem 1.3rem; font-weight: 600; font-size: 0.95rem; }
+:root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<p class="legend">M-VAVE FM-1</p>
+<h1>FM-1 Shortlist</h1>
+<p class="lede">19 firmwares. Install opens that firmware's card on The Firmware Hub, and the Install button there writes it to the FM-1.</p>
+</header>
+
+<section class="how" aria-labelledby="how-title">
+<h2 class="legend" id="how-title">Installing</h2>
+<ol>
+<li>On an iPhone, open this page in the Web MIDI Browser app. Safari and Chrome there have no Web MIDI. On a computer, use Chrome or Edge.</li>
+<li>Plug the FM-1 in with a USB-C data cable and switch it on.</li>
+<li>Tap Install here, then Install on the Hub's card. Allow MIDI if it asks.</li>
+<li>Give it about a minute, and leave the cable in while it says Writing.</li>
+</ol>
+<p class="note">A new firmware may not read what the last one saved. Back up first if you want to keep it.</p>
+</section>
+
+<section class="group" aria-labelledby="hub-title">
+<div class="group-head legend">
+<h2 id="hub-title">On The Firmware Hub</h2>
+<span>17 firmwares</span>
+</div>
+<ul class="list">
+<li class="row"><div class="what"><p class="legend"><span>Synth</span><span class="stick">On the stick &middot; 0.4.0</span></p><h3>h1</h3><p class="desc">Sixteen instruments with a looper, sequencer and arp.</p><p class="meta">by <a href="https://github.com/jakehandy/h1">Jake Handy</a> &middot; <a href="https://jakehandy.com/h1#hotkeys">Cheat sheet</a></p></div><a class="go" href="https://thefirmwarehub.com/#fw-h1" aria-label="Install h1 from The Firmware Hub">Install</a></li>
+<li class="row"><div class="what"><p class="legend"><span>Groovebox</span><span class="stick">On the stick &middot; 3.0</span></p><h3>GR!MM</h3><p class="desc">Dark ambient and dungeon synth on four tracks.</p><p class="meta">by <a href="https://github.com/GRiMMBIENT/grimm">GR!MM</a> &middot; <a href="https://grimmbient.github.io/grimm/GRIMM-V3.0-manual.pdf">Cheat sheet</a></p></div><a class="go" href="https://thefirmwarehub.com/#fw-grimm" aria-label="Install GR!MM from The Firmware Hub">Install</a></li>
+<li class="row"><div class="what"><p class="legend"><span>Synth</span><span class="stick">On the stick &middot; 0.4</span></p><h3>Niagara Drift</h3><p class="desc">Two drones you shape, from a soft hum to harsh noise.</p><p class="meta">by <a href="https://github.com/evanyerburgh/niagara-drift">Evan Yerburgh</a> &middot; <a href="https://evanyerburgh.github.io/niagara-drift/cheatsheet/niagara-drift-cheatsheet.pdf">Cheat sheet</a></p></div><a class="go" href="https://thefirmwarehub.com/#fw-niagara" aria-label="Install Niagara Drift from The Firmware Hub">Install</a></li>
+<li class="row"><div class="what"><p class="legend"><span>Drums</span><span class="stick">On the stick &middot; 0.9.109</span></p><h3>LOAF BREAKER</h3><p class="desc">Hardcore kick synth plus a break chopper.</p><p class="meta">by <a href="https://github.com/FLEXOR-R/loaf-breaker">FLEXOR</a> &middot; <a href="https://flexor-r.github.io/loaf-breaker/start/">Cheat sheet</a></p></div><a class="go" href="https://thefirmwarehub.com/#fw-loafbreaker" aria-label="Install LOAF BREAKER from The Firmware Hub">Install</a></li>
+<li class="row"><div class="what"><p class="legend"><span>Groovebox</span><span class="stick">On the stick &middot; 1.2-r080</span></p><h3>SPAMPY</h3><p class="desc">Five-track synthwave groovebox.</p><p class="meta">by <a href="https://github.com/Spampy-Droid/SPAMPY-0.0-r949">Spampy-Droid</a></p></div><a class="go" href="https://thefirmwarehub.com/#fw-spampy" aria-label="Install SPAMPY from The Firmware Hub">Install</a></li>
+<li class="row"><div class="what"><p class="legend"><span>Synth</span><span class="stick">On the stick &middot; 0.5.0</span></p><h3>OFFWORLD</h3><p class="desc">Drone synth in the mood of 80s sci-fi film scores.</p><p class="meta">by <a href="https://github.com/swtdr34mz-afk/OFFWORLD">swtdr34mz</a></p></div><a class="go" href="https://thefirmwarehub.com/#fw-offworld" aria-label="Install OFFWORLD from The Firmware Hub">Install</a></li>
+<li class="row"><div class="what"><p class="legend"><span>Drums</span><span class="stick">On the stick &middot; 1.6</span></p><h3>CHOPPAH</h3><p class="desc">Amen break chopper with performance pads.</p><p class="meta">by <a href="https://github.com/profikid/fm1-break-choppah">Laurens Profittlich</a> &middot; <a href="https://choppah.app/manual/">Cheat sheet</a></p></div><a class="go" href="https://thefirmwarehub.com/#fw-choppah" aria-label="Install CHOPPAH from The Firmware Hub">Install</a></li>
+<li class="row"><div class="what"><p class="legend"><span>Synth</span><span class="stick">On the stick &middot; 1.6.1</span></p><h3>ATEK303</h3><p class="desc">Acid synth that writes its own patterns.</p><p class="meta">by <a href="https://github.com/animatek/FM1-Animatek">Animatek</a> &middot; <a href="https://animatek.github.io/FM1-Animatek/atek303/cheatsheet/">Cheat sheet</a></p></div><a class="go" href="https://thefirmwarehub.com/#fw-atek303" aria-label="Install ATEK303 from The Firmware Hub">Install</a></li>
+<li class="row"><div class="what"><p class="legend"><span>Groovebox</span><span class="stick">On the stick &middot; 1.1.0</span></p><h3>PERF-1</h3><p class="desc">Groovebox that plays itself while you steer.</p><p class="meta">by <a href="https://github.com/deamonSLINKY/PERF-1">deamonSLINKY</a> &middot; <a href="https://deamonslinky.github.io/PERF-1/manual/PERF-1-quick-manual.pdf">Cheat sheet</a></p></div><a class="go" href="https://thefirmwarehub.com/#fw-perf1" aria-label="Install PERF-1 from The Firmware Hub">Install</a></li>
+<li class="row"><div class="what"><p class="legend"><span>Groovebox</span></p><h3>KARMA</h3><p class="desc">Four-track groovebox with a 64-step sequencer.</p><p class="meta">by <a href="https://github.com/eatyourgreensstudio-dotcom/karma-fm1">Ariel Muchnik</a> &middot; <a href="https://eatyourgreensstudio-dotcom.github.io/karma-fm1/emu/cheatsheet.html">Cheat sheet</a></p></div><a class="go" href="https://thefirmwarehub.com/#fw-karma" aria-label="Install KARMA from The Firmware Hub">Install</a></li>
+<li class="row"><div class="what"><p class="legend"><span>Groovebox</span></p><h3>JAMTRACK</h3><p class="desc">Backing band that follows your chords.</p><p class="meta">by <a href="https://github.com/Philip-Bos/jamtrack-fm1">PhilipsKnobs</a> &middot; <a href="https://philip-bos.github.io/jamtrack-fm1/#guide">Cheat sheet</a></p></div><a class="go" href="https://thefirmwarehub.com/#fw-jamtrack" aria-label="Install JAMTRACK from The Firmware Hub">Install</a></li>
+<li class="row"><div class="what"><p class="legend"><span>Synth</span></p><h3>Faded Signal</h3><p class="desc">Hazy, tape-worn synth with a nine-track groovebox.</p><p class="meta">by <a href="https://github.com/aveycole/faded-signal-fm1">A.V. (AveyCole)</a></p></div><a class="go" href="https://thefirmwarehub.com/#fw-fadedsignal" aria-label="Install Faded Signal from The Firmware Hub">Install</a></li>
+<li class="row"><div class="what"><p class="legend"><span>Synth</span></p><h3>FM-1 Chimera Vocal</h3><p class="desc">A singing voice you play, one syllable per key.</p><p class="meta">by <a href="https://github.com/shan-sherif/fm-1-chimera-vocal">Shan-Sherif</a> &middot; <a href="https://shan-sherif.github.io/fm-1-chimera-vocal/manual/">Cheat sheet</a></p></div><a class="go" href="https://thefirmwarehub.com/#fw-fm1chimeravocal" aria-label="Install FM-1 Chimera Vocal from The Firmware Hub">Install</a></li>
+<li class="row"><div class="what"><p class="legend"><span>Groovebox</span></p><h3>SATIE-1</h3><p class="desc">Satie pieces turned into an evolving soundtrack.</p><p class="meta">by <a href="https://github.com/OCKM-STUDIO/SATIE-1">OCKM Studio</a></p></div><a class="go" href="https://thefirmwarehub.com/#fw-satie1" aria-label="Install SATIE-1 from The Firmware Hub">Install</a></li>
+<li class="row"><div class="what"><p class="legend"><span>Groovebox</span></p><h3>FREITAKT</h3><p class="desc">Six tracks with polymeter and parameter locks.</p><p class="meta">by <a href="https://github.com/StripedBear/freitakt">StripedBear</a></p></div><a class="go" href="https://thefirmwarehub.com/#fw-freitakt" aria-label="Install FREITAKT from The Firmware Hub">Install</a></li>
+<li class="row"><div class="what"><p class="legend"><span>Groovebox</span></p><h3>Sillage</h3><p class="desc">Eight-track groovebox with 448 presets.</p><p class="meta">by <a href="https://github.com/lelacnoir-lab/Sillage">T-TAURI</a></p></div><a class="go" href="https://thefirmwarehub.com/#fw-sillage" aria-label="Install Sillage from The Firmware Hub">Install</a></li>
+<li class="row"><div class="what"><p class="legend"><span>Drums</span></p><h3>Elixir</h3><p class="desc">Deep drum synth and sequencer.</p><p class="meta">by <a href="https://github.com/dmajka/elixir">Dan Majka</a> &middot; <a href="https://dmajka.github.io/elixir/cheatsheet.pdf">Cheat sheet</a></p></div><a class="go" href="https://thefirmwarehub.com/#fw-elixir" aria-label="Install Elixir from The Firmware Hub">Install</a></li>
+</ul>
+<p class="group-note">The 9 marked ones are also on the StickS3, at the version shown, loaded 1 Dec 2026. The Hub always installs the newest release, so it may be ahead of the stick.</p>
+</section>
+
+<section class="group" aria-labelledby="other-title">
+<div class="group-head legend">
+<h2 id="other-title">Maker's own installer</h2>
+<span>2 firmwares</span>
+</div>
+<ul class="list">
+<li class="row"><div class="what"><p class="legend"><span>Groovebox</span></p><h3>nullwave</h3><p class="desc">Six channels, each a synth, a drum kit or a sampler.</p><p class="meta">by <a href="https://github.com/nullwave-cc/fm1">nullwave</a> &middot; <a href="https://nullwave.cc/fm1/quick-start">Quick start</a></p><p class="caution">Its page asks for Chrome or Edge. Not tried on a phone.</p></div><a class="go other" href="https://nullwave.cc/fm1/installer/" aria-label="Open the installer for nullwave">Installer</a></li>
+<li class="row"><div class="what"><p class="legend"><span>Sampler</span></p><h3>SAMPLA</h3><p class="desc">Sampler: record over USB, slice and sequence.</p><p class="meta">by <a href="https://danzaimusic.com/firmware/">DanZai</a></p><p class="caution">Computer only. Its maker says phones will not work.</p></div><a class="go other" href="https://danzaimusic.com/firmware/sampla/" aria-label="Open the installer for SAMPLA">Installer</a></li>
+</ul>
+</section>
+
+<footer class="foot">
+<p class="exits"><a href="https://thefirmwarehub.com/#official">Back to the official firmware</a><a href="https://thefirmwarehub.com/tools/rescue/">Rescue a stuck FM-1</a></p>
+<p>Firmware list: <a href="https://thefirmwarehub.com/">The Firmware Hub, thefirmwarehub.com</a>, used under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. This page is a selection from it with the descriptions rewritten. Each firmware belongs to its maker, linked on its row.</p>
+<p>Links checked 1 Dec 2026.</p>
+</footer>
+</div>
+</body>
+</html>
