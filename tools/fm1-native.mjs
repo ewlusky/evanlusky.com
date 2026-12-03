@@ -16,7 +16,7 @@ const ni = args.indexOf('--name');
 const givenName = ni >= 0 ? args.splice(ni, 2)[1] : null;
 const [id, file, version] = args;
 if (!id || !file || !version || !/^[a-z0-9-]+$/.test(id) || !/^[0-9][0-9a-z.]*$/.test(version)) {
-  console.error('usage: node tools/fm1-native.mjs <id> <package.fwsc> <version> [--name "NAME"]   (id: pikovibe, looptron)');
+  console.error('usage: node tools/fm1-native.mjs <id> <package.fwsc> <version> [--name "NAME"]   (id: pikovibe, looptron, fingerpaint)');
   process.exit(1);
 }
 const root = resolve(new URL('..', import.meta.url).pathname);
@@ -34,7 +34,7 @@ for (let i = 0; i < 20; i++) {
   const m = pkg[i * 0x30 + 0x2f];
   if (m !== 0x7d) identity += String.fromCharCode((m - i - 1) & 0xff);
 }
-if (!/^FM-1_\d{3}$/.test(identity)) {
+if (!/^FM-1_\d{3,14}$/.test(identity)) {   // Dinghy's: FM-1_951; an fm1-base release: FM-1_953000900
   console.error(`this does not look like an FM-1 package (identity "${identity}")`);
   process.exit(1);
 }

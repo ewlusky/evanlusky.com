@@ -89,6 +89,7 @@ a { color: var(--link); text-underline-offset: 2px; }
 }
 .vibe[data-kind="drums"] { --kind: var(--warn); }
 .vibe[data-kind="loop"] { --kind: var(--mark); }
+.vibe[data-kind="pad"] { --kind: var(--link); }
 .vibe h3 { margin: 0; font-size: 1.2rem; line-height: 1.15; }
 .vibe .legend { display: flex; flex-wrap: wrap; gap: 0.2rem 0.6rem; }
 .vibe .kind { color: var(--kind); }
@@ -245,6 +246,69 @@ progress { width: 100%; height: 0.9rem; accent-color: var(--key); }
 </details>
 <p class="meta"><a data-link="file" href="looptron-fm1-0.9.fwsc">Download the .fwsc</a> &middot; Source: <a href="https://github.com/ewlusky/megamloop/tree/main/fm1">ewlusky/megamloop, fm1/</a> (GPL-3.0)</p>
 </li>
+<li class="vibe fw" data-kind="pad" data-fw="fingerpaint">
+<p class="legend"><span class="kind">MPE pad synth and loop pedal</span><span>v<span data-v="version">0.9</span></span><span data-v="identity">FM-1_953000900</span></p>
+<h3>FINGERPAINT, FM-1 edition</h3>
+<p>An expressive synth and loop pedal for an MPE pad that runs inside the FM-1. The pad links by Bluetooth MIDI, or on the USB port behind a powered hub: every finger has its own glide, pressure and slide. Four parts, twenty sounds, loops with layers, sixteen punch-in effects on the keys. Written around the ROLI Lightpad Block M. Any MPE controller works, and the FM-1's own keys play too.</p>
+<p class="caution">Version 0.9: it passes its tests in the framework's simulator, not yet tried on a real FM-1. If it does not start twice in a row it comes up in SAFE MODE, with no sound and only the updater: install any firmware from there.</p>
+<div class="btns">
+<button class="go solid" type="button" data-act="ask"><span>Install</span><small>on the FM-1 &middot; <span data-v="size">&nbsp;</span></small></button>
+<a class="go" data-link="try" href="https://joakimeriksson.github.io/fm1-emu/" target="_blank" rel="noopener"><span>Try it</span><small>in the browser</small></a>
+</div>
+<div class="confirm" hidden>
+<p>This replaces the firmware on the FM-1. It takes about two minutes. Leave the cable in until it says Done.</p>
+<div class="btns">
+<button class="go solid" type="button" data-act="install">Write it</button>
+<button class="go" type="button" data-act="cancel">Not now</button>
+</div>
+</div>
+<div class="progress" hidden>
+<progress max="100" value="0" aria-label="Install progress"></progress>
+<p class="status" aria-live="polite"></p>
+<details class="keys"><summary>Details</summary><pre class="log"></pre></details>
+</div>
+<details class="keys">
+<summary>Linking the pad</summary>
+<dl>
+<dt>Bluetooth</dt><dd>Switch the pad on, with nothing else connected to it. On the FM-1 press GLO: the pad appears in the list. SAVE links it. The FM-1 remembers the pad and looks for it at every power-on.</dd>
+<dt>USB</dt><dd>On the same page turn KNOB 1 to the right and plug the pad in through a powered USB hub (the FM-1 gives the port no power). While the port hosts a pad, no computer sees the FM-1 and this page cannot install: turn KNOB 1 back first.</dd>
+<dt>A computer</dt><dd>Plug both into a computer and route the pad's MIDI output to &ldquo;FINGERPAINT FM-1&rdquo;, all sixteen channels.</dd>
+</dl>
+</details>
+<details class="keys">
+<summary>The first minute</summary>
+<dl>
+<dt>1</dt><dd>Touch the pad: part 1 plays GLASS KEYS. Press harder, glide sideways, slide up and down. The dot on the screen follows.</dd>
+<dt>2</dt><dd>REC, play a phrase, REC again. That loop sets the length and the tempo.</dd>
+<dt>3</dt><dd>ENV is part 2 (a bass), LFO part 3 (a lead), EDIT part 4 (a drum kit). REC on each gives it a loop. REC on a part that plays adds a layer.</dd>
+<dt>4</dt><dd>Hold FX and press a white key: an effect while you hold it. A double tap latches it.</dd>
+<dt>5</dt><dd>ARP changes who plays what: see the four ways to play.</dd>
+</dl>
+</details>
+<details class="keys">
+<summary>Four ways to play</summary>
+<dl>
+<dt>DUO</dt><dd>The pad and the keys both play the selected part.</dd>
+<dt>PAINT</dt><dd>The pad plays. The keys are the loop pedal (black keys) and the sixteen effects (white keys).</dd>
+<dt>SHAPE</dt><dd>The keys play. One finger on the pad presses, bends and brightens their notes.</dd>
+<dt>SHAPE FX</dt><dd>The keys play. The pad's squares punch the effects in, and pressure is how deep.</dd>
+</dl>
+</details>
+<details class="keys">
+<summary>The panel</summary>
+<dl>
+<dt>Keys</dt><dd>Play the selected part, with velocity and pressure. OCT&minus; and OCT+ move them by octaves.</dd>
+<dt>SEL, ENV, LFO, EDIT</dt><dd>Parts 1 to 4. With FX held: mute the part, or bring it back.</dd>
+<dt>REC</dt><dd>The selected part's loop button. Empty: record, and REC again closes the loop. Playing: a new layer. Held a second: the last layer comes off. FX + REC: the part is empty again.</dd>
+<dt>PLAY / SEQ</dt><dd>Every loop from its top, or stop / the layer taken off comes back.</dd>
+<dt>FX held + keys</dt><dd>White keys: repeat 1, 1/2, 1/4, rise, reverse, tape stop, half, double, wobble, crush, low-pass, hi-pass, gate, pump, echo, freeze. Black keys: the loop buttons and mutes of the four parts, layer off, layer back, play.</dd>
+<dt>PRESETS / SELECT</dt><dd>The selected part's sound (20) / the part.</dd>
+<dt>KNOB 1&ndash;4</dt><dd>The four values at the foot of the screen. HOME or ALGORITHM turns to the next page: PLAY, SOUND, MIX, FX.</dd>
+<dt>GLO / SAVE</dt><dd>The pad's link, then SETUP, then back / keep the settings.</dd>
+</dl>
+</details>
+<p class="meta"><a data-link="file" href="fingerpaint-fm1-0.9.fwsc">Download the .fwsc</a> &middot; Source and manual: <a href="https://github.com/ewlusky/fingerpaint/tree/main/fm1">ewlusky/fingerpaint, fm1/</a> (MIT)</p>
+</li>
 </ul>
 </section>
 
@@ -253,13 +317,14 @@ progress { width: 100%; height: 0.9rem; accent-color: var(--key); }
 <ul>
 <li>Any other firmware installs over it the same way, from the <a href="../">FM-1 Shortlist</a> or the <a href="https://thefirmwarehub.com">Hub</a>.</li>
 <li>If the FM-1 does not start: hold <strong>OCT&minus;</strong> while switching it on. That is the USB rescue, with no sound and only the updater. Install any firmware from there.</li>
+<li>FINGERPAINT is built on another framework: after two failed starts it comes up in <strong>SAFE MODE</strong> by itself, and <strong>REC</strong> held while switching on is the chip's own update mode.</li>
 <li>If an install was cut off: replug the cable and press Install again. It goes on where it stopped.</li>
 </ul>
 </section>
 
 <footer class="foot">
 <p class="exits"><a href="../">FM-1 Shortlist</a><a href="../vibes/">Evan's Vibes (VIBE FM)</a><a href="https://thefirmwarehub.com/#official">Back to the official firmware</a><a href="https://thefirmwarehub.com/tools/rescue/">Rescue a stuck FM-1</a></p>
-<p>The FM-1 editions are Evan's, GPL-3.0 (<a href="LICENSE.txt">licence</a>), built on <a href="https://github.com/zvenson/dinghy">Dinghy</a> by zvenson, which is based on Felucca by Leo Kuroshita. PIKOVIBE follows the Pikocore by Zack Scholl (MIT). The installer on this page uses the update code of <a href="https://github.com/konsumer/foma">foma</a> (Leo Kuroshita, GPL-3.0). Try it opens the <a href="https://github.com/joakimeriksson/fm1-emu">FM-1 emulator</a> by Joakim Eriksson. Not affiliated with Infinite Digits, Erica Synths or M-VAVE. Installing firmware is at your own risk.</p>
+<p>The FM-1 editions are Evan's. PIKOVIBE's and LOOPTRON's are GPL-3.0 (<a href="LICENSE.txt">licence</a>), built on <a href="https://github.com/zvenson/dinghy">Dinghy</a> by zvenson, which is based on Felucca by Leo Kuroshita. FINGERPAINT's is MIT, built on <a href="https://github.com/charlesvestal/fm1-base">fm1-base</a> by Charles Vestal and felucca-bsp by Leo Kuroshita (MPL-2.0). PIKOVIBE follows the Pikocore by Zack Scholl (MIT). The installer on this page uses the update code of <a href="https://github.com/konsumer/foma">foma</a> (Leo Kuroshita, GPL-3.0). Try it opens the <a href="https://github.com/joakimeriksson/fm1-emu">FM-1 emulator</a> by Joakim Eriksson. Not affiliated with Infinite Digits, Erica Synths, ROLI or M-VAVE. Installing firmware is at your own risk.</p>
 <p>Builds updated <span data-v="updated">3 Dec 2026</span>.</p>
 </footer>
 </div>
