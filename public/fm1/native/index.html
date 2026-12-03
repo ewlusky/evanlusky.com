@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Evan's FM-1 firmwares</title>
+<style>
+/* Same panel as /fm1/ and /fm1/vibes/: flat keys, mono legends. This page writes Evan's own FM-1 firmwares
+   (native .fwsc packages) into an FM-1 over Web MIDI: install.js, with foma's fm1ota.js and fm1pkg.js. */
+:root {
+  --bg: #1c1917; --panel: #26211e; --press: #332b27; --line: #3b332e; --fg: #f1e9df; --muted: #a89c8f;
+  --key: #4fb8ae; --key-ink: #0e2a28; --key-edge: #3a968d; --key-press: #429f96;
+  --mark: #e58aa6; --link: #b9a9e3; --warn: #e8b35a;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --bg: #ece8e3; --panel: #f8f5f1; --press: #e2dbd3; --line: #d2cac1; --fg: #231e1b; --muted: #675d55;
+    --key: #1f7f78; --key-ink: #ffffff; --key-edge: #176058; --key-press: #1a6c65;
+    --mark: #b03c66; --link: #5943a6; --warn: #8a5a00;
+    color-scheme: light;
+  }
+}
+:root[data-theme="light"] {
+  --bg: #ece8e3; --panel: #f8f5f1; --press: #e2dbd3; --line: #d2cac1; --fg: #231e1b; --muted: #675d55;
+  --key: #1f7f78; --key-ink: #ffffff; --key-edge: #176058; --key-press: #1a6c65;
+  --mark: #b03c66; --link: #5943a6; --warn: #8a5a00;
+  color-scheme: light;
+}
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.45 var(--sans); }
+.wrap {
+  max-width: 44rem; margin: 0 auto; padding-block: 1.25rem 3rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.legend {
+  font: 600 0.7rem/1.2 var(--mono); letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--muted); margin: 0;
+}
+header .legend { color: var(--key); margin-bottom: 0.35rem; }
+header .legend a { color: inherit; text-decoration: none; }
+h1 { font-size: 1.45rem; line-height: 1.1; letter-spacing: -0.01em; margin: 0 0 0.3rem; text-wrap: balance; }
+.lede { margin: 0; color: var(--muted); font-size: 0.95rem; max-width: 36rem; }
+.truth {
+  margin-top: 1.2rem; padding: 0.8rem 1rem; border: 1px solid var(--line); border-left: 4px solid var(--warn);
+  border-radius: 8px; background: var(--panel); font-size: 0.92rem;
+}
+.truth p { margin: 0; }
+.truth p + p { margin-top: 0.45rem; }
+.step { margin-top: 1.6rem; }
+.step-head {
+  display: flex; align-items: baseline; gap: 0.7rem; padding-bottom: 0.6rem; border-bottom: 1px solid var(--line);
+}
+.num {
+  flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center;
+  width: 1.7rem; height: 1.7rem; border-radius: 6px; background: var(--key); color: var(--key-ink);
+  font: 700 0.85rem/1 var(--mono);
+}
+.step-head h2 { font-size: 1.1rem; margin: 0; line-height: 1.2; }
+.step > p, .step > ul, .step > ol { font-size: 0.95rem; }
+.step ol, .step ul { padding-left: 1.3rem; margin: 0.7rem 0 0; display: flex; flex-direction: column; gap: 0.35rem; }
+.row { display: flex; align-items: center; gap: 1rem; padding: 0.95rem 0; border-bottom: 1px solid var(--line); }
+.what { flex: 1 1 auto; min-width: 0; }
+.what .legend { margin-bottom: 0.3rem; }
+.row h3 { font-size: 1.12rem; line-height: 1.2; margin: 0; overflow-wrap: anywhere; }
+.desc { margin: 0.2rem 0 0; font-size: 0.95rem; }
+.meta { margin: 0.3rem 0 0; font-size: 0.85rem; color: var(--muted); }
+.caution { margin: 0.35rem 0 0; font-size: 0.85rem; color: var(--warn); }
+a { color: var(--link); text-underline-offset: 2px; }
+.go {
+  flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center;
+  min-height: 2.9rem; padding: 0 1rem; border-radius: 8px; box-sizing: border-box;
+  background: transparent; color: var(--key); border: 2px solid var(--key);
+  font-weight: 700; font-size: 1rem; text-decoration: none; text-align: center;
+}
+.go.solid { background: var(--key); color: var(--key-ink); border-color: var(--key-edge); }
+.go:active { background: var(--press); }
+.go.solid:active { background: var(--key-press); }
+.vibes { list-style: none; margin: 0.9rem 0 0; padding: 0; display: grid; grid-template-columns: 1fr; gap: 0.8rem; }
+@media (min-width: 38rem) { .vibes { grid-template-columns: 1fr 1fr; } }
+.vibe {
+  display: flex; flex-direction: column; gap: 0.55rem; padding: 0.85rem 0.9rem 0.95rem;
+  background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--kind, var(--key)); border-radius: 8px;
+}
+.vibe[data-kind="drums"] { --kind: var(--warn); }
+.vibe[data-kind="loop"] { --kind: var(--mark); }
+.vibe h3 { margin: 0; font-size: 1.2rem; line-height: 1.15; }
+.vibe .legend { display: flex; flex-wrap: wrap; gap: 0.2rem 0.6rem; }
+.vibe .kind { color: var(--kind); }
+.vibe p { margin: 0; font-size: 0.93rem; }
+.vibe audio { width: 100%; height: 2.4rem; }
+.vibe video { width: 100%; aspect-ratio: 16 / 9; border-radius: 6px; background: #000; }
+.btns { display: grid; grid-template-columns: 1fr 1fr; gap: 0.45rem; }
+.btns .go { min-height: 2.9rem; padding: 0.3rem 0.6rem; font-size: 0.95rem; flex-direction: column; gap: 0.1rem; }
+.btns .go small { display: block; font: 600 0.6rem/1.1 var(--mono); letter-spacing: 0.06em; opacity: 0.8; }
+.btns .go > span { display: block; }
+.keys { margin: 0; font-size: 0.85rem; color: var(--muted); }
+.keys summary { cursor: pointer; color: var(--fg); font-weight: 600; }
+.keys dl { margin: 0.5rem 0 0; display: grid; grid-template-columns: auto 1fr; gap: 0.25rem 0.7rem; }
+.keys dt { font: 600 0.72rem/1.5 var(--mono); color: var(--fg); white-space: nowrap; }
+.keys dd { margin: 0; }
+.ways { margin-top: 0.9rem; display: grid; grid-template-columns: 1fr; gap: 0.8rem; }
+@media (min-width: 38rem) { .ways { grid-template-columns: 1fr 1fr; } }
+.way { padding: 0.85rem 0.9rem 0.95rem; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; display: flex; flex-direction: column; gap: 0.5rem; }
+.way h3 { margin: 0; font-size: 1.05rem; }
+.way ol { margin: 0; padding-left: 1.2rem; font-size: 0.92rem; display: flex; flex-direction: column; gap: 0.3rem; }
+.way .go { align-self: flex-start; }
+code { font: 0.85em var(--mono); }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
+.foot { margin-top: 2rem; display: flex; flex-direction: column; gap: 0.7rem; font-size: 0.85rem; color: var(--muted); }
+.foot p { margin: 0; }
+.exits { display: flex; flex-wrap: wrap; gap: 0.4rem 1.3rem; font-weight: 600; font-size: 0.95rem; }
+:root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+
+button.go { font-family: inherit; cursor: pointer; }
+button.go:disabled { opacity: 0.5; cursor: default; }
+.vibes.one { grid-template-columns: 1fr; }
+.confirm { padding: 0.7rem 0.8rem; border: 1px solid var(--warn); border-radius: 8px; display: flex; flex-direction: column; gap: 0.55rem; }
+.progress { display: flex; flex-direction: column; gap: 0.45rem; }
+progress { width: 100%; height: 0.9rem; accent-color: var(--key); }
+.status { margin: 0.3rem 0 0; font-size: 0.93rem; min-height: 1.3em; }
+.status.ok { color: var(--key); font-weight: 600; }
+.status.bad { color: var(--warn); font-weight: 600; }
+.log { margin: 0.4rem 0 0; max-height: 9rem; overflow: auto; font: 0.72rem/1.4 var(--mono); white-space: pre-wrap; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<p class="legend"><a href="../">M-VAVE FM-1</a> &middot; Evan's firmwares</p>
+<h1>Evan's FM-1 firmwares</h1>
+<p class="lede">Written into the FM-1 itself, like any firmware from the Hub. No computer needed once it is on. On a computer with Chrome or Edge.</p>
+</header>
+
+<div class="truth">
+<p><strong>What this does.</strong> Install writes the firmware into the FM-1 over the USB cable. It replaces the firmware that is on it now, and the sound comes out of the FM-1.</p>
+<p><strong>Before you do.</strong> A new firmware may not read what the last one saved, so back up first if you want to keep it. Any other firmware goes back on the same way, from the <a href="../">FM-1 Shortlist</a> or the Hub.</p>
+</div>
+
+<p class="caution" id="nomidi" hidden>This browser has no Web MIDI, so Install will not work here. Open this page in Chrome or Edge on a computer.</p>
+
+<section class="step" aria-labelledby="s1">
+<div class="step-head"><span class="num">1</span><h2 id="s1">Plug the FM-1 in</h2></div>
+<p class="meta">A USB-C data cable, the FM-1 switched on. Close other tabs and apps that use MIDI (the Hub, a DAW), or they hold the port.</p>
+<div class="row">
+<div class="what">
+<p class="desc">See what is on the FM-1 now. Nothing is written.</p>
+<p class="status" id="checkinfo" aria-live="polite"></p>
+</div>
+<button class="go" type="button" data-act="check">Check</button>
+</div>
+</section>
+
+<section class="step" aria-labelledby="s2">
+<div class="step-head"><span class="num">2</span><h2 id="s2">Install</h2></div>
+<ul class="vibes one">
+<li class="vibe fw" data-kind="drums" data-fw="pikovibe">
+<p class="legend"><span class="kind">Breakbeat mangler</span><span>v<span data-v="version">0.9</span></span><span data-v="identity">FM-1_951</span></p>
+<h3>PIKOVIBE, FM-1 edition</h3>
+<p>A Pikocore-style break chopper that runs inside the FM-1. Four built-in breaks cut into 16 slices on the white keys, eleven time effects on the black keys, a tape that keeps the last bars as a loop when you press REC, eight scenes and a slice sequencer.</p>
+<p class="caution">Version 0.9: tested on a computer and in the FM-1 emulator, not yet on a real FM-1. If it does not start, hold OCT&minus; while switching the FM-1 on and install any firmware.</p>
+<div class="btns">
+<button class="go solid" type="button" data-act="ask"><span>Install</span><small>on the FM-1 &middot; <span data-v="size">598 KB</span></small></button>
+<a class="go" data-link="try" href="https://joakimeriksson.github.io/fm1-emu/" target="_blank" rel="noopener"><span>Try it</span><small>in the browser</small></a>
+</div>
+<div class="confirm" hidden>
+<p>This replaces the firmware on the FM-1. It takes about two minutes. Leave the cable in until it says Done.</p>
+<div class="btns">
+<button class="go solid" type="button" data-act="install">Write it</button>
+<button class="go" type="button" data-act="cancel">Not now</button>
+</div>
+</div>
+<div class="progress" hidden>
+<progress max="100" value="0" aria-label="Install progress"></progress>
+<p class="status" aria-live="polite"></p>
+<details class="keys"><summary>Details</summary><pre class="log"></pre></details>
+</div>
+<details class="keys">
+<summary>The panel</summary>
+<dl>
+<dt>White keys</dt><dd>The 16 slices. Running: a tap plays its slice on the next eighth note, a held key on every one, two keys retrigger. Stopped: the slice plays at once.</dd>
+<dt>Black keys</dt><dd>Effects while held: loop 1/4, 1/8, 1/16, 1/32, triplet, stutter, reverse, scratch, tape stop, half, double.</dd>
+<dt>OCT&minus; / OCT+</dt><dd>Low-pass and high-pass sweep while held.</dd>
+<dt>FX + white keys 1&ndash;5</dt><dd>Gate, low-pass, hi-pass, crush, echo. With FX held, a short press latches any effect key. FX tapped again: all latches off.</dd>
+<dt>PLAY</dt><dd>Start and stop. A MIDI clock coming in leads.</dd>
+<dt>REC</dt><dd>The tape keeps what was just played and loops it. The break steps back and you play on top. REC again adds a layer. SAVE + REC wipes the tape.</dd>
+<dt>SELECT</dt><dd>Turned: tempo. Pressed: tap tempo. SAVE + SELECT: the break's own tempo.</dd>
+<dt>ALGORITHM / PRESETS</dt><dd>The break (4) / the scene (8).</dd>
+<dt>EDIT, ENV, LFO, ARP, FX, SEQ, GLO</dt><dd>Pages Break, Tone, Chaos, Tape, FX, Seq, Setup. KNOB 1&ndash;4 are the four values on the screen.</dd>
+<dt>SEQ held + keys</dt><dd>A new sequence: each white key a step, a black key a step the break plays by itself.</dd>
+<dt>HOME / SAVE held</dt><dd>The scene as it was kept / keep the scene.</dd>
+</dl>
+</details>
+<p class="meta"><a data-link="file" href="pikovibe-fm1-0.9.fwsc">Download the .fwsc</a> &middot; Source: <a href="https://github.com/ewlusky/pikovibe/tree/main/fm1">ewlusky/pikovibe, fm1/</a> (GPL-3.0)</p>
+</li>
+</ul>
+<p class="meta">LOOPTRON's FM-1 edition is being built and will show up here.</p>
+</section>
+
+<section class="step" aria-labelledby="s3">
+<div class="step-head"><span class="num">&#8617;</span><h2 id="s3">Getting back</h2></div>
+<ul>
+<li>Any other firmware installs over it the same way, from the <a href="../">FM-1 Shortlist</a> or the <a href="https://thefirmwarehub.com">Hub</a>.</li>
+<li>If the FM-1 does not start: hold <strong>OCT&minus;</strong> while switching it on. That is the USB rescue, with no sound and only the updater. Install any firmware from there.</li>
+<li>If an install was cut off: replug the cable and press Install again. It goes on where it stopped.</li>
+</ul>
+</section>
+
+<footer class="foot">
+<p class="exits"><a href="../">FM-1 Shortlist</a><a href="../vibes/">Evan's Vibes (VIBE FM)</a><a href="https://thefirmwarehub.com/#official">Back to the official firmware</a><a href="https://thefirmwarehub.com/tools/rescue/">Rescue a stuck FM-1</a></p>
+<p>The FM-1 editions are Evan's, GPL-3.0 (<a href="LICENSE.txt">licence</a>), built on <a href="https://github.com/zvenson/dinghy">Dinghy</a> by zvenson, which is based on Felucca by Leo Kuroshita. PIKOVIBE follows the Pikocore by Zack Scholl (MIT). The installer on this page uses the update code of <a href="https://github.com/konsumer/foma">foma</a> (Leo Kuroshita, GPL-3.0). Try it opens the <a href="https://github.com/joakimeriksson/fm1-emu">FM-1 emulator</a> by Joakim Eriksson. Not affiliated with Infinite Digits, Erica Synths or M-VAVE. Installing firmware is at your own risk.</p>
+<p>Builds updated <span data-v="updated">3 Dec 2026</span>.</p>
+</footer>
+</div>
+<script type="module" src="install.js"></script>
+</body>
+</html>
