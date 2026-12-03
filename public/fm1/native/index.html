@@ -199,8 +199,53 @@ progress { width: 100%; height: 0.9rem; accent-color: var(--key); }
 </details>
 <p class="meta"><a data-link="file" href="pikovibe-fm1-0.9.fwsc">Download the .fwsc</a> &middot; Source: <a href="https://github.com/ewlusky/pikovibe/tree/main/fm1">ewlusky/pikovibe, fm1/</a> (GPL-3.0)</p>
 </li>
+<li class="vibe fw" data-kind="loop" data-fw="looptron">
+<p class="legend"><span class="kind">Chiptune loop station</span><span>v<span data-v="version">0.9</span></span><span data-v="identity">FM-1_952</span></p>
+<h3>LOOPTRON, FM-1 edition</h3>
+<p>A loop station with a chip voice that runs inside the FM-1. Four tracks, each with a sound of its own: leads with glide and a late vibrato, a triangle bass, arpeggios, pads and twelve drums. Play on the keys, loop it and stack layers. Sixteen punch-in effects behind FX, and eight songs that are kept in the FM-1.</p>
+<p class="caution">Version 0.9: tested on a computer and in the FM-1 emulator, not yet on a real FM-1. If it does not start, hold OCT&minus; while switching the FM-1 on and install any firmware.</p>
+<div class="btns">
+<button class="go solid" type="button" data-act="ask"><span>Install</span><small>on the FM-1 &middot; <span data-v="size">&nbsp;</span></small></button>
+<a class="go" data-link="try" href="https://joakimeriksson.github.io/fm1-emu/" target="_blank" rel="noopener"><span>Try it</span><small>in the browser</small></a>
+</div>
+<div class="confirm" hidden>
+<p>This replaces the firmware on the FM-1. It takes about two minutes. Leave the cable in until it says Done.</p>
+<div class="btns">
+<button class="go solid" type="button" data-act="install">Write it</button>
+<button class="go" type="button" data-act="cancel">Not now</button>
+</div>
+</div>
+<div class="progress" hidden>
+<progress max="100" value="0" aria-label="Install progress"></progress>
+<p class="status" aria-live="polite"></p>
+<details class="keys"><summary>Details</summary><pre class="log"></pre></details>
+</div>
+<details class="keys">
+<summary>The first minute</summary>
+<dl>
+<dt>1</dt><dd>Press LFO (track 3, the drums), then REC. Play a beat: the take starts with your first hit. REC again when the bar is over. That loop sets the length and the tempo.</dd>
+<dt>2</dt><dd>Press ENV (track 2, the bass), REC, play a bass line, REC. It is rounded to the first loop, so it always lines up.</dd>
+<dt>3</dt><dd>SEL is track 1 (a lead), EDIT is track 4 (hold two or three keys: an arpeggio).</dd>
+<dt>4</dt><dd>Hold FX and press black keys: the loops stutter, reverse, slow down.</dd>
+</dl>
+</details>
+<details class="keys">
+<summary>The panel</summary>
+<dl>
+<dt>Keys</dt><dd>Play the sound of the selected track. OCT&minus; and OCT+ move them by octaves.</dd>
+<dt>SEL, ENV, LFO, EDIT</dt><dd>The four tracks. A tap selects one. A tap on the selected one mutes it, another brings it back.</dd>
+<dt>REC</dt><dd>Empty track: ready, and the take starts with your first note. REC again ends it. On a loop: overdub on, off. Held: undo, again redo. SAVE + REC: the track is empty again.</dd>
+<dt>PLAY</dt><dd>Every loop from the top, or stop.</dd>
+<dt>FX held + keys</dt><dd>Black keys: loop 1/4, 1/8, 1/16, 1/32, triplet, buzz, reverse, scratch, tape stop, half, double. White keys 1&ndash;5: gate, low-pass, hi-pass, crush, echo. A short press latches, a long one is on while held.</dd>
+<dt>SELECT knob</dt><dd>The tempo of all the loops. They keep their pitch.</dd>
+<dt>PRESETS / ALGORITHM</dt><dd>The sound of the selected track (12) / the song (8).</dd>
+<dt>HOME, SEQ, ARP, FX, GLO</dt><dd>Pages Loop (the four levels), Sound and Env, Arp and Vibrato, FX, Setup. KNOB 1&ndash;4 are the four values on the screen.</dd>
+<dt>SAVE held / HOME held</dt><dd>Keep the song (loops, sounds, tempo) / the song as it was kept. The last song is there again at power-on.</dd>
+</dl>
+</details>
+<p class="meta"><a data-link="file" href="looptron-fm1-0.9.fwsc">Download the .fwsc</a> &middot; Source: <a href="https://github.com/ewlusky/megamloop/tree/main/fm1">ewlusky/megamloop, fm1/</a> (GPL-3.0)</p>
+</li>
 </ul>
-<p class="meta">LOOPTRON's FM-1 edition is being built and will show up here.</p>
 </section>
 
 <section class="step" aria-labelledby="s3">
