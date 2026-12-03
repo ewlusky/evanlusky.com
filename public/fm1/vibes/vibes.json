@@ -16,10 +16,10 @@
     },
     "looptron-next": {
       "name": "LOOPTRON",
-      "version": "1.1",
-      "updated": "2026-12-02",
-      "wasmBytes": 460825,
-      "zipBytes": 175573
+      "version": "1.1.1",
+      "updated": "2026-12-03",
+      "wasmBytes": 464919,
+      "zipBytes": 176624
     },
     "pikovibe-next": {
       "name": "PIKOVIBE",
