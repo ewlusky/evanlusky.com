@@ -1,0 +1,13 @@
+{
+  "firmwares": {
+    "pikovibe": {
+      "name": "PIKOVIBE FM-1",
+      "version": "0.9",
+      "file": "pikovibe-fm1-0.9.fwsc",
+      "bytes": 612264,
+      "sha256": "c548d69f4c2b59d51d043d5dbe600895b67ab3c3db1e632d583361eec0fd67cf",
+      "identity": "FM-1_951",
+      "updated": "2026-12-03"
+    }
+  }
+}
