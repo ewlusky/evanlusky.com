@@ -8,6 +8,15 @@
       "sha256": "aff1f64747bd09fab7c74257cccc7c08b75102cf011b5adfe251573ef0e66349",
       "identity": "FM-1_951",
       "updated": "2026-12-03"
+    },
+    "looptron": {
+      "name": "LOOPTRON FM-1",
+      "version": "0.9",
+      "file": "looptron-fm1-0.9.fwsc",
+      "bytes": 612280,
+      "sha256": "e95f4f8470b13b3c8eb2d83394f2736ccc567034c5a920188e430a9955be4a66",
+      "identity": "FM-1_952",
+      "updated": "2026-12-03"
     }
   }
 }
