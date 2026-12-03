@@ -17,6 +17,15 @@
       "sha256": "e95f4f8470b13b3c8eb2d83394f2736ccc567034c5a920188e430a9955be4a66",
       "identity": "FM-1_952",
       "updated": "2026-12-03"
+    },
+    "fingerpaint": {
+      "name": "FINGERPAINT FM-1",
+      "version": "0.9",
+      "file": "fingerpaint-fm1-0.9.fwsc",
+      "bytes": 616816,
+      "sha256": "ae5e1020ba3459dce32cdf168ff9cb1ddc746bc8a6be9121a34fd0fa4c0b39e8",
+      "identity": "FM-1_953000900",
+      "updated": "2026-12-03"
     }
   }
 }
