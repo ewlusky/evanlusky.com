@@ -1,9 +1,12 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // The installer of evanlusky.com/fm1/native/: writes one of Evan's FM-1 firmwares (.fwsc) to an FM-1 over Web MIDI.
 // The update protocol and the package reader are fm1ota.js and fm1pkg.js from foma (github.com/konsumer/foma),
-// Copyright (C) 2026 Leo Kuroshita (Hügelton Instruments), GPL-3.0-only, unchanged. The messages follow foma's page.
+// Copyright (C) 2026 Leo Kuroshita (Hügelton Instruments), GPL-3.0-only. fm1pkg.js is unchanged; fm1ota.js was brought
+// up to the same code as The FM-1 Firmware Hub's page carries it (its header says what changed).
 import { productOf, logicalImage } from './fm1pkg.js'
-import { Updater } from './fm1ota.js'
+import { Updater, CHOSEN } from './fm1ota.js?v=2' // (the number goes up with the file: a browser must not pair a kept copy with a new page)
+
+const INSTALLER = 'installer 2 (2026-12-04)'
 
 const TEXT = {
   start: 'Starting',
@@ -14,11 +17,13 @@ const TEXT = {
   done: 'Done: the FM-1 runs it.',
   stopped: 'Stopped. Replug the USB cable and press Install again: the FM-1 stays in update mode until it is finished.',
   denied: 'MIDI (SysEx) was not allowed. Allow MIDI for this site (the icon in the address bar) and try again.',
-  nomidi: 'This browser cannot talk to the FM-1. Use Chrome or Edge on a computer.',
+  nomidi: 'This browser has no Web MIDI, so it cannot talk to the FM-1. Use Chrome or Edge on a computer, or a Web MIDI browser app on a phone.',
   notfound: 'FM-1 not found. Check the USB cable (a data cable), close other apps and tabs that use MIDI, and try again.',
   model: 'The connected device is not an FM-1.',
   lost: 'The USB connection was lost. Replug it and press Install again (an install goes on where it stopped).',
-  noloader: 'The FM-1 in update mode was not found. Replug the USB cable and press Install again.',
+  noloader: 'The FM-1 went to update mode, but this browser does not see it there. Nothing is lost: replug the USB cable and press Install again, it goes on from here.',
+  noloaderback: 'The FM-1 did not go to update mode: it restarted as ',
+  foreign: 'The FM-1 is in the update mode of another firmware. Finish that update with its own installer. It reports ',
   noreturn: 'The FM-1 did not come back. Switch it off and on.',
   mismatch: 'Written, but the FM-1 reports another identity: ',
   badreq: 'The FM-1 asked for something outside the package.'
@@ -27,6 +32,14 @@ const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', '
 const all = (sel, root = document) => [...root.querySelectorAll(sel)]
 let manifest = null
 let busy = false
+
+// the MIDI ports this visitor said are their FM-1 (a port name the installer does not know), kept in this browser
+const PORTS_KEY = 'fm1native.ports'
+try {
+  for (const n of JSON.parse(localStorage.getItem(PORTS_KEY) || '[]')) if (typeof n === 'string') CHOSEN.add(n)
+} catch {
+  /* no storage: the choice lasts for this visit */
+}
 
 addEventListener('beforeunload', (e) => {
   if (busy) e.preventDefault()
@@ -85,6 +98,30 @@ function ui(card) {
     },
     bar(v) {
       bar.value = v
+    },
+    // the MIDI ports the installer skipped because of their names: one button each, "this is my FM-1", then again
+    pick(names, again) {
+      all('.pick', box).forEach((x) => x.remove())
+      if (!names.length) return
+      const div = document.createElement('div')
+      div.className = 'pick'
+      div.append(Object.assign(document.createElement('span'), { textContent: 'Is one of these your FM-1? ' }))
+      for (const n of names) {
+        const b = Object.assign(document.createElement('button'), { type: 'button', className: 'go', textContent: n, title: 'Ask this MIDI port if it is an FM-1 (nothing is written)' })
+        b.onclick = () => {
+          if (busy) return
+          CHOSEN.add(n)
+          try {
+            localStorage.setItem(PORTS_KEY, JSON.stringify([...CHOSEN]))
+          } catch {
+            /* no storage */
+          }
+          div.remove()
+          again()
+        }
+        div.append(b)
+      }
+      st.after(div)
     }
   }
 }
@@ -94,7 +131,9 @@ async function install(card) {
   const u = ui(card)
   card.querySelector('.confirm').hidden = true
   u.show()
+  u.pick([])
   setBusy(true)
+  let up = null
   try {
     u.status('Getting the package')
     const pkg = await packageOf(id)
@@ -108,12 +147,13 @@ async function install(card) {
       if (k === 'write') u.bar(Math.min(99, (100 * (74 + a)) / total))
       if (k === 'done') u.bar(100)
     }
-    const up = new Updater(await midiSysex(), (t) => u.log(t))
+    up = new Updater(await midiSysex(), (t) => u.log(t))
+    u.log(INSTALLER + ', MIDI ports' + up.seen())
     u.status('Looking for the FM-1')
     const ota = await up.find((d) => /^ota-/i.test(d.model))
     if (ota) {
-      ota.link.close()
-      u.log('the FM-1 is in update mode: finishing the install')
+      await ota.link.close()
+      u.log(`the FM-1 is in update mode (${ota.id.text}, port ${ota.name}): finishing the install`)
       u.status(TEXT.write)
       if (await up.resume(image, step)) {
         u.bar(100)
@@ -123,8 +163,25 @@ async function install(card) {
       await up.install(image, product, step)
     }
   } catch (e) {
-    u.status((TEXT[e.code] || 'Error: ') + (TEXT[e.code] ? e.detail || '' : e.message), 'bad')
+    const code = e.code === 'noloader' && e.detail ? 'noloaderback' : e.code
+    let text = (TEXT[code] || 'Error: ') + (TEXT[code] ? e.detail || '' : e.message)
+    if (code === 'noloaderback') text += '. Hold OCT− while switching it on, then press Install again.'
+    u.status(text, 'bad')
     u.log(String((e && e.stack) || e))
+    // not found, or lost on the way to update mode: say which MIDI ports there are, and offer the ones with other names
+    if (up && (e.code === 'notfound' || e.code === 'noloader')) {
+      let names = []
+      try {
+        const now = new Updater(await midiSysex())
+        u.log('MIDI ports now' + now.seen())
+        names = now.others()
+      } catch {
+        /* MIDI is gone: nothing to offer */
+      }
+      setBusy(false)
+      u.pick(names, () => install(card))
+      return
+    }
   }
   setBusy(false)
 }
@@ -137,8 +194,8 @@ async function check(out) {
     out.textContent = 'Looking for the FM-1'
     const up = new Updater(await midiSysex())
     const dev = await up.find()
-    if (!dev) throw Object.assign(new Error(TEXT.notfound), { code: 'notfound' })
-    dev.link.close()
+    if (!dev) throw Object.assign(new Error(TEXT.notfound + up.seen()), { code: 'notfound' })
+    await dev.link.close()
     const t = dev.id.text
     const mine = manifest && Object.values(manifest.firmwares || {}).find((f) => f.identity === t)
     out.textContent = /^ota-/i.test(dev.id.model)
@@ -150,7 +207,7 @@ async function check(out) {
           : `${t}: another firmware is on this FM-1.`
     out.className = 'status ok'
   } catch (e) {
-    out.textContent = TEXT[e.code] || 'Error: ' + e.message
+    out.textContent = e.code === 'notfound' ? e.message : TEXT[e.code] || 'Error: ' + e.message
     out.className = 'status bad'
   }
   setBusy(false)

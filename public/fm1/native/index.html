@@ -7,7 +7,7 @@
 <title>Evan's FM-1 firmwares</title>
 <style>
 /* Same panel as /fm1/ and /fm1/vibes/: flat keys, mono legends. This page writes Evan's own FM-1 firmwares
-   (native .fwsc packages) into an FM-1 over Web MIDI: install.js, with foma's fm1ota.js and fm1pkg.js. */
+   (native .fwsc packages) into an FM-1 over Web MIDI: install.js, with fm1ota.js (as The FM-1 Firmware Hub carries it) and foma's fm1pkg.js. */
 :root {
   --bg: #1c1917; --panel: #26211e; --press: #332b27; --line: #3b332e; --fg: #f1e9df; --muted: #a89c8f;
   --key: #4fb8ae; --key-ink: #0e2a28; --key-edge: #3a968d; --key-press: #429f96;
@@ -127,6 +127,8 @@ progress { width: 100%; height: 0.9rem; accent-color: var(--key); }
 .status { margin: 0.3rem 0 0; font-size: 0.93rem; min-height: 1.3em; }
 .status.ok { color: var(--key); font-weight: 600; }
 .status.bad { color: var(--warn); font-weight: 600; }
+.pick { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; font-size: 0.93rem; }
+.pick button.go { padding: 0.3rem 0.7rem; }
 .log { margin: 0.4rem 0 0; max-height: 9rem; overflow: auto; font: 0.72rem/1.4 var(--mono); white-space: pre-wrap; color: var(--muted); }
 </style>
 </head>
@@ -143,7 +145,7 @@ progress { width: 100%; height: 0.9rem; accent-color: var(--key); }
 <p><strong>Before you do.</strong> A new firmware may not read what the last one saved, so back up first if you want to keep it. Any other firmware goes back on the same way, from the <a href="../">FM-1 Shortlist</a> or the Hub.</p>
 </div>
 
-<p class="caution" id="nomidi" hidden>This browser has no Web MIDI, so Install will not work here. Open this page in Chrome or Edge on a computer.</p>
+<p class="caution" id="nomidi" hidden>This browser has no Web MIDI, so Install will not work here. Open this page in Chrome or Edge on a computer, or in a Web MIDI browser app on a phone.</p>
 
 <section class="step" aria-labelledby="s1">
 <div class="step-head"><span class="num">1</span><h2 id="s1">Plug the FM-1 in</h2></div>
@@ -325,9 +327,9 @@ progress { width: 100%; height: 0.9rem; accent-color: var(--key); }
 <footer class="foot">
 <p class="exits"><a href="../">FM-1 Shortlist</a><a href="../vibes/">Evan's Vibes (VIBE FM)</a><a href="https://thefirmwarehub.com/#official">Back to the official firmware</a><a href="https://thefirmwarehub.com/tools/rescue/">Rescue a stuck FM-1</a></p>
 <p>The FM-1 editions are Evan's. PIKOVIBE's and LOOPTRON's are GPL-3.0 (<a href="LICENSE.txt">licence</a>), built on <a href="https://github.com/zvenson/dinghy">Dinghy</a> by zvenson, which is based on Felucca by Leo Kuroshita. FINGERPAINT's is MIT, built on <a href="https://github.com/charlesvestal/fm1-base">fm1-base</a> by Charles Vestal and felucca-bsp by Leo Kuroshita (MPL-2.0). PIKOVIBE follows the Pikocore by Zack Scholl (MIT). The installer on this page uses the update code of <a href="https://github.com/konsumer/foma">foma</a> (Leo Kuroshita, GPL-3.0). Try it opens the <a href="https://github.com/joakimeriksson/fm1-emu">FM-1 emulator</a> by Joakim Eriksson. Not affiliated with Infinite Digits, Erica Synths, ROLI or M-VAVE. Installing firmware is at your own risk.</p>
-<p>Builds updated <span data-v="updated">3 Dec 2026</span>.</p>
+<p>Builds updated <span data-v="updated">3 Dec 2026</span>. Installer 2, 4 Dec 2026.</p>
 </footer>
 </div>
-<script type="module" src="install.js"></script>
+<script type="module" src="install.js?v=2"></script>
 </body>
 </html>
