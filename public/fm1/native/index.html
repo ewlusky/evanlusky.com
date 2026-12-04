@@ -163,12 +163,16 @@ progress { width: 100%; height: 0.9rem; accent-color: var(--key); }
 <div class="step-head"><span class="num">2</span><h2 id="s2">Install</h2></div>
 <ul class="vibes one">
 <li class="vibe fw" data-kind="drums" data-fw="pikovibe">
-<p class="legend"><span class="kind">Breakbeat mangler</span><span>v<span data-v="version">0.9</span></span><span data-v="identity">FM-1_951</span></p>
+<p class="legend"><span class="kind">Break chopper with a ghost</span><span>v<span data-v="version">2.0</span></span><span data-v="identity">FM-1_951020000</span></p>
 <h3>PIKOVIBE, FM-1 edition</h3>
-<p>A Pikocore-style break chopper that runs inside the FM-1. Four built-in breaks cut into 16 slices on the white keys, eleven time effects on the black keys, a tape that keeps the last bars as a loop when you press REC, eight scenes and a slice sequencer.</p>
-<p class="caution">Version 0.9: tested on a computer and in the FM-1 emulator, not yet on a real FM-1. If it does not start, hold OCT&minus; while switching the FM-1 on and install any firmware.</p>
+<p>Breaks, cut live, after the Pikocore: written again from nothing since 0.9. Ten recorded breaks, sixteen slices on the white keys, eleven punch-in pads on the black keys, eight of them listening to how hard you lean on the key. Turn GHOST up and a second, invisible player presses the same slices and pads for you; LOCK loops what it just did, FILL sends it all in, HOME held puts everything back. A tape loop grabs the last bars and takes layers. The line on the screen is where the sound is really read from.</p>
+<p class="meta">The ghost from nothing to all in, then LOCK, then RESET (36 seconds, the engine by itself):</p>
+<audio controls preload="none" src="pikovibe/ghost.mp3" aria-label="PIKOVIBE: the ghost from nothing to all in, then lock and reset"></audio>
+<p class="meta">Every pad over the plain break, a bar touched lightly and a bar leant on (54 seconds):</p>
+<audio controls preload="none" src="pikovibe/pads.mp3" aria-label="PIKOVIBE: every pad over the plain break"></audio>
+<p class="caution">Version 2.0: its engine passes its bench tests, the firmware its scripts in the framework's simulator, and it starts and plays in the emulator (Try it); not yet tried on a real FM-1. If it does not start twice in a row it comes up in SAFE MODE, with no sound and only the updater: install any firmware from there.</p>
 <div class="btns">
-<button class="go solid" type="button" data-act="ask"><span>Install</span><small>on the FM-1 &middot; <span data-v="size">598 KB</span></small></button>
+<button class="go solid" type="button" data-act="ask"><span>Install</span><small>on the FM-1 &middot; <span data-v="size">603 KB</span></small></button>
 <a class="go" data-link="try" href="https://joakimeriksson.github.io/fm1-emu/" target="_blank" rel="noopener"><span>Try it</span><small>in the browser</small></a>
 </div>
 <div class="confirm" hidden>
@@ -184,23 +188,35 @@ progress { width: 100%; height: 0.9rem; accent-color: var(--key); }
 <details class="keys"><summary>Details</summary><pre class="log"></pre></details>
 </div>
 <details class="keys">
-<summary>The panel</summary>
+<summary>The first minute</summary>
 <dl>
-<dt>White keys</dt><dd>The 16 slices. Running: a tap plays its slice on the next eighth note, a held key on every one, two keys retrigger. Stopped: the slice plays at once.</dd>
-<dt>Black keys</dt><dd>Effects while held: loop 1/4, 1/8, 1/16, 1/32, triplet, stutter, reverse, scratch, tape stop, half, double.</dd>
-<dt>OCT&minus; / OCT+</dt><dd>Low-pass and high-pass sweep while held.</dd>
-<dt>FX + white keys 1&ndash;5</dt><dd>Gate, low-pass, hi-pass, crush, echo. With FX held, a short press latches any effect key. FX tapped again: all latches off.</dd>
-<dt>PLAY</dt><dd>Start and stop. A MIDI clock coming in leads.</dd>
-<dt>REC</dt><dd>The tape keeps what was just played and loops it. The break steps back and you play on top. REC again adds a layer. SAVE + REC wipes the tape.</dd>
-<dt>SELECT knob</dt><dd>Tempo.</dd>
-<dt>SEL button</dt><dd>Tap tempo. SAVE + SEL: the break's own tempo.</dd>
-<dt>ALGORITHM / PRESETS</dt><dd>The break (4) / the scene (8).</dd>
-<dt>EDIT, ENV, LFO, ARP, FX, SEQ, GLO</dt><dd>Pages Break, Tone, Chaos, Tape, FX, Seq, Setup. KNOB 1&ndash;4 are the four values on the screen.</dd>
-<dt>SEQ held + keys</dt><dd>A new sequence: each white key a step, a black key a step the break plays by itself.</dd>
-<dt>HOME / SAVE held</dt><dd>The scene as it was kept / keep the scene.</dd>
+<dt>PLAY</dt><dd>The break runs. At first the ghost only touches it now and then.</dd>
+<dt>A white key</dt><dd>Plays its slice at once, louder the harder you hit it. Held, it repeats; several held take turns. Let go and the break is where it would have been: the beat is never lost.</dd>
+<dt>A black key</dt><dd>An effect for as long as it is down. Lean on ROLL and it rolls faster, on DIVE and the tape sinks deeper. Hold one and turn KNOB 1&ndash;4 to change how it sounds; it remembers.</dd>
+<dt>KNOB 1</dt><dd>GHOST, on the first page. Up: the ghost plays more cuts, rolls, tape tricks and colours, and the key lights show every press it makes. At 0 the break is plain.</dd>
+<dt>ARP held</dt><dd>FILL: the ghost goes all in until you let go.</dd>
+<dt>SEQ</dt><dd>LOCK: the last two bars of cuts, the ghost's and yours, loop. Play over it and your presses join it. SEQ again sets it free.</dd>
+<dt>REC</dt><dd>Grabs the bars you just heard as a tape loop that stays in time. Again: add a layer. Held: wipe it. Turn ALGORITHM and play another break over your own loop.</dd>
+<dt>HOME held</dt><dd>RESET: everything as the scene was saved. Latches off, lock off, the ghost and every echo cleared, the bar starting again.</dd>
 </dl>
 </details>
-<p class="meta"><a data-link="file" href="pikovibe-fm1-0.9.fwsc">Download the .fwsc</a> &middot; Source: <a href="https://github.com/ewlusky/pikovibe/tree/main/fm1">ewlusky/pikovibe, fm1/</a> (GPL-3.0)</p>
+<details class="keys">
+<summary>The panel</summary>
+<dl>
+<dt>White keys</dt><dd>The 16 slices of the break.</dd>
+<dt>Black keys</dt><dd>The pads, left to right: ROLL, DIVE, STOP, SCRATCH, STRETCH, FILTER, CRUSH, COMB (these eight read pressure), ECHO, VERB, REVERSE.</dd>
+<dt>FX</dt><dd>Held, a pad's key latches that pad on or off. Tapped alone, every latch lets go.</dd>
+<dt>SELECT / SEL</dt><dd>Tempo / tap tempo.</dd>
+<dt>ALGORITHM / PRESETS</dt><dd>The break (10), a change lands on the next eighth note / the scene (16).</dd>
+<dt>HOME, LFO, ENV, EDIT, GLO</dt><dd>Pages PLAY, GHOST, FEEL, SLICE, TAPE. KNOB 1&ndash;4 are the four values on the screen, and no value is on two knobs.</dd>
+<dt>SAVE held</dt><dd>Keeps the scene.</dd>
+<dt>OCT&minus; / OCT+</dt><dd>Pitch down / up a semitone. Both: back to 0.</dd>
+<dt>The last line</dt><dd>KEY is how long a key waits for its sound in milliseconds, CPU the load in percent. The keys are read a thousand times a second by a timer of their own, so the screen never makes one late.</dd>
+<dt>If the keys feel wrong</dt><dd>ENV, then KNOB 4: TOUCH (OFF, LIGHT, NORMAL, FIRM). OFF reads the keys as plain switches.</dd>
+<dt>MIDI</dt><dd>USB or the MIDI jack: notes 36&ndash;51 play the slices, 60&ndash;70 the pads.</dd>
+</dl>
+</details>
+<p class="meta"><a data-link="file" href="pikovibe-fm1-2.0.fwsc">Download the .fwsc</a> &middot; Source and manual: <a href="https://github.com/ewlusky/pikovibe/tree/main/fm1">ewlusky/pikovibe, fm1/</a> (MIT; the breaks are their makers') &middot; <a href="pikovibe-fm1-0.9.fwsc">the old 0.9</a></p>
 </li>
 <li class="vibe fw" data-kind="loop" data-fw="fmloop">
 <p class="legend"><span class="kind">Chord synth and loop station</span><span>v<span data-v="version">1.0</span></span><span data-v="identity">FM-1_952010000</span></p>
@@ -368,14 +384,14 @@ progress { width: 100%; height: 0.9rem; accent-color: var(--key); }
 <ul>
 <li>Any other firmware installs over it the same way, from the <a href="../">FM-1 Shortlist</a> or the <a href="https://thefirmwarehub.com">Hub</a>.</li>
 <li>If the FM-1 does not start: hold <strong>OCT&minus;</strong> while switching it on. That is the USB rescue, with no sound and only the updater. Install any firmware from there.</li>
-<li>FMLOOP and FINGERPAINT are built on another framework: after two failed starts they come up in <strong>SAFE MODE</strong> by themselves, and <strong>REC</strong> held while switching on is the chip's own update mode.</li>
+<li>PIKOVIBE 2.0, FMLOOP and FINGERPAINT are built on another framework: after two failed starts they come up in <strong>SAFE MODE</strong> by themselves, and <strong>REC</strong> held while switching on is the chip's own update mode.</li>
 <li>If an install was cut off: replug the cable and press Install again. It goes on where it stopped.</li>
 </ul>
 </section>
 
 <footer class="foot">
 <p class="exits"><a href="../">FM-1 Shortlist</a><a href="../vibes/">Evan's Vibes (VIBE FM)</a><a href="https://thefirmwarehub.com/#official">Back to the official firmware</a><a href="https://thefirmwarehub.com/tools/rescue/">Rescue a stuck FM-1</a></p>
-<p>The FM-1 editions are Evan's. PIKOVIBE's and LOOPTRON's are GPL-3.0 (<a href="LICENSE.txt">licence</a>), built on <a href="https://github.com/zvenson/dinghy">Dinghy</a> by zvenson, which is based on Felucca by Leo Kuroshita. FMLOOP's and FINGERPAINT's are MIT, built on <a href="https://github.com/charlesvestal/fm1-base">fm1-base</a> by Charles Vestal and felucca-bsp by Leo Kuroshita (MPL-2.0). PIKOVIBE follows the Pikocore by Zack Scholl (MIT). The installer on this page uses the update code of <a href="https://github.com/konsumer/foma">foma</a> (Leo Kuroshita, GPL-3.0). Try it opens the <a href="https://github.com/joakimeriksson/fm1-emu">FM-1 emulator</a> by Joakim Eriksson. Not affiliated with Infinite Digits, Erica Synths, ROLI or M-VAVE. Installing firmware is at your own risk.</p>
+<p>The FM-1 editions are Evan's. LOOPTRON's and PIKOVIBE 0.9 are GPL-3.0 (<a href="LICENSE.txt">licence</a>), built on <a href="https://github.com/zvenson/dinghy">Dinghy</a> by zvenson, which is based on Felucca by Leo Kuroshita. PIKOVIBE 2.0's, FMLOOP's and FINGERPAINT's are MIT, built on <a href="https://github.com/charlesvestal/fm1-base">fm1-base</a> by Charles Vestal and felucca-bsp by Leo Kuroshita (MPL-2.0). PIKOVIBE follows the Pikocore by Zack Scholl (MIT). The installer on this page uses the update code of <a href="https://github.com/konsumer/foma">foma</a> (Leo Kuroshita, GPL-3.0). Try it opens the <a href="https://github.com/joakimeriksson/fm1-emu">FM-1 emulator</a> by Joakim Eriksson. Not affiliated with Infinite Digits, Erica Synths, ROLI or M-VAVE. Installing firmware is at your own risk.</p>
 <p>Builds updated <span data-v="updated">3 Dec 2026</span>. Installer 3, 4 Dec 2026.</p>
 </footer>
 </div>
