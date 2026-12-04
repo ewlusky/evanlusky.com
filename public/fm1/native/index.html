@@ -223,10 +223,10 @@ progress { width: 100%; height: 0.9rem; accent-color: var(--key); }
 <p class="meta"><a data-link="file" href="pikovibe-fm1-3.0.fwsc">Download the .fwsc</a> &middot; Source and manual: <a href="https://github.com/ewlusky/pikovibe/tree/main/fm1">ewlusky/pikovibe, fm1/</a> (MIT; the breaks are their makers') &middot; older: <a href="pikovibe-fm1-2.0.fwsc">2.0</a>, <a href="pikovibe-fm1-0.9.fwsc">0.9</a></p>
 </li>
 <li class="vibe fw" data-kind="loop" data-fw="fmloop">
-<p class="legend"><span class="kind">Chord synth and loop station</span><span>v<span data-v="version">1.0.1</span></span><span data-v="identity">FM-1_952010001</span></p>
+<p class="legend"><span class="kind">Chord synth and loop station</span><span>v<span data-v="version">1.1</span></span><span data-v="identity">FM-1_952010100</span></p>
 <h3>FMLOOP</h3>
-<p>A chip band in a loop pedal: the rebuild of LOOPTRON for the FM-1. Four parts, each a pixel creature: drums, bass, chords and lead. The metronome counts you in, a loop closes on the bar line by itself, and you stack layers or just play over it. On the chords every white key is a chord that fits and the black keys change it. On the bass and the lead the key lights show the notes of the chord that is sounding. Twenty-nine chord progressions, a band that can play itself, sixteen effects, and the song is kept when you stop.</p>
-<p class="caution">Version 1.0.1. Version 1.0 was installed and played on a real FM-1 on 4 December 2026: it starts, counts in, records and plays loops, plays the band and the effects, and keeps the song in the FM-1's memory. This version adds a readout of its own load and timing. If it does not start twice in a row it comes up in SAFE MODE, with no sound and only the updater: install any firmware from there.</p>
+<p>A chip band in a loop pedal: the rebuild of LOOPTRON for the FM-1. Four parts, each a pixel creature: drums, bass, chords and lead. The metronome counts you in, a loop closes on the bar line by itself, and you stack layers or just play over it. On the chords every white key is a chord that fits and the black keys change it. On the bass and the lead the key lights show the notes of the chord that is sounding. Twenty-nine chord progressions, a band that can play itself, and sixteen effect keys filled from a pool of twenty-four: hold a key and the knobs are that effect's own, knob 4 locks it on, SELECT puts another effect on the key. The song is kept when you stop.</p>
+<p class="caution">Version 1.1. Version 1.0 was installed and played on a real FM-1 on 4 December 2026: it starts, counts in, records and plays loops, plays the band and the effects, and keeps the song in the FM-1's memory. Version 1.1 gives every effect key its own knobs, a lock and a pool of twenty-four effects; it passes its tests in the simulator and has not been on a real FM-1 yet. If it does not start twice in a row it comes up in SAFE MODE, with no sound and only the updater: install any firmware from there.</p>
 <div class="btns">
 <button class="go solid" type="button" data-act="ask"><span>Install</span><small>on the FM-1 &middot; <span data-v="size">&nbsp;</span></small></button>
 <a class="go" data-link="try" href="https://joakimeriksson.github.io/fm1-emu/" target="_blank" rel="noopener"><span>Try it</span><small>in the browser</small></a>
@@ -261,15 +261,16 @@ progress { width: 100%; height: 0.9rem; accent-color: var(--key); }
 <dt>REC</dt><dd>Record on the chosen part, or stop recording. From a stop it counts one bar in first. Held: the last layer is taken back, held again it is back.</dd>
 <dt>PLAY / SAVE</dt><dd>Start from the top, or stop / keep what you just played as a layer.</dd>
 <dt>Keys</dt><dd>Drums: sixteen drums on the white keys, a black key held rolls the last one. Chords: a chord on every white key, and the black keys change it (C# major to minor and back, D# 7th, F# sus, G# add9, A# a half step lower). Tapped twice, a change stays. Bass and lead: notes.</dd>
-<dt>FX held + white keys</dt><dd>Repeat 4, 8, 16, buzz, half, double, reverse, tape stop, low-pass, high-pass, crush, gate, pump, echo, robot, wobble. Tapped twice, an effect stays. Meanwhile the four knobs are the four levels.</dd>
-<dt>HOME</dt><dd>Everything latched lets go. Held two seconds: a new song.</dd>
+<dt>FX held + white keys</dt><dd>Sixteen effect keys: repeat 4, 8, 16, bounce, half, scratch, reverse, tape stop, low-pass, high-pass, crush, gate, pump, echo, build, solo. An effect is on while its key is down. With FX held and no key down, the four knobs are the four levels.</dd>
+<dt>An effect key held</dt><dd>KNOB 1 to 3 are that effect's three values, named on the screen. KNOB 4 is the lock: to the right the effect stays on when you let go, to the left it is free. SELECT puts another effect on the key from the pool of twenty-four (also double, shuffle, freeze, sweep, drive, wash, robot, wobble, flange, harmony). HOME gives the key back what it came with.</dd>
+<dt>HOME</dt><dd>Everything locked or latched lets go. Held two seconds: a new song. Held two seconds with FX: all sixteen effect keys as they came.</dd>
 <dt>ARP / SEQ</dt><dd>The next way the chosen part plays by itself, held: off / the metronome on or off.</dd>
 <dt>SELECT / ALGORITHM / PRESETS</dt><dd>The tempo / the chord progression (29, FREE is none) / the chosen part's sound.</dd>
 <dt>KNOB 1&ndash;4</dt><dd>Four values of the chosen part, named on the screen. No two knobs do the same thing.</dd>
 <dt>GLO</dt><dd>Setup: key, scale, snap, count-in, the metronome's level, latency.</dd>
 </dl>
 </details>
-<p class="meta"><a data-link="file" href="fmloop-fm1-1.0.1.fwsc">Download the .fwsc</a> &middot; Source and manual: <a href="https://github.com/ewlusky/megamloop/tree/main/fmloop">ewlusky/megamloop, fmloop/</a> (MIT)</p>
+<p class="meta"><a data-link="file" href="fmloop-fm1-1.1.fwsc">Download the .fwsc</a> &middot; <a href="fmloop-fm1-1.0.1.fwsc">The version before (1.0.1)</a> &middot; Source and manual: <a href="https://github.com/ewlusky/megamloop/tree/main/fmloop">ewlusky/megamloop, fmloop/</a> (MIT)</p>
 </li>
 <li class="vibe fw" data-kind="loop" data-fw="looptron">
 <p class="legend"><span class="kind">Chiptune loop station</span><span>v<span data-v="version">0.9</span></span><span data-v="identity">FM-1_952</span></p>
