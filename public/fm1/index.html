@@ -102,6 +102,57 @@ h1 { font-size: 1.45rem; line-height: 1.1; letter-spacing: -0.01em; margin: 0 0 
 .tile .note { display: none; font-size: 0.92rem; }
 .more { display: none; margin: 0.35rem 0 0.5rem 0.3rem; font-size: 0.85rem; color: var(--muted); }
 .grid.notes .tile .note, .grid.notes .more { display: block; }
+/* The rating key: a narrow key joined to the right of each firmware. What shows is the
+   face; the real control is a select laid over it, so a tap opens the system's own picker. */
+.key { display: flex; align-items: stretch; }
+.key .tile { flex: 1 1 auto; min-width: 0; border-right: 0; border-radius: 8px 0 0 8px; }
+.rate {
+  position: relative; flex: 0 0 2.5rem; box-sizing: border-box; cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.2rem;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 0 8px 8px 0;
+  font: 700 1rem/1 var(--mono); color: var(--fg);
+}
+.rate select {
+  position: absolute; top: 0; left: 0; width: 100%; height: 100%; margin: 0; padding: 0;
+  opacity: 0; cursor: pointer; font-size: 16px;
+}
+.rate:focus-within { outline: 2px solid var(--link); outline-offset: 3px; }
+.rate:active { background: var(--press); }
+.rate-face { display: flex; align-items: baseline; gap: 0.1rem; }
+.rate-star { color: var(--warn); font-size: 0.8rem; }
+.rate-more { font-size: 0.55rem; color: var(--muted); }
+.rate[data-r=""] .rate-face, .rate[data-r="0"] .rate-face { color: var(--muted); }
+.rate[data-r=""] .rate-star { color: inherit; font-size: 1.1rem; }
+.row .rate { flex-basis: 2.75rem; min-height: 2.9rem; margin-left: -0.5rem; border-radius: 8px; }
+.gone .tile, .gone .what { opacity: 0.6; }
+.gone .name, .gone h3 { text-decoration: line-through; }
+.say { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.7rem; margin: 0.7rem 0 0; font-size: 0.85rem; color: var(--muted); }
+.say .chip { border-radius: 8px; padding: 0 0.8rem; font-size: 0.68rem; letter-spacing: 0.1em; color: var(--fg); }
+/* What just happened, with its one way back, stays in view wherever the list is scrolled. */
+.toast {
+  position: fixed; z-index: 5; left: 50%; transform: translateX(-50%);
+  bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+  width: max-content; max-width: calc(100% - 32px); box-sizing: border-box;
+  display: flex; align-items: center; gap: 0.8rem; margin: 0; padding: 0.55rem 0.6rem 0.55rem 1rem;
+  border-radius: 10px; background: var(--fg); color: var(--bg); font-size: 0.9rem;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+}
+.toast .chip { flex: 0 0 auto; border-radius: 8px; padding: 0 0.8rem; font-size: 0.68rem; letter-spacing: 0.1em; border-color: currentColor; color: inherit; }
+.setup { padding: 0 1rem 1rem; display: flex; flex-direction: column; gap: 0.7rem; font-size: 0.95rem; }
+.setup .setup { padding: 0; }
+.how + .how { margin-top: 0.6rem; }
+.setup p, .setup ol { margin: 0; }
+.setup ol { padding: 0 0 0 1.3rem; }
+.setup .state { color: var(--muted); }
+.setup .state.bad { color: var(--warn); }
+.setup form { display: flex; gap: 0.5rem; align-items: stretch; }
+.setup input, .setup textarea {
+  flex: 1 1 auto; min-width: 0; box-sizing: border-box; -webkit-appearance: none; appearance: none;
+  font: 16px/1.3 var(--mono); padding: 0.65rem 0.85rem; border-radius: 8px;
+  border: 1px solid var(--line); background: var(--bg); color: var(--fg);
+}
+.setup textarea { width: 100%; min-height: 9rem; font-size: 0.8rem; resize: vertical; }
+.setup .chip { border-radius: 8px; padding: 0 0.8rem; font-size: 0.68rem; letter-spacing: 0.1em; color: var(--fg); }
 .list { list-style: none; margin: 0; padding: 0; }
 .row { display: flex; align-items: center; gap: 1rem; padding: 0.95rem 0; border-bottom: 1px solid var(--line); }
 .what { flex: 1 1 auto; min-width: 0; }
@@ -118,7 +169,7 @@ a { color: var(--link); text-underline-offset: 2px; }
   font-weight: 700; font-size: 1rem; text-decoration: none;
 }
 .go:active { background: var(--press); }
-a:focus-visible, button:focus-visible, #q:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
 .foot { margin-top: 2rem; display: flex; flex-direction: column; gap: 0.7rem; font-size: 0.85rem; color: var(--muted); }
 .foot p { margin: 0; }
 .exits { display: flex; flex-wrap: wrap; gap: 0.4rem 1.3rem; font-weight: 600; font-size: 0.95rem; }
@@ -162,11 +213,13 @@ a:focus-visible, button:focus-visible, #q:focus-visible { outline: 2px solid var
 <div class="find">
 <input id="q" type="search" placeholder="Filter by name" aria-label="Filter the list" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go">
 <button type="button" class="chip" id="notes" aria-pressed="false">Notes</button>
+<button type="button" class="chip" id="best" aria-pressed="false" aria-label="Best rated first">Best first</button>
 </div>
 <div class="chips">
-<button type="button" class="chip" data-kind="all" aria-pressed="true">All</button><button type="button" class="chip" data-kind="synth" aria-pressed="false" aria-label="Synth">Synth</button><button type="button" class="chip" data-kind="groove" aria-pressed="false" aria-label="Groovebox">Groove</button><button type="button" class="chip" data-kind="drums" aria-pressed="false" aria-label="Drums">Drums</button><button type="button" class="chip" data-kind="chords" aria-pressed="false" aria-label="Chords">Chords</button><button type="button" class="chip" data-kind="other" aria-pressed="false" aria-label="Other">Other</button>
+<button type="button" class="chip" data-kind="all" aria-pressed="true">All</button><button type="button" class="chip" data-kind="synth" aria-pressed="false" aria-label="Synth">Synth</button><button type="button" class="chip" data-kind="groove" aria-pressed="false" aria-label="Groovebox">Groove</button><button type="button" class="chip" data-kind="drums" aria-pressed="false" aria-label="Drums">Drums</button><button type="button" class="chip" data-kind="chords" aria-pressed="false" aria-label="Chords">Chords</button><button type="button" class="chip" data-kind="other" aria-pressed="false" aria-label="Other">Other</button><button type="button" class="chip" data-kind="removed" id="removed" aria-pressed="false" hidden>Removed</button>
 </div>
 </form>
+<p class="say" id="rate-sync" role="status" hidden><span id="rate-sync-text"></span><button type="button" class="chip" id="rate-sync-go" hidden></button></p>
 <ul class="grid" id="list">
 <li class="item" data-kind="synth" data-name="a22 a22" data-key="a22 a22 synth a22 fm workstation with fourteen engines and a four track tape"><a class="tile" data-id="a22" href="https://thefirmwarehub.com/?q=a22#fw-a22" aria-label="Install A22 from The Firmware Hub"><span class="name">A22</span><span class="legend"><span class="kind">Synth</span></span><span class="note">FM workstation with fourteen engines and a four-track tape.</span></a><p class="more">by <a href="https://github.com/abektes/a22">A22</a></p></li>
 <li class="item" data-kind="groove" data-name="alter alter" data-key="alter alter groovebox forban5929 euclidean groove machine for industrial techno"><a class="tile" data-id="alter" href="https://thefirmwarehub.com/?q=alter#fw-alter" aria-label="Install ALTER from The Firmware Hub"><span class="name">ALTER</span><span class="legend"><span class="kind">Groovebox</span></span><span class="note">Euclidean groove machine for industrial techno.</span></a><p class="more">by <a href="https://github.com/Forban5929/Alter-FM1">Forban5929</a> &middot; <a href="https://forban5929.github.io/Alter-FM1/editor/guide.html">Cheat sheet</a></p></li>
@@ -201,18 +254,18 @@ a:focus-visible, button:focus-visible, #q:focus-visible { outline: 2px solid var
 <li class="item" data-kind="groove" data-name="spampy spampy" data-key="spampy spampy groovebox spampy droid five track synthwave groovebox"><a class="tile" data-id="spampy" href="https://thefirmwarehub.com/?q=spampy#fw-spampy" aria-label="Install SPAMPY from The Firmware Hub"><span class="name">SPAMPY</span><span class="legend"><span class="kind">Groovebox</span><span class="stick">Stick 1.2-r080</span></span><span class="note">Five-track synthwave groovebox.</span></a><p class="more">by <a href="https://github.com/Spampy-Droid/SPAMPY-0.0-r949">Spampy-Droid</a></p></li>
 <li class="item" data-kind="groove" data-name="vallee valle" data-key="vallee valle groovebox tammygucci moodbox that writes a song for you or lets you write one"><a class="tile" data-id="valle" href="https://thefirmwarehub.com/?q=valle#fw-valle" aria-label="Install Vall&#233;e from The Firmware Hub"><span class="name">Vall&#233;e</span><span class="legend"><span class="kind">Groovebox</span></span><span class="note">Moodbox that writes a song for you or lets you write one.</span></a><p class="more">by <a href="https://github.com/tammygucci/valee">tammygucci</a> &middot; <a href="https://tammygucci.github.io/valee/webapp/installer/brand/vallee_cheatsheet.pdf">Cheat sheet</a></p></li>
 </ul>
-<p class="group-note" id="none" hidden>Nothing matches. Clear the filter to see all 32.</p>
+<p class="group-note" id="none" hidden>Nothing matches. Clear the filter to see them all.</p>
 <p class="group-note">The 9 marked Stick are also on the StickS3, at the version shown, loaded 1 Dec 2026. The Hub always installs the newest release. Notes shows what each one is, who made it and its cheat sheet.</p>
 </section>
 
-<section class="group later" aria-labelledby="other-title">
+<section class="group later" id="other" aria-labelledby="other-title">
 <div class="group-head legend">
 <h2 id="other-title">Maker's own installer</h2>
-<span>2 firmwares</span>
+<span id="other-count">2 firmwares</span>
 </div>
 <ul class="list">
-<li class="row"><div class="what"><p class="legend">Groovebox</p><h3>nullwave</h3><p class="desc">Six channels, each a synth, a drum kit or a sampler.</p><p class="meta">by <a href="https://github.com/nullwave-cc/fm1">nullwave</a> &middot; <a href="https://nullwave.cc/fm1/quick-start">Quick start</a></p><p class="caution">Its page asks for Chrome or Edge. Not tried on a phone.</p></div><a class="go" href="https://nullwave.cc/fm1/installer/" aria-label="Open the installer for nullwave">Installer</a></li>
-<li class="row"><div class="what"><p class="legend">Sampler</p><h3>SAMPLA</h3><p class="desc">Sampler: record over USB, slice and sequence.</p><p class="meta">by <a href="https://danzaimusic.com/firmware/">DanZai</a></p><p class="caution">Computer only. Its maker says phones will not work.</p></div><a class="go" href="https://danzaimusic.com/firmware/sampla/" aria-label="Open the installer for SAMPLA">Installer</a></li>
+<li class="row" data-rate="nullwave" data-kind="groove"><div class="what"><p class="legend">Groovebox</p><h3>nullwave</h3><p class="desc">Six channels, each a synth, a drum kit or a sampler.</p><p class="meta">by <a href="https://github.com/nullwave-cc/fm1">nullwave</a> &middot; <a href="https://nullwave.cc/fm1/quick-start">Quick start</a></p><p class="caution">Its page asks for Chrome or Edge. Not tried on a phone.</p></div><a class="go" href="https://nullwave.cc/fm1/installer/" aria-label="Open the installer for nullwave">Installer</a></li>
+<li class="row" data-rate="sampla" data-kind="other"><div class="what"><p class="legend">Sampler</p><h3>SAMPLA</h3><p class="desc">Sampler: record over USB, slice and sequence.</p><p class="meta">by <a href="https://danzaimusic.com/firmware/">DanZai</a></p><p class="caution">Computer only. Its maker says phones will not work.</p></div><a class="go" href="https://danzaimusic.com/firmware/sampla/" aria-label="Open the installer for SAMPLA">Installer</a></li>
 </ul>
 </section>
 
@@ -227,11 +280,31 @@ a:focus-visible, button:focus-visible, #q:focus-visible { outline: 2px solid var
 <p class="note">A new firmware may not read what the last one saved. Back up first if you want to keep it.</p>
 </details>
 
+<details class="how" id="rate-setup" hidden>
+<summary class="legend">Ratings</summary>
+<div class="setup">
+<p>The key on the right of each firmware rates it: 5 is a favourite, 0 takes it off the page. The ones taken off wait under Removed, where any other rating brings one back.</p>
+<p class="state" id="setup-state" role="status">Ratings are kept on this device only.</p>
+<div class="setup" id="setup-off">
+<p>To save them for good and share them between devices, this page needs a GitHub key. The key can do one thing only: edit issues on this site's repository, where the ratings are kept.</p>
+<ol>
+<li><a href="https://github.com/settings/personal-access-tokens/new?name=FM-1+ratings&amp;description=Lets+evanlusky.com%2Ffm1+save+firmware+ratings+to+one+issue&amp;expires_in=366&amp;issues=write" target="_blank" rel="noopener">Make the key on GitHub</a>. Under Repository access pick Only select repositories and choose evanlusky.com, then press Generate token.</li>
+<li>Paste the key here and press Connect.</li>
+</ol>
+<form id="setup-form"><input id="setup-key" type="password" placeholder="github_pat_..." aria-label="GitHub key" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"><button type="submit" class="chip" id="setup-go">Connect</button></form>
+</div>
+<p id="setup-on" hidden><button type="button" class="chip" id="setup-forget">Forget the key on this device</button></p>
+<p><button type="button" class="chip" id="setup-copy">Copy ratings as text</button></p>
+<textarea id="setup-text" readonly hidden aria-label="Ratings as text"></textarea>
+</div>
+</details>
+
 <footer class="foot">
 <p class="exits"><a href="https://thefirmwarehub.com/#official">Back to the official firmware</a><a href="https://thefirmwarehub.com/tools/rescue/">Rescue a stuck FM-1</a></p>
 <p>Firmware list: <a href="https://thefirmwarehub.com/">The Firmware Hub, thefirmwarehub.com</a>, used under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. This page is a selection from it with the descriptions rewritten. Each firmware belongs to its maker, named and linked under Notes.</p>
 <p>Links checked 2 Dec 2026.</p>
 </footer>
+<p class="toast" id="toast" role="status" hidden><span id="toast-text"></span><button type="button" class="chip" id="toast-go"></button></p>
 </div>
 <script>
 (function () {
@@ -240,8 +313,10 @@ a:focus-visible, button:focus-visible, #q:focus-visible { outline: 2px solid var
   var items = [].slice.call(list.querySelectorAll('.item'));
   var tools = d.getElementById('tools'), q = d.getElementById('q');
   var none = d.getElementById('none'), count = d.getElementById('count');
-  var notesBtn = d.getElementById('notes');
+  var notesBtn = d.getElementById('notes'), bestBtn = d.getElementById('best');
+  var removedChip = d.getElementById('removed');
   var recentBox = d.getElementById('recent'), recentList = d.getElementById('recent-list');
+  var otherBox = d.getElementById('other'), otherCount = d.getElementById('other-count');
   var chips = [].slice.call(tools.querySelectorAll('.chip[data-kind]'));
   var kind = 'all', RECENT = 'fm1.recent', NOTES = 'fm1.notes';
   var marks = new RegExp('[' + String.fromCharCode(768) + '-' + String.fromCharCode(879) + ']', 'g');
@@ -253,18 +328,366 @@ a:focus-visible, button:focus-visible, #q:focus-visible { outline: 2px solid var
   }
   function get(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
   function put(k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} }
+  function drop(k) { try { window.localStorage.removeItem(k); } catch (e) {} }
+  function own(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
+  function some(o) { for (var k in o) if (own(o, k)) return true; return false; }
+  function plural(n) { return n + (n === 1 ? ' firmware' : ' firmwares'); }
+
+  // Ratings. A rating is 5 (a favourite) down to 1, or 0 for "take it off the page"; a
+  // firmware with no rating has none recorded. They live in the text of one GitHub issue,
+  // so they outlast this browser and can be read from anywhere. Anyone may read that
+  // issue. Writing it takes a GitHub key that is allowed to edit it, and the key never
+  // leaves this browser except to go to GitHub.
+  var ISSUE = 'https://api.github.com/repos/ewlusky/evanlusky.com/issues/9';
+  var SAVED = 'fm1.ratings', WAITING = 'fm1.ratings.waiting', KEY = 'fm1.ratings.key', BEST = 'fm1.ratings.best';
+  var STAR = '\u2605', OPTIONS = [['', 'Not rated'], ['5', '5 ' + STAR + STAR + STAR + STAR + STAR],
+    ['4', '4 ' + STAR + STAR + STAR + STAR], ['3', '3 ' + STAR + STAR + STAR], ['2', '2 ' + STAR + STAR],
+    ['1', '1 ' + STAR], ['0', '0 \u00b7 take it off the page']];
+  var rated = {}, order = [], ids = [], rows = [];
+  var saved = tidy(readMap(SAVED), false);     // what the issue held when last read
+  var waiting = tidy(readMap(WAITING), true);  // changes made here that are not written yet
+  var key = get(KEY) || '', keyBad = false, trouble = '';
+  var reading = false, writing = false, more = false, lastRead = 0, tries = 0, timer = 0, saves = 0;
+  var nudged = false, toastTimer = 0;
+  var syncBox = d.getElementById('rate-sync'), syncText = d.getElementById('rate-sync-text');
+  var syncGo = d.getElementById('rate-sync-go'), syncFn = null;
+  var toastBox = d.getElementById('toast'), toastText = d.getElementById('toast-text');
+  var toastGo = d.getElementById('toast-go'), toastFn = null;
+  var setup = d.getElementById('rate-setup'), setupState = d.getElementById('setup-state');
+  var setupOff = d.getElementById('setup-off'), setupOn = d.getElementById('setup-on');
+  var setupForm = d.getElementById('setup-form'), setupKey = d.getElementById('setup-key');
+  var setupGo = d.getElementById('setup-go'), setupNote = '';
+  var copyBtn = d.getElementById('setup-copy'), copyText = d.getElementById('setup-text');
+
+  function readMap(k) {
+    var v;
+    try { v = JSON.parse(get(k) || '{}'); } catch (e) { v = {}; }
+    return v && typeof v === 'object' && !(v instanceof Array) ? v : {};
+  }
+  function putMap(k, v) { put(k, JSON.stringify(v)); }
+  function isRating(n) { return typeof n === 'number' && n >= 0 && n <= 5 && n === Math.floor(n); }
+  function str(v) { return typeof v === 'string' ? v.slice(0, 200) : ''; }
+  // Keeps only what reads as a rating, whatever was in the issue or in this browser's store.
+  function tidy(map, blanks) {
+    var out = {}, k, v;
+    for (k in map) if (own(map, k) && /^[a-z0-9]{1,40}$/.test(k)) {
+      v = map[k];
+      if (v && typeof v === 'object' && (isRating(v.rating) || (blanks && v.rating === null))) out[k] = v;
+    }
+    return out;
+  }
+  function ratingOf(id) {
+    if (own(waiting, id)) return waiting[id].rating;
+    return own(saved, id) ? saved[id].rating : null;
+  }
+  function gone(id) { return ratingOf(id) === 0; }
+  function view() { return order.map(ratingOf); }
+  // One line of the store: the rating with enough beside it to be read without this page.
+  function record(id, v) {
+    var t = rated[id];
+    return {
+      rating: v.rating, name: t ? t.name : str(v.name), kind: t ? t.kind : str(v.kind),
+      source: t ? t.source : str(v.source), at: str(v.at)
+    };
+  }
+  function parse(body) {
+    var m = /```json\s*([\s\S]*?)```/.exec(String(body || '')), j;
+    if (!m) return null;
+    try { j = JSON.parse(m[1]); } catch (e) { return null; }
+    if (!j || typeof j !== 'object' || !j.ratings || typeof j.ratings !== 'object') return null;
+    return tidy(j.ratings, false);
+  }
+  function compose(all) {
+    var doc = { schema: 1, updated: new Date().toISOString(), ratings: {} }, keys = [], k;
+    for (k in all) if (own(all, k)) keys.push(k);
+    keys.sort(function (a, b) { return (all[b].rating - all[a].rating) || (a < b ? -1 : 1); });
+    keys.forEach(function (id) { doc.ratings[id] = all[id]; });
+    return 'Data store for the firmware ratings on https://evanlusky.com/fm1/. The page rewrites ' +
+      'this text whenever a rating changes, so please do not edit it by hand.\n\n' +
+      '5 is a favourite, 1 is the least liked, 0 means "take it off the page". A firmware that ' +
+      'is not listed has no rating yet.\n\n```json\n' + JSON.stringify(doc, null, 2) + '\n```\n';
+  }
+  function ask(method, withKey, body) {
+    var h = { Accept: 'application/vnd.github+json' }, o = { method: method, headers: h, cache: 'no-store' };
+    if (withKey) h.Authorization = 'Bearer ' + withKey;
+    if (body) { h['Content-Type'] = 'application/json'; o.body = JSON.stringify(body); }
+    return window.fetch(ISSUE, o).then(function (r) {
+      if (r.ok) return r.json();
+      var e = new Error('GitHub answered ' + r.status);
+      e.status = r.status;
+      throw e;
+    });
+  }
+
+  // Takes in what the issue holds. A change waiting here gives way to a newer one made
+  // on another device.
+  function take(theirs) {
+    var before = JSON.stringify(view()), id, fewer = false;
+    for (id in waiting) if (own(waiting, id) && own(theirs, id) && str(theirs[id].at) > str(waiting[id].at)) {
+      delete waiting[id];
+      fewer = true;
+    }
+    if (fewer) putMap(WAITING, waiting);
+    saved = theirs;
+    putMap(SAVED, saved);
+    if (JSON.stringify(view()) !== before) drawAll(true);
+  }
+  function read() {
+    var then = saves;
+    if (!window.fetch || reading) return;
+    reading = true;
+    ask('GET', keyBad ? '' : key).then(null, function (e) {
+      // A key GitHub has stopped accepting must not keep the ratings from showing.
+      if (key && !keyBad && e.status === 401) { keyBad = true; return ask('GET', ''); }
+      throw e;
+    }).then(function (issue) {
+      var theirs = parse(issue.body);
+      reading = false;
+      // A save that finished while this was on its way has already put newer ratings here.
+      if (then !== saves) { tell(); return; }
+      lastRead = Date.now();
+      if (theirs) take(theirs);
+      tell();
+      if (some(waiting)) write();
+    }, function () { reading = false; tell(); });
+  }
+  // Reads the issue, lays the waiting changes over it and writes it back. Reading first
+  // means two devices that rated different firmwares both keep their ratings.
+  function push(k, always) {
+    var sent = {}, id;
+    for (id in waiting) if (own(waiting, id)) sent[id] = waiting[id];
+    return ask('GET', k).then(function (issue) {
+      var all = parse(issue.body) || tidy(saved, false), changed = always, id;
+      for (id in sent) if (own(sent, id)) {
+        if (own(all, id) && str(all[id].at) > str(sent[id].at)) continue;
+        if (sent[id].rating === null) {
+          if (own(all, id)) { delete all[id]; changed = true; }
+        } else if (!own(all, id) || all[id].rating !== sent[id].rating) {
+          all[id] = { rating: sent[id].rating, at: sent[id].at };
+          changed = true;
+        }
+      }
+      for (id in all) if (own(all, id)) all[id] = record(id, all[id]);
+      if (!changed) return all;
+      return ask('PATCH', k, { body: compose(all) }).then(function () { return all; });
+    }).then(function (all) {
+      var before = JSON.stringify(view()), id;
+      for (id in sent) if (own(sent, id) && own(waiting, id) && waiting[id].at === sent[id].at) delete waiting[id];
+      putMap(WAITING, waiting);
+      saved = all;
+      putMap(SAVED, saved);
+      saves++;
+      lastRead = Date.now();
+      if (JSON.stringify(view()) !== before) drawAll(true);
+    });
+  }
+  function soon() { clearTimeout(timer); timer = setTimeout(write, 1200); }
+  function write() {
+    clearTimeout(timer);
+    if (!key || keyBad || !window.fetch || !some(waiting)) { tell(); return; }
+    if (writing) { more = true; return; }
+    writing = true;
+    trouble = '';
+    tell();
+    push(key, false).then(function () {
+      writing = false;
+      tries = 0;
+      if (more || some(waiting)) { more = false; soon(); }
+      tell();
+    }, function (e) {
+      writing = false;
+      more = false;
+      if (e.status === 401) keyBad = true;
+      else if (e.status) trouble = 'GitHub would not take the ratings (it answered ' + e.status + '). They are kept on this device.';
+      else trouble = 'GitHub could not be reached. The ratings are kept on this device and go up later.';
+      if (!e.status && tries < 2) { tries++; timer = setTimeout(write, 20000); }
+      tell();
+      if (keyBad) toast('GitHub no longer accepts the key on this device.', 'New key', openSetup);
+      else toast(trouble, 'Try again', retry);
+    });
+  }
+  function retry() { tries = 0; trouble = ''; hideToast(); write(); }
+  function wake() {
+    if (Date.now() - lastRead > 30000) read();
+    else if (some(waiting)) write();
+  }
+
+  function toast(text, label, fn) {
+    toastText.textContent = text;
+    toastGo.textContent = label;
+    toastFn = fn;
+    toastBox.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(fade, 12000);
+  }
+  // It stays while the keyboard is on its button, so it cannot vanish from under a key press.
+  function fade() {
+    if (toastBox.contains(d.activeElement)) { toastTimer = setTimeout(fade, 4000); return; }
+    hideToast();
+  }
+  function hideToast() { clearTimeout(toastTimer); toastBox.hidden = true; toastFn = null; }
+  function openSetup() {
+    hideToast();
+    setup.open = true;
+    if (setup.scrollIntoView) setup.scrollIntoView();
+    if (!setupOff.hidden) try { setupKey.focus(); } catch (e) {}
+  }
+  // The line under the filter says where the ratings are; the Ratings panel says it again
+  // beside the place to change it.
+  function tell() {
+    var n = 0, k, text, label = '', fn = null, state, bad = false;
+    for (k in waiting) if (own(waiting, k)) n++;
+    if (!key) {
+      state = 'Ratings are kept on this device only.';
+      if (n) {
+        text = (n === 1 ? '1 rating is' : n + ' ratings are') + ' on this device only.';
+        label = 'Save for good';
+        fn = openSetup;
+      } else text = 'Rate a firmware with the key on its right: 5 is a favourite, 0 takes it off the page.';
+    } else if (keyBad) {
+      text = 'GitHub no longer accepts the key on this device, so new ratings stay here.';
+      state = 'GitHub no longer accepts the key on this device. It may have run out. Make a new one below.';
+      label = 'New key';
+      fn = openSetup;
+      bad = true;
+    } else if (trouble) {
+      text = trouble;
+      state = 'This device is connected, but the last save did not go through.';
+      label = 'Try again';
+      fn = retry;
+      bad = true;
+    } else if (writing || n) {
+      text = 'Saving\u2026';
+      state = 'This device is connected. Ratings save to GitHub.';
+    } else {
+      text = 'Ratings are saved to GitHub.';
+      state = 'This device is connected. Ratings save to GitHub.';
+    }
+    syncText.textContent = text;
+    syncGo.textContent = label;
+    syncGo.hidden = !fn;
+    syncFn = fn;
+    syncBox.hidden = false;
+    setupState.textContent = setupNote || state;
+    setupState.className = setupNote || bad ? 'state bad' : 'state';
+    setupOff.hidden = !!key && !keyBad;
+    setupOn.hidden = !key;
+  }
+
+  function draw(id) {
+    var t = rated[id], r = ratingOf(id);
+    t.label.setAttribute('data-r', r === null ? '' : String(r));
+    t.num.textContent = r === null ? '' : r === 0 ? '\u2715' : String(r);
+    t.star.textContent = r === null ? '\u2606' : r === 0 ? '' : STAR;
+    t.select.value = r === null ? '' : String(r);
+    if (r === 0) t.el.classList.add('gone'); else t.el.classList.remove('gone');
+  }
+  // Best first: 5 down to 1, then the ones not rated yet, each group in the page's own order.
+  function sortList() {
+    var keys = ids.slice();
+    function rank(id) { var r = ratingOf(id); return r === null ? 0.5 : r; }
+    if (bestBtn.getAttribute('aria-pressed') === 'true') {
+      keys.sort(function (a, b) { return (rank(b) - rank(a)) || (rated[a].n - rated[b].n); });
+    }
+    keys.forEach(function (id) { list.appendChild(rated[id].el); });
+  }
+  function others() {
+    var left = 0, seen = 0, away = kind === 'removed';
+    rows.forEach(function (id) {
+      var out = gone(id);
+      rated[id].el.hidden = out && !away;
+      if (!out) left++;
+      if (!rated[id].el.hidden) seen++;
+    });
+    if (otherCount) otherCount.textContent = plural(left);
+    if (otherBox) otherBox.hidden = rows.length > 0 && seen === 0;
+  }
+  function drawAll(resort) {
+    order.forEach(draw);
+    if (resort) sortList();
+    apply();
+    drawRecent();
+  }
+  function setRating(id, n) {
+    var was = ratingOf(id), t = rated[id];
+    if (n === was) return;
+    waiting[id] = { rating: n, at: new Date().toISOString() };
+    putMap(WAITING, waiting);
+    draw(id);
+    apply();
+    drawRecent();
+    trouble = '';
+    tries = 0;
+    if (key && !keyBad) soon();
+    tell();
+    if (n === 0) {
+      toast(t.name + ' is off the page.', 'Undo', function () { hideToast(); setRating(id, was); });
+      // The key that was just used is hidden now; the way back takes the keyboard's place.
+      try { toastGo.focus({ preventScroll: true }); } catch (e) {}
+    } else if (!key && !nudged) {
+      nudged = true;
+      toast('Ratings are on this device only.', 'Save for good', openSetup);
+    } else if (toastFn && toastGo.textContent === 'Undo') hideToast();
+  }
+  function addRate(t, host) {
+    var label = d.createElement('label'), face = d.createElement('span'), caret = d.createElement('span');
+    var select = d.createElement('select');
+    label.className = 'rate';
+    face.className = 'rate-face';
+    face.setAttribute('aria-hidden', 'true');
+    t.num = d.createElement('span');
+    t.star = d.createElement('span');
+    t.star.className = 'rate-star';
+    face.appendChild(t.num);
+    face.appendChild(t.star);
+    caret.className = 'rate-more';
+    caret.setAttribute('aria-hidden', 'true');
+    caret.textContent = '\u25be';
+    select.setAttribute('aria-label', 'Rating for ' + t.name);
+    OPTIONS.forEach(function (o) {
+      var op = d.createElement('option');
+      op.value = o[0];
+      op.textContent = o[1];
+      select.appendChild(op);
+    });
+    select.addEventListener('change', function () { setRating(t.id, select.value === '' ? null : +select.value); });
+    label.appendChild(face);
+    label.appendChild(caret);
+    label.appendChild(select);
+    host.appendChild(label);
+    t.label = label;
+    t.select = select;
+    rated[t.id] = t;
+    order.push(t.id);
+  }
+  function asText() {
+    var lines = ['FM-1 firmware ratings from evanlusky.com/fm1/, ' + new Date().toISOString().slice(0, 10)], by = {};
+    order.forEach(function (id) {
+      var r = ratingOf(id), k = r === null ? 'none' : String(r);
+      (by[k] = by[k] || []).push(rated[id].name + ' (' + id + ')');
+    });
+    ['5', '4', '3', '2', '1'].forEach(function (k) { if (by[k]) lines.push(k + ': ' + by[k].join(', ')); });
+    if (by['0']) lines.push('0, take off the page: ' + by['0'].join(', '));
+    if (by.none) lines.push('Not rated: ' + by.none.join(', '));
+    return lines.join('\n');
+  }
 
   function has(text, words) {
     for (var j = 0; j < words.length; j++) if (words[j] && text.indexOf(words[j]) < 0) return false;
     return true;
   }
   // Names win: if what was typed is in any name, only those show. Otherwise it is
-  // looked for in the kind, the maker and the note as well.
+  // looked for in the kind, the maker and the note as well. A firmware rated 0 is off
+  // the page: it shows under Removed and nowhere else.
   function apply() {
     var words = fold(q.value).split(' '), typed = words.join('') !== '';
-    var shown = 0, byName = false, i, ok, inKind = [];
+    var shown = 0, total = 0, off = 0, byName = false, i, ok, out, inKind = [];
+    order.forEach(function (id) { if (gone(id)) off++; });
+    if (kind === 'removed' && !off) pick('all');
     for (i = 0; i < items.length; i++) {
-      inKind[i] = kind === 'all' || items[i].getAttribute('data-kind') === kind;
+      out = gone(ids[i]);
+      if (kind === 'removed' ? out : !out) total++;
+      inKind[i] = kind === 'removed' ? out : !out && (kind === 'all' || items[i].getAttribute('data-kind') === kind);
       if (typed && inKind[i] && has(items[i].getAttribute('data-name') || '', words)) byName = true;
     }
     for (i = 0; i < items.length; i++) {
@@ -274,7 +697,17 @@ a:focus-visible, button:focus-visible, #q:focus-visible { outline: 2px solid var
       if (ok) shown++;
     }
     none.hidden = shown !== 0;
-    count.textContent = shown === items.length ? items.length + ' firmwares' : shown + ' of ' + items.length;
+    none.textContent = kind === 'removed' ? 'None of the removed ones is in this list.'
+      : total ? 'Nothing matches. Clear the filter to see all ' + total + '.'
+      : 'Every firmware in this list has been taken off. They are under Removed.';
+    count.textContent = shown === total ? plural(total) : shown + ' of ' + total;
+    removedChip.textContent = 'Removed ' + off;
+    removedChip.hidden = off === 0;
+    others();
+  }
+  function pick(k) {
+    kind = k;
+    chips.forEach(function (x) { x.setAttribute('aria-pressed', x.getAttribute('data-kind') === k ? 'true' : 'false'); });
   }
 
   function recent() {
@@ -284,14 +717,15 @@ a:focus-visible, button:focus-visible, #q:focus-visible { outline: 2px solid var
     return v.filter(function (x) { return typeof x === 'string'; }).slice(0, 4);
   }
   function drawRecent() {
-    var ids = recent(), n = 0, i, src, li;
+    var keys = recent(), n = 0, i, id, src, li;
     while (recentList.firstChild) recentList.removeChild(recentList.firstChild);
-    for (i = 0; i < ids.length; i++) {
-      src = list.querySelector('.tile[data-id="' + ids[i].replace(/[^a-z0-9]/g, '') + '"]');
-      if (!src) continue;
+    for (i = 0; i < keys.length; i++) {
+      id = keys[i].replace(/[^a-z0-9]/g, '');
+      src = list.querySelector('.tile[data-id="' + id + '"]');
+      if (!src || gone(id)) continue;
       li = d.createElement('li');
       li.className = 'item';
-      li.setAttribute('data-kind', src.parentNode.getAttribute('data-kind'));
+      li.setAttribute('data-kind', rated[id].kind);
       li.appendChild(src.cloneNode(true));
       recentList.appendChild(li);
       n++;
@@ -300,14 +734,34 @@ a:focus-visible, button:focus-visible, #q:focus-visible { outline: 2px solid var
   }
   function remember(id) {
     if (!id) return;
-    var ids = recent().filter(function (x) { return x !== id; });
-    ids.unshift(id);
-    put(RECENT, JSON.stringify(ids.slice(0, 4)));
+    var keys = recent().filter(function (x) { return x !== id; });
+    keys.unshift(id);
+    put(RECENT, JSON.stringify(keys.slice(0, 4)));
   }
   function setNotes(on) {
     list.className = on ? 'grid notes' : 'grid';
     notesBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
   }
+
+  items.forEach(function (li, i) {
+    var tile = li.querySelector('.tile'), by = li.querySelector('.more a'), wrap = d.createElement('div');
+    wrap.className = 'key';
+    li.insertBefore(wrap, tile);
+    wrap.appendChild(tile);
+    ids[i] = tile.getAttribute('data-id');
+    addRate({
+      id: ids[i], name: tile.querySelector('.name').textContent, kind: li.getAttribute('data-kind'),
+      source: by ? by.href : '', el: li, n: i
+    }, wrap);
+  });
+  [].slice.call(d.querySelectorAll('.row[data-rate]')).forEach(function (row, i) {
+    var id = row.getAttribute('data-rate'), by = row.querySelector('.meta a');
+    rows.push(id);
+    addRate({
+      id: id, name: row.querySelector('h3').textContent, kind: row.getAttribute('data-kind'),
+      source: by ? by.href : '', el: row, n: items.length + i
+    }, row);
+  });
 
   d.addEventListener('click', function (e) {
     var t = e.target;
@@ -318,8 +772,7 @@ a:focus-visible, button:focus-visible, #q:focus-visible { outline: 2px solid var
   }, true);
   chips.forEach(function (c) {
     c.addEventListener('click', function () {
-      kind = c.getAttribute('data-kind');
-      chips.forEach(function (x) { x.setAttribute('aria-pressed', x === c ? 'true' : 'false'); });
+      pick(c.getAttribute('data-kind'));
       apply();
     });
   });
@@ -327,6 +780,12 @@ a:focus-visible, button:focus-visible, #q:focus-visible { outline: 2px solid var
     var on = notesBtn.getAttribute('aria-pressed') !== 'true';
     setNotes(on);
     put(NOTES, on ? '1' : '0');
+  });
+  bestBtn.addEventListener('click', function () {
+    var on = bestBtn.getAttribute('aria-pressed') !== 'true';
+    bestBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    put(BEST, on ? '1' : '0');
+    sortList();
   });
   q.addEventListener('input', apply);
   q.addEventListener('search', apply);
@@ -336,12 +795,69 @@ a:focus-visible, button:focus-visible, #q:focus-visible { outline: 2px solid var
     if (visible.length === 1) visible[0].querySelector('.tile').click();
     else q.blur();
   });
-  window.addEventListener('pageshow', drawRecent);
+  syncGo.addEventListener('click', function () { if (syncFn) syncFn(); });
+  toastGo.addEventListener('click', function () { if (toastFn) toastFn(); });
+  setupForm.addEventListener('submit', function (e) {
+    var k = setupKey.value.replace(/\s+/g, '');
+    e.preventDefault();
+    if (!k || setupGo.disabled) return;
+    if (!window.fetch) { setupNote = 'This browser cannot reach GitHub from a page.'; tell(); return; }
+    setupGo.disabled = true;
+    setupNote = 'Checking the key\u2026';
+    tell();
+    // The check is a real save: it only passes if this key can write the ratings.
+    push(k, true).then(function () {
+      key = k;
+      keyBad = false;
+      trouble = '';
+      setupNote = '';
+      put(KEY, k);
+      setupKey.value = '';
+      setupGo.disabled = false;
+      hideToast();
+      tell();
+    }, function (err) {
+      setupNote = err.status === 401 ? 'GitHub did not accept that key. Check that all of it was pasted.'
+        : err.status === 403 || err.status === 404 ? 'That key may not edit the ratings. Make it again with the evanlusky.com repository chosen and Issues left on Read and write.'
+        : err.status ? 'GitHub answered ' + err.status + '. Try again in a moment.'
+        : 'GitHub could not be reached. Try again in a moment.';
+      setupGo.disabled = false;
+      tell();
+    });
+  });
+  setupKey.addEventListener('input', function () { if (setupNote && !setupGo.disabled) { setupNote = ''; tell(); } });
+  d.getElementById('setup-forget').addEventListener('click', function () {
+    key = '';
+    keyBad = false;
+    trouble = '';
+    setupNote = '';
+    drop(KEY);
+    tell();
+  });
+  copyBtn.addEventListener('click', function () {
+    var text = asText();
+    function done() {
+      copyBtn.textContent = 'Copied';
+      setTimeout(function () { copyBtn.textContent = 'Copy ratings as text'; }, 2000);
+    }
+    copyText.value = text;
+    copyText.hidden = false;
+    copyText.focus();
+    copyText.select();
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, function () {});
+    else try { if (d.execCommand('copy')) done(); } catch (e) {}
+  });
+  window.addEventListener('pageshow', function () { drawRecent(); wake(); });
+  d.addEventListener('visibilitychange', function () { if (!d.hidden) wake(); });
+  window.addEventListener('online', wake);
 
   tools.hidden = false;
+  setup.hidden = false;
   if (get(NOTES) === '1') setNotes(true);
-  apply();
-  drawRecent();
+  if (get(BEST) === '1') bestBtn.setAttribute('aria-pressed', 'true');
+  drawAll(true);
+  tell();
+  read();
 })();
 </script>
 </body>
