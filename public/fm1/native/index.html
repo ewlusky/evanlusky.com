@@ -163,20 +163,22 @@ progress { width: 100%; height: 0.9rem; accent-color: var(--key); }
 <div class="step-head"><span class="num">2</span><h2 id="s2">Install</h2></div>
 <ul class="vibes one">
 <li class="vibe fw" data-kind="drums" data-fw="pikovibe">
-<p class="legend"><span class="kind">Break chopper with a ghost</span><span>v<span data-v="version">3.0</span></span><span data-v="identity">FM-1_951030000</span></p>
+<p class="legend"><span class="kind">Break chopper with a ghost</span><span>v<span data-v="version">3.1</span></span><span data-v="identity">FM-1_951030100</span></p>
 <h3>PIKOVIBE, FM-1 edition</h3>
-<p>Breaks, cut live, after the Pikocore. Ten recorded breaks, sixteen slices on the white keys, and on the eleven black keys a library of thirty-two punch-in effects: any effect on any key, eight keys listening to how hard you lean on them. Hold a black key and the knobs are that key's: KNOB 1&ndash;3 shape its effect, KNOB 4 locks it on (right) and lets it go (left), SELECT gives the key another effect. Turn GHOST up and a second, invisible player presses the same slices and keys for you; KEEP loops what it just did, FILL sends it all in, HOME held puts everything back. A tape loop grabs the last bars and takes layers. The line on the screen is where the sound is really read from.</p>
-<p class="meta">All thirty-two effects over the plain break, a bar each, in SELECT's order (74 seconds, the engine by itself): ROLL, BOUNCE, BUILD, TRIPLET, SHUFFLE, HALF, BEND, STOP, SCRATCH, STRETCH, REVERSE, SWEEP, WAH, VOWEL, KILL, RADIO, FUZZ, CRUSH, RING, COMB, FLANGE, PHASE, WOW, FM, UNISON, OCTAVE, CHOP, PUMP, PAN, NOISE, ECHO, VERB.</p>
-<audio controls preload="none" src="pikovibe/effects.mp3" aria-label="PIKOVIBE: all thirty-two effects over the plain break, a bar each"></audio>
+<p>Breaks, cut live, after the Pikocore. Six drum kits, each with two to four grooves (A to D) and a fill: OCT+ and OCT&minus; move between the grooves like verse, chorus and bridge, ARP plays the fill, and each lands on the next eighth note without losing the beat. The groove that plays is sixteen slices on the white keys, and on the eleven black keys sits a library of thirty-two punch-in effects: any effect on any key, eight keys listening to how hard you lean on them. Hold a black key and the knobs are that key's: KNOB 1&ndash;3 shape its effect, KNOB 4 locks it on (right) and lets it go (left), SELECT gives the key another effect. Turn GHOST up and a second, invisible player presses the same slices and keys for you; KEEP loops what it just did, HOME held puts everything back. A tape loop grabs the last bars and takes layers. The line on the screen is where the sound is really read from.</p>
+<p class="meta">The six kits, no ghost: each groove for three bars, then the kit's fill leading into the next (2&frac12; minutes, the engine by itself). AMEN, JUNGLE, PUNK, FUNK, NEON (it has no fill), DRAMA.</p>
+<audio controls preload="none" src="pikovibe/kits.mp3" aria-label="PIKOVIBE: the six kits, each groove for three bars and the kit's fill into the next"></audio>
+<p class="meta">All thirty-two effects over the plain groove, a bar each, in SELECT's order (74 seconds, the engine by itself): ROLL, BOUNCE, BUILD, TRIPLET, SHUFFLE, HALF, BEND, STOP, SCRATCH, STRETCH, REVERSE, SWEEP, WAH, VOWEL, KILL, RADIO, FUZZ, CRUSH, RING, COMB, FLANGE, PHASE, WOW, FM, UNISON, OCTAVE, CHOP, PUMP, PAN, NOISE, ECHO, VERB.</p>
+<audio controls preload="none" src="pikovibe/effects.mp3" aria-label="PIKOVIBE: all thirty-two effects over the plain groove, a bar each"></audio>
 <p class="meta">The ghost from nothing to all in, then KEEP, then RESET (36 seconds):</p>
 <audio controls preload="none" src="pikovibe/ghost.mp3" aria-label="PIKOVIBE: the ghost from nothing to all in, then keep and reset"></audio>
-<p class="caution">Version 3.0: its engine passes its bench tests (every effect and every setting measured) and the firmware its scripts in the framework's simulator; not yet tried on a real FM-1. It starts with its own factory scenes: scenes saved under 2.0 are replaced. If it does not start twice in a row it comes up in SAFE MODE, with no sound and only the updater: install any firmware from there.</p>
+<p class="caution">Version 3.1: its engine passes its bench tests (every groove, every effect and every setting measured) and the firmware its scripts in the framework's simulator; not yet tried on a real FM-1. <strong>Its kits take most of the FM-1's memory, so installing it erases a song that FMLOOP saved on the same FM-1.</strong> It starts with its own factory scenes: scenes saved under 3.0 are replaced. If it does not start twice in a row it comes up in SAFE MODE, with no sound and only the updater: install any firmware from there.</p>
 <div class="btns">
-<button class="go solid" type="button" data-act="ask"><span>Install</span><small>on the FM-1 &middot; <span data-v="size">603 KB</span></small></button>
+<button class="go solid" type="button" data-act="ask"><span>Install</span><small>on the FM-1 &middot; <span data-v="size">894 KB</span></small></button>
 <a class="go" data-link="try" href="https://joakimeriksson.github.io/fm1-emu/" target="_blank" rel="noopener"><span>Try it</span><small>in the browser</small></a>
 </div>
 <div class="confirm" hidden>
-<p>This replaces the firmware on the FM-1. It takes about two minutes, on some Windows PCs up to eight. Leave the cable in until it says Done.</p>
+<p>This replaces the firmware on the FM-1, and a song FMLOOP saved on it is erased. It takes about three minutes, on some Windows PCs up to ten. Leave the cable in until it says Done.</p>
 <div class="btns">
 <button class="go solid" type="button" data-act="install">Write it</button>
 <button class="go" type="button" data-act="cancel">Not now</button>
@@ -190,37 +192,39 @@ progress { width: 100%; height: 0.9rem; accent-color: var(--key); }
 <details class="keys">
 <summary>The first minute</summary>
 <dl>
-<dt>PLAY</dt><dd>The break runs. At first the ghost only touches it now and then.</dd>
-<dt>A white key</dt><dd>Plays its slice at once, louder the harder you hit it. Held, it repeats; several held take turns. Let go and the break is where it would have been: the beat is never lost.</dd>
+<dt>PLAY</dt><dd>The kit's groove A runs. At first the ghost only touches it now and then.</dd>
+<dt>A white key</dt><dd>Plays its slice at once, louder the harder you hit it. Held, it repeats; several held take turns. Let go and the groove is where it would have been: the beat is never lost.</dd>
 <dt>A black key</dt><dd>An effect for as long as it is down. Lean on ROLL and it rolls faster, on BEND and the tape sinks deeper.</dd>
 <dt>A black key held, KNOB 1&ndash;3</dt><dd>The effect's own settings; the screen names them. The key keeps them.</dd>
 <dt>A black key held, KNOB 4</dt><dd>Right: the effect is locked on and you can let go. Left: it lets go. FX frees every locked key at once.</dd>
 <dt>A black key held, SELECT</dt><dd>The key takes the next effect of the library, thirty-two of them. One effect can sit on two keys with different settings.</dd>
-<dt>KNOB 1</dt><dd>GHOST, on the first page. Up: the ghost plays more cuts and more of whatever is on the black keys, and the key lights show every press it makes. At 0 the break is plain.</dd>
-<dt>ARP held</dt><dd>FILL: the ghost goes all in until you let go.</dd>
+<dt>KNOB 1</dt><dd>GHOST, on the first page. Up: the ghost plays more cuts and more of whatever is on the black keys, and the key lights show every press it makes. At 0 the groove is plain.</dd>
+<dt>OCT+ / OCT&minus;</dt><dd>The kit's next groove (B, then C and D where the kit has them, then A again) / the one before. Both together: A. It changes on the next eighth note at the same place in the bar. Their lights say which plays: neither A, OCT+ B, OCT&minus; C, both D.</dd>
+<dt>ARP</dt><dd>FILL. A tap: the kit's fill from the next eighth note to the bar line, then the groove again. Held: the fill plays on. ARP, then OCT+: the fill leads into the next groove. NEON has no fill: there the ghost goes all in while ARP is held.</dd>
 <dt>SEQ</dt><dd>KEEP: the last two bars of cuts and keys, the ghost's and yours, go round and round. Play over them and your presses join in. SEQ again sets it free.</dd>
-<dt>REC</dt><dd>Grabs the bars you just heard as a tape loop that stays in time. Again: add a layer. Held: wipe it. Turn ALGORITHM and play another break over your own loop.</dd>
+<dt>REC</dt><dd>Grabs the bars you just heard as a tape loop that stays in time. Again: add a layer. Held: wipe it. Turn ALGORITHM and play another kit over your own loop.</dd>
 <dt>HOME held</dt><dd>RESET: everything as the scene was saved. Each key's effect, settings and lock, KEEP let go, the ghost and every echo cleared, the bar starting again.</dd>
 </dl>
 </details>
 <details class="keys">
 <summary>The panel</summary>
 <dl>
-<dt>White keys</dt><dd>The 16 slices of the break.</dd>
+<dt>White keys</dt><dd>The 16 slices of the groove that plays.</dd>
 <dt>Black keys</dt><dd>The effect keys. In the first scene, left to right: ROLL, BEND, STOP, SCRATCH, STRETCH, SWEEP, CRUSH, COMB (these eight keys read pressure), ECHO, VERB, REVERSE. Each of the sixteen scenes has its own set, and the three letters on the screen say what a key holds.</dd>
 <dt>The library</dt><dd>CUT: ROLL, BOUNCE, BUILD, TRIPLET, SHUFFLE, HALF. TAPE: BEND, STOP, SCRATCH, STRETCH, REVERSE. FILTER: SWEEP, WAH, VOWEL, KILL, RADIO. DIRT: FUZZ, CRUSH, RING, COMB. MOTION: FLANGE, PHASE, WOW, FM, UNISON, OCTAVE. LEVEL: CHOP, PUMP, PAN, NOISE. SPACE: ECHO, VERB.</dd>
 <dt>FX</dt><dd>Every locked key lets go.</dd>
 <dt>SELECT / SEL</dt><dd>Tempo (with a black key held: that key's effect) / tap tempo.</dd>
-<dt>ALGORITHM / PRESETS</dt><dd>The break (10), a change lands on the next eighth note / the scene (16).</dd>
+<dt>ALGORITHM / PRESETS</dt><dd>The kit (6: AMEN, JUNGLE, PUNK, FUNK, NEON, DRAMA), a change lands on the next eighth note / the scene (16).</dd>
 <dt>HOME, LFO, ENV, EDIT, GLO</dt><dd>Pages PLAY, GHOST, FEEL, SLICE, TAPE. KNOB 1&ndash;4 are the four values on the screen, and no value is on two knobs.</dd>
 <dt>SAVE held</dt><dd>Keeps the scene, with what is on its keys and which are locked.</dd>
-<dt>OCT&minus; / OCT+</dt><dd>Pitch down / up a semitone. Both: back to 0.</dd>
+<dt>OCT&minus; / OCT+</dt><dd>The SECTION: the kit's groove before / after this one. Both: A. (Pitch: put BEND on a key, turn its GLIDE to 0 and lock it; DEPTH is the transpose.)</dd>
+<dt>ARP</dt><dd>FILL, as above.</dd>
 <dt>The last line</dt><dd>KEY is how long a key waits for its sound in milliseconds, CPU the load in percent. The keys are read a thousand times a second by a timer of their own, so the screen never makes one late.</dd>
 <dt>If the keys feel wrong</dt><dd>ENV, then KNOB 4: TOUCH (OFF, LIGHT, NORMAL, FIRM). OFF reads the keys as plain switches.</dd>
 <dt>MIDI</dt><dd>USB or the MIDI jack: notes 36&ndash;51 play the slices, 60&ndash;70 the black keys.</dd>
 </dl>
 </details>
-<p class="meta"><a data-link="file" href="pikovibe-fm1-3.0.fwsc">Download the .fwsc</a> &middot; Source and manual: <a href="https://github.com/ewlusky/pikovibe/tree/main/fm1">ewlusky/pikovibe, fm1/</a> (MIT; the breaks are their makers') &middot; older: <a href="pikovibe-fm1-2.0.fwsc">2.0</a>, <a href="pikovibe-fm1-0.9.fwsc">0.9</a></p>
+<p class="meta"><a data-link="file" href="pikovibe-fm1-3.1.fwsc">Download the .fwsc</a> &middot; Source and manual: <a href="https://github.com/ewlusky/pikovibe/tree/main/fm1">ewlusky/pikovibe, fm1/</a> (MIT; the drums are their makers') &middot; older: <a href="pikovibe-fm1-3.0.fwsc">3.0</a>, <a href="pikovibe-fm1-2.0.fwsc">2.0</a>, <a href="pikovibe-fm1-0.9.fwsc">0.9</a></p>
 </li>
 <li class="vibe fw" data-kind="loop" data-fw="fmloop">
 <p class="legend"><span class="kind">Chord synth and loop station</span><span>v<span data-v="version">1.0.1</span></span><span data-v="identity">FM-1_952010001</span></p>
