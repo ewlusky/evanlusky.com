@@ -170,7 +170,7 @@ progress { width: 100%; height: 0.9rem; accent-color: var(--key); }
 <audio controls preload="none" src="pikovibe/ghost.mp3" aria-label="PIKOVIBE: the ghost from nothing to all in, then lock and reset"></audio>
 <p class="meta">Every pad over the plain break, a bar touched lightly and a bar leant on (54 seconds):</p>
 <audio controls preload="none" src="pikovibe/pads.mp3" aria-label="PIKOVIBE: every pad over the plain break"></audio>
-<p class="caution">Version 2.0: its engine passes its bench tests and the firmware its scripts in the framework's simulator, not yet tried on a real FM-1. If it does not start twice in a row it comes up in SAFE MODE, with no sound and only the updater: install any firmware from there.</p>
+<p class="caution">Version 2.0: its engine passes its bench tests, the firmware its scripts in the framework's simulator, and it starts and plays in the emulator (Try it); not yet tried on a real FM-1. If it does not start twice in a row it comes up in SAFE MODE, with no sound and only the updater: install any firmware from there.</p>
 <div class="btns">
 <button class="go solid" type="button" data-act="ask"><span>Install</span><small>on the FM-1 &middot; <span data-v="size">603 KB</span></small></button>
 <a class="go" data-link="try" href="https://joakimeriksson.github.io/fm1-emu/" target="_blank" rel="noopener"><span>Try it</span><small>in the browser</small></a>
@@ -211,7 +211,8 @@ progress { width: 100%; height: 0.9rem; accent-color: var(--key); }
 <dt>HOME, LFO, ENV, EDIT, GLO</dt><dd>Pages PLAY, GHOST, FEEL, SLICE, TAPE. KNOB 1&ndash;4 are the four values on the screen, and no value is on two knobs.</dd>
 <dt>SAVE held</dt><dd>Keeps the scene.</dd>
 <dt>OCT&minus; / OCT+</dt><dd>Pitch down / up a semitone. Both: back to 0.</dd>
-<dt>The last line</dt><dd>KEY is how long a key waits for its sound in milliseconds, CPU the load in percent.</dd>
+<dt>The last line</dt><dd>KEY is how long a key waits for its sound in milliseconds, CPU the load in percent. The keys are read a thousand times a second by a timer of their own, so the screen never makes one late.</dd>
+<dt>If the keys feel wrong</dt><dd>ENV, then KNOB 4: TOUCH (OFF, LIGHT, NORMAL, FIRM). OFF reads the keys as plain switches.</dd>
 <dt>MIDI</dt><dd>USB or the MIDI jack: notes 36&ndash;51 play the slices, 60&ndash;70 the pads.</dd>
 </dl>
 </details>
