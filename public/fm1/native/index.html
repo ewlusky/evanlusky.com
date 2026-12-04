@@ -202,10 +202,59 @@ progress { width: 100%; height: 0.9rem; accent-color: var(--key); }
 </details>
 <p class="meta"><a data-link="file" href="pikovibe-fm1-0.9.fwsc">Download the .fwsc</a> &middot; Source: <a href="https://github.com/ewlusky/pikovibe/tree/main/fm1">ewlusky/pikovibe, fm1/</a> (GPL-3.0)</p>
 </li>
+<li class="vibe fw" data-kind="loop" data-fw="fmloop">
+<p class="legend"><span class="kind">Chord synth and loop station</span><span>v<span data-v="version">1.0</span></span><span data-v="identity">FM-1_952010000</span></p>
+<h3>FMLOOP</h3>
+<p>A chip band in a loop pedal: the rebuild of LOOPTRON for the FM-1. Four parts, each a pixel creature: drums, bass, chords and lead. The metronome counts you in, a loop closes on the bar line by itself, and you stack layers or just play over it. On the chords every white key is a chord that fits and the black keys change it. On the bass and the lead the key lights show the notes of the chord that is sounding. Twenty-nine chord progressions, a band that can play itself, sixteen effects, and the song is kept when you stop.</p>
+<p class="caution">Version 1.0: it passes its tests in the framework's simulator and it starts, plays and records in the emulator (Try it), not yet tried on a real FM-1. If it does not start twice in a row it comes up in SAFE MODE, with no sound and only the updater: install any firmware from there.</p>
+<div class="btns">
+<button class="go solid" type="button" data-act="ask"><span>Install</span><small>on the FM-1 &middot; <span data-v="size">&nbsp;</span></small></button>
+<a class="go" data-link="try" href="https://joakimeriksson.github.io/fm1-emu/" target="_blank" rel="noopener"><span>Try it</span><small>in the browser</small></a>
+</div>
+<div class="confirm" hidden>
+<p>This replaces the firmware on the FM-1. It takes about two minutes, on some Windows PCs up to eight. Leave the cable in until it says Done.</p>
+<div class="btns">
+<button class="go solid" type="button" data-act="install">Write it</button>
+<button class="go" type="button" data-act="cancel">Not now</button>
+</div>
+</div>
+<div class="progress" hidden>
+<progress max="100" value="0" aria-label="Install progress"></progress>
+<p class="status" aria-live="polite"></p>
+<details class="keys"><summary>Details</summary><pre class="log"></pre></details>
+</div>
+<details class="keys">
+<summary>The first minute</summary>
+<dl>
+<dt>1</dt><dd>SEL chooses the drums. Press REC: the metronome counts one bar, 4 3 2 1 on the screen. Play a beat on the white keys.</dd>
+<dt>2</dt><dd>REC again when the beat has come round. The loop closes on the nearest bar line, and the egg hatches.</dd>
+<dt>3</dt><dd>ENV chooses the bass. Play along for as long as you like: nothing is recorded. When it sounds right: REC, play it, REC.</dd>
+<dt>4</dt><dd>Played something good with REC off? SAVE keeps it. Do not like the last layer? Hold REC: it is taken back.</dd>
+<dt>5</dt><dd>LFO chooses the chords: every white key is a chord. EDIT chooses the lead: the lit keys are the notes of the chord sounding now.</dd>
+<dt>6</dt><dd>Or let the band play: turn ALGORITHM for a chord progression, press ARP on the drums and on the bass, press PLAY, and solo.</dd>
+</dl>
+</details>
+<details class="keys">
+<summary>The panel</summary>
+<dl>
+<dt>SEL, ENV, LFO, EDIT</dt><dd>Drums, bass, chords, lead. A press chooses the part. A press on the chosen part puts it to sleep or wakes it. Held: its loop is wiped, and REC held brings it back.</dd>
+<dt>REC</dt><dd>Record on the chosen part, or stop recording. From a stop it counts one bar in first. Held: the last layer is taken back, held again it is back.</dd>
+<dt>PLAY / SAVE</dt><dd>Start from the top, or stop / keep what you just played as a layer.</dd>
+<dt>Keys</dt><dd>Drums: sixteen drums on the white keys, a black key held rolls the last one. Chords: a chord on every white key, and the black keys change it (C# major to minor and back, D# 7th, F# sus, G# add9, A# a half step lower). Tapped twice, a change stays. Bass and lead: notes.</dd>
+<dt>FX held + white keys</dt><dd>Repeat 4, 8, 16, buzz, half, double, reverse, tape stop, low-pass, high-pass, crush, gate, pump, echo, robot, wobble. Tapped twice, an effect stays. Meanwhile the four knobs are the four levels.</dd>
+<dt>HOME</dt><dd>Everything latched lets go. Held two seconds: a new song.</dd>
+<dt>ARP / SEQ</dt><dd>The next way the chosen part plays by itself, held: off / the metronome on or off.</dd>
+<dt>SELECT / ALGORITHM / PRESETS</dt><dd>The tempo / the chord progression (29, FREE is none) / the chosen part's sound.</dd>
+<dt>KNOB 1&ndash;4</dt><dd>Four values of the chosen part, named on the screen. No two knobs do the same thing.</dd>
+<dt>GLO</dt><dd>Setup: key, scale, snap, count-in, the metronome's level, latency.</dd>
+</dl>
+</details>
+<p class="meta"><a data-link="file" href="fmloop-fm1-1.0.fwsc">Download the .fwsc</a> &middot; Source and manual: <a href="https://github.com/ewlusky/megamloop/tree/main/fmloop">ewlusky/megamloop, fmloop/</a> (MIT)</p>
+</li>
 <li class="vibe fw" data-kind="loop" data-fw="looptron">
 <p class="legend"><span class="kind">Chiptune loop station</span><span>v<span data-v="version">0.9</span></span><span data-v="identity">FM-1_952</span></p>
 <h3>LOOPTRON, FM-1 edition</h3>
-<p>A loop station with a chip voice that runs inside the FM-1. Four tracks, each with a sound of its own: leads with glide and a late vibrato, a triangle bass, arpeggios, pads and twelve drums. Play on the keys, loop it and stack layers. Sixteen punch-in effects behind FX, and eight songs that are kept in the FM-1.</p>
+<p>The first edition: FMLOOP above is its rebuild. A loop station with a chip voice that runs inside the FM-1. Four tracks, each with a sound of its own: leads with glide and a late vibrato, a triangle bass, arpeggios, pads and twelve drums. Play on the keys, loop it and stack layers. Sixteen punch-in effects behind FX, and eight songs that are kept in the FM-1.</p>
 <p class="caution">Version 0.9: tested on a computer and in the FM-1 emulator, not yet on a real FM-1. If it does not start, hold OCT&minus; while switching the FM-1 on and install any firmware.</p>
 <div class="btns">
 <button class="go solid" type="button" data-act="ask"><span>Install</span><small>on the FM-1 &middot; <span data-v="size">&nbsp;</span></small></button>
@@ -319,14 +368,14 @@ progress { width: 100%; height: 0.9rem; accent-color: var(--key); }
 <ul>
 <li>Any other firmware installs over it the same way, from the <a href="../">FM-1 Shortlist</a> or the <a href="https://thefirmwarehub.com">Hub</a>.</li>
 <li>If the FM-1 does not start: hold <strong>OCT&minus;</strong> while switching it on. That is the USB rescue, with no sound and only the updater. Install any firmware from there.</li>
-<li>FINGERPAINT is built on another framework: after two failed starts it comes up in <strong>SAFE MODE</strong> by itself, and <strong>REC</strong> held while switching on is the chip's own update mode.</li>
+<li>FMLOOP and FINGERPAINT are built on another framework: after two failed starts they come up in <strong>SAFE MODE</strong> by themselves, and <strong>REC</strong> held while switching on is the chip's own update mode.</li>
 <li>If an install was cut off: replug the cable and press Install again. It goes on where it stopped.</li>
 </ul>
 </section>
 
 <footer class="foot">
 <p class="exits"><a href="../">FM-1 Shortlist</a><a href="../vibes/">Evan's Vibes (VIBE FM)</a><a href="https://thefirmwarehub.com/#official">Back to the official firmware</a><a href="https://thefirmwarehub.com/tools/rescue/">Rescue a stuck FM-1</a></p>
-<p>The FM-1 editions are Evan's. PIKOVIBE's and LOOPTRON's are GPL-3.0 (<a href="LICENSE.txt">licence</a>), built on <a href="https://github.com/zvenson/dinghy">Dinghy</a> by zvenson, which is based on Felucca by Leo Kuroshita. FINGERPAINT's is MIT, built on <a href="https://github.com/charlesvestal/fm1-base">fm1-base</a> by Charles Vestal and felucca-bsp by Leo Kuroshita (MPL-2.0). PIKOVIBE follows the Pikocore by Zack Scholl (MIT). The installer on this page uses the update code of <a href="https://github.com/konsumer/foma">foma</a> (Leo Kuroshita, GPL-3.0). Try it opens the <a href="https://github.com/joakimeriksson/fm1-emu">FM-1 emulator</a> by Joakim Eriksson. Not affiliated with Infinite Digits, Erica Synths, ROLI or M-VAVE. Installing firmware is at your own risk.</p>
+<p>The FM-1 editions are Evan's. PIKOVIBE's and LOOPTRON's are GPL-3.0 (<a href="LICENSE.txt">licence</a>), built on <a href="https://github.com/zvenson/dinghy">Dinghy</a> by zvenson, which is based on Felucca by Leo Kuroshita. FMLOOP's and FINGERPAINT's are MIT, built on <a href="https://github.com/charlesvestal/fm1-base">fm1-base</a> by Charles Vestal and felucca-bsp by Leo Kuroshita (MPL-2.0). PIKOVIBE follows the Pikocore by Zack Scholl (MIT). The installer on this page uses the update code of <a href="https://github.com/konsumer/foma">foma</a> (Leo Kuroshita, GPL-3.0). Try it opens the <a href="https://github.com/joakimeriksson/fm1-emu">FM-1 emulator</a> by Joakim Eriksson. Not affiliated with Infinite Digits, Erica Synths, ROLI or M-VAVE. Installing firmware is at your own risk.</p>
 <p>Builds updated <span data-v="updated">3 Dec 2026</span>. Installer 3, 4 Dec 2026.</p>
 </footer>
 </div>
