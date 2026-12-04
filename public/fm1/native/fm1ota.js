@@ -10,11 +10,19 @@
 // (thefirmwarehub.com, GPL-3.0-only): the list of port names, ports chosen by the visitor, ports(), a close() that
 // closes the ports, backAs(), others(), seen(), the report when the loader does not appear, and resume() that writes
 // only through a Felucca-family loader. foma's copy (github.com/konsumer/foma) is the older one.
+// Also 2026-12-04 (not in the Hub's code): the waits for the FM-1 after a restart are long, see AWAY.
 
 const HS_QUERY = [0xf0, 0x00, 0x32, 0x45, 0x00, 0x00, 0x00, 0x40, 0x7f, 0xf7]
 const UPGRADE = [0xf0, 0x22, 0x24, 0x35, 0x7f, 0xf7]
 const MAXDATA = 512
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
+// how long the FM-1 may stay out of sight after a restart. Mostly it is back within seconds. A Windows PC with the new
+// Windows MIDI Service (measured on build 26300 with Chrome 158) reports no MIDI change at all for about two and a half
+// minutes after the FM-1 leaves, then shows it again: 30 s gave up in the middle of that, with the FM-1 waiting in
+// update mode. Nothing a page does shortens it, so the installer waits it out and the page says so
+const AWAY = 300000
+// a firmware that answers where the update loader should be, for this long, did not start the loader
+const NOT_LOADER = 10000
 const IS_OTA = (id) => /^ota-/i.test(id.model)
 // the update loader of SLOOP / Felucca / Dinghy packages ("ota-FM-1_9XX"). A device left in the update mode of another
 // firmware (the stock updater's loader) is never written: its loader may lay the image out differently.
@@ -227,9 +235,9 @@ export class Updater {
   // the device back from the loader as the package's firmware: a firmware on fm1-base answers with its short identity
   // (NAME_ddd, the package's beginning) while it still starts, the whole one a moment later. Another answer is asked
   // again for up to 20 s; the short one that begins the package's is the same firmware
-  async backAs(product, ms) {
+  async backAs(product, ms, onWait) {
     const same = (t) => t === product || (/^[^_]+_\d{3}$/.test(t) && product.startsWith(t))
-    let back = await this.waitFor((id) => !IS_OTA(id), ms)
+    let back = await this.waitFor((id) => !IS_OTA(id), ms, onWait)
     const end = Date.now() + 20000
     while (back && back.id.text !== product && Date.now() < end) {
       await back.link.close()
@@ -240,14 +248,35 @@ export class Updater {
     return back
   }
 
-  async waitFor(filter, ms) {
-    const end = Date.now() + ms
-    while (Date.now() < end) {
+  // onWait(seconds so far) is called once a round, for the page's "still waiting" line
+  async waitFor(filter, ms, onWait) {
+    const start = Date.now()
+    while (Date.now() - start < ms) {
       const dev = await this.find(filter)
       if (dev) return dev
+      if (onWait) onWait(Math.round((Date.now() - start) / 1000))
       await sleep(1000)
     }
     return null
+  }
+
+  // the update loader after step 1: { ota } when it answers, { fw: identity } when a firmware answers in its place for
+  // NOT_LOADER (the running firmware did not start the loader: no need to wait the whole time), {} when nothing does
+  async waitLoader(ms, onWait) {
+    const start = Date.now()
+    let since = 0
+    while (Date.now() - start < ms) {
+      const dev = await this.find(() => true)
+      if (dev && IS_OTA(dev.id)) return { ota: dev }
+      if (dev) {
+        await dev.link.close()
+        if (!since) since = Date.now()
+        else if (Date.now() - since >= NOT_LOADER) return { fw: dev.id.text }
+      } else since = 0
+      if (onWait) onWait(Math.round((Date.now() - start) / 1000))
+      await sleep(1000)
+    }
+    return {}
   }
 
   // serve read requests until the device asks for one of the finish addresses; stops early
@@ -298,29 +327,31 @@ export class Updater {
     if (!s1.finished) throw fail(s1.lost ? 'lost' : 'stopped', `the device ${s1.lost ? 'was disconnected' : 'stopped'} after ${s1.served} requests: nothing was written`)
     step('loader')
     await sleep(3000)
-    const ota = await this.waitFor(IS_OTA, 30000)
+    let t0 = Date.now()
+    const { ota, fw } = await this.waitLoader(AWAY, (s) => step('wait', s))
     if (!ota) {
-      // what answers instead, for the report: the FM-1 back in a firmware (the running one did not start the loader)
+      // what answered instead, for the report: the FM-1 back in a firmware (the running one did not start the loader)
       // or nothing
-      const now = await this.find(() => true)
-      if (now) await now.link.close()
-      const why = `step 1: ${s1.served} reads; ${now ? `the FM-1 restarted as ${now.id.text}, not in update mode` : 'no FM-1 answers'}`
+      const why = `step 1: ${s1.served} reads; ${fw ? `the FM-1 restarted as ${fw}, not in update mode` : `no FM-1 answered for ${Math.round(AWAY / 60000)} minutes`}`
       throw fail(
         'noloader',
-        now
+        fw
           ? `the update loader did not appear (${why})${this.seen()}. Hold OCT− while switching on to start it in update mode, then press Install again.`
           : `the update loader did not appear (${why})${this.seen()}. Replug the USB cable and press Install again: the device stays in update mode until it is finished.`,
-        now ? now.id.text : ''
+        fw || ''
       )
     }
+    step('found', `${ota.id.text} on ${ota.name} after ${Math.round((Date.now() - t0) / 1000) + 3} s`)
     const s2 = await this.write(ota, image, step)
     if (!s2.finished) throw fail(s2.lost ? 'lost' : 'stopped', `the loader ${s2.lost ? 'was disconnected' : 'stopped'} after ${s2.served} requests. Replug and press Install again to resume.`)
     step('reboot')
     await sleep(3000)
-    const back = await this.backAs(product, 40000)
+    t0 = Date.now()
+    const back = await this.backAs(product, AWAY, (s) => step('wait', s))
     if (!back) throw fail('noreturn', 'the device did not come back: power-cycle it')
     await back.link.close()
     if (back.id.text !== product) throw fail('mismatch', `installed, but the device reports ${back.id.text}`, back.id.text)
+    step('back', `on ${back.name} after ${Math.round((Date.now() - t0) / 1000) + 3} s`)
     step('done', back.id.text)
     return back.id.text
   }
