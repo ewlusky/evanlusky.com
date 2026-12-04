@@ -4,9 +4,9 @@
 // Copyright (C) 2026 Leo Kuroshita (Hügelton Instruments), GPL-3.0-only. fm1pkg.js is unchanged; fm1ota.js was brought
 // up to the same code as The FM-1 Firmware Hub's page carries it (its header says what changed).
 import { productOf, logicalImage } from './fm1pkg.js'
-import { Updater, CHOSEN } from './fm1ota.js?v=2' // (the number goes up with the file: a browser must not pair a kept copy with a new page)
+import { Updater, CHOSEN } from './fm1ota.js?v=3' // (the number goes up with the file: a browser must not pair a kept copy with a new page)
 
-const INSTALLER = 'installer 2 (2026-12-04)'
+const INSTALLER = 'installer 3 (2026-12-04)'
 
 const TEXT = {
   start: 'Starting',
@@ -14,6 +14,7 @@ const TEXT = {
   loader: 'Switching to update mode',
   write: 'Writing. Leave the cable in.',
   reboot: 'Restarting',
+  wait: 'Waiting for the FM-1 to show up again. Some computers take about three minutes: leave the cable in',
   done: 'Done: the FM-1 runs it.',
   stopped: 'Stopped. Replug the USB cable and press Install again: the FM-1 stays in update mode until it is finished.',
   denied: 'MIDI (SysEx) was not allowed. Allow MIDI for this site (the icon in the address bar) and try again.',
@@ -140,7 +141,15 @@ async function install(card) {
     const product = productOf(pkg)
     const image = logicalImage(pkg)
     const total = 74 + Math.ceil(image.length / 512)
+    let waited = 0
     const step = (k, a) => {
+      // the FM-1 is out of sight after a restart: say so once it takes longer than usual, with the time running
+      if (k === 'wait') {
+        if (a < waited) waited = 0
+        if (a >= 15) u.status(`${TEXT.wait} (${Math.floor(a / 60)}:${String(a % 60).padStart(2, '0')}).`)
+        if (a - waited >= 30) u.log(`wait ${(waited = a)} s`)
+        return
+      }
       u.log(`${k} ${a ?? ''}`)
       if (TEXT[k]) u.status(TEXT[k], k === 'done' ? 'ok' : '')
       if (k === 'verify') u.bar((100 * a) / total)
