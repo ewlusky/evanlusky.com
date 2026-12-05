@@ -335,10 +335,10 @@ progress { width: 100%; height: 0.9rem; accent-color: var(--key); }
 <p class="meta"><a data-link="file" href="looptron-fm1-0.9.fwsc">Download the .fwsc</a> &middot; Source: <a href="https://github.com/ewlusky/megamloop/tree/main/fm1">ewlusky/megamloop, fm1/</a> (GPL-3.0)</p>
 </li>
 <li class="vibe fw" data-kind="pad" data-fw="fingerpaint">
-<p class="legend"><span class="kind">MPE pad synth and loop pedal</span><span>v<span data-v="version">0.9</span></span><span data-v="identity">FM-1_953000900</span></p>
+<p class="legend"><span class="kind">MPE pad synth and loop pedal</span><span>v<span data-v="version">1.1</span></span><span data-v="identity">FM-1_953010100</span></p>
 <h3>FINGERPAINT, FM-1 edition</h3>
-<p>An expressive synth and loop pedal for an MPE pad that runs inside the FM-1. The pad links by Bluetooth MIDI, or on the USB port behind a powered hub: every finger has its own glide, pressure and slide. Four parts, twenty sounds, loops with layers, sixteen punch-in effects on the keys. Written around the ROLI Lightpad Block M. Any MPE controller works, and the FM-1's own keys play too.</p>
-<p class="caution">Version 0.9: it passes its tests in the framework's simulator and it starts and plays in the emulator (Try it), not yet tried on a real FM-1. If it does not start twice in a row it comes up in SAFE MODE, with no sound and only the updater: install any firmware from there.</p>
+<p>An expressive synth and loop pedal for an MPE pad that runs inside the FM-1. The pad links by Bluetooth MIDI, or on the USB port behind a powered hub: every finger has its own glide, pressure and slide. Four parts, thirty sounds, loops with layers, sixteen punch-in effects on the keys, dice that play a part on by themselves, and the glide and late vibrato of a chip-game lead. Written around the ROLI Lightpad Block M. Any MPE controller works, and the FM-1's own keys play too.</p>
+<p class="caution">Version 1.1: it passes 135 sound checks on a bench and nine scripts in the framework's simulator, and it starts and plays in the emulator (Try it); not yet tried on a real FM-1. If it does not start twice in a row it comes up in SAFE MODE, with no sound and only the updater: install any firmware from there.</p>
 <div class="btns">
 <button class="go solid" type="button" data-act="ask"><span>Install</span><small>on the FM-1 &middot; <span data-v="size">&nbsp;</span></small></button>
 <a class="go" data-link="try" href="https://joakimeriksson.github.io/fm1-emu/" target="_blank" rel="noopener"><span>Try it</span><small>in the browser</small></a>
@@ -370,16 +370,17 @@ progress { width: 100%; height: 0.9rem; accent-color: var(--key); }
 <dt>2</dt><dd>REC, play a phrase, REC again. That loop sets the length and the tempo.</dd>
 <dt>3</dt><dd>ENV is part 2 (a bass), LFO part 3 (a lead), EDIT part 4 (a drum kit). REC on each gives it a loop. REC on a part that plays adds a layer.</dd>
 <dt>4</dt><dd>Hold FX and press a white key: an effect while you hold it. A double tap latches it.</dd>
-<dt>5</dt><dd>ARP changes who plays what: see the four ways to play.</dd>
+<dt>5</dt><dd>ARP changes who plays what: see the five ways to play. FIELD paints what you play into a field that plays on by itself.</dd>
 </dl>
 </details>
 <details class="keys">
-<summary>Four ways to play</summary>
+<summary>Five ways to play</summary>
 <dl>
 <dt>DUO</dt><dd>The pad and the keys both play the selected part.</dd>
 <dt>PAINT</dt><dd>The pad plays. The keys are the loop pedal (black keys) and the sixteen effects (white keys).</dd>
 <dt>SHAPE</dt><dd>The keys play. One finger on the pad presses, bends and brightens their notes.</dd>
 <dt>SHAPE FX</dt><dd>The keys play. The pad's squares punch the effects in, and pressure is how deep.</dd>
+<dt>FIELD</dt><dd>The pad and the keys play and paint: the notes go into the part's field, which plays on by dice (DENSITY, DRIFT, RATE, STAY BARS on the DICE page; FX + SELECT picks the dice number, 1 to 99, always the same phrase for the same number). REC writes the field into a loop.</dd>
 </dl>
 </details>
 <details class="keys">
@@ -390,12 +391,12 @@ progress { width: 100%; height: 0.9rem; accent-color: var(--key); }
 <dt>REC</dt><dd>The selected part's loop button. Empty: record, and REC again closes the loop. Playing: a new layer. Held a second: the last layer comes off. FX + REC: the part is empty again.</dd>
 <dt>PLAY / SEQ</dt><dd>Every loop from its top, or stop / the layer taken off comes back.</dd>
 <dt>FX held + keys</dt><dd>White keys: repeat 1, 1/2, 1/4, rise, reverse, tape stop, half, double, wobble, crush, low-pass, hi-pass, gate, pump, echo, freeze. Black keys: the loop buttons and mutes of the four parts, layer off, layer back, play.</dd>
-<dt>PRESETS / SELECT</dt><dd>The selected part's sound (20) / the part.</dd>
-<dt>KNOB 1&ndash;4</dt><dd>The four values at the foot of the screen. HOME or ALGORITHM turns to the next page: PLAY, SOUND, MIX, FX.</dd>
+<dt>PRESETS / SELECT</dt><dd>The selected part's sound (30) / the part.</dd>
+<dt>KNOB 1&ndash;4</dt><dd>The four values at the foot of the screen. HOME or ALGORITHM turns to the next page: PLAY, SOUND, MOTION (GLIDE, VIBRATO, DELAY, TREMOLO), MIX, FX, DICE.</dd>
 <dt>GLO / SAVE</dt><dd>The pad's link, then SETUP, then back / keep the settings.</dd>
 </dl>
 </details>
-<p class="meta"><a data-link="file" href="fingerpaint-fm1-0.9.fwsc">Download the .fwsc</a> &middot; Source and manual: <a href="https://github.com/ewlusky/fingerpaint/tree/main/fm1">ewlusky/fingerpaint, fm1/</a> (MIT)</p>
+<p class="meta"><a data-link="file" href="fingerpaint-fm1-1.1.fwsc">Download the .fwsc</a> &middot; Source and manual: <a href="https://github.com/ewlusky/fingerpaint/tree/main/fm1">ewlusky/fingerpaint, fm1/</a> (MIT)</p>
 </li>
 </ul>
 </section>
