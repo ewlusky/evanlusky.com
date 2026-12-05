@@ -29,11 +29,11 @@
     },
     "fmloop": {
       "name": "FMLOOP",
-      "version": "1.4",
-      "file": "fmloop-fm1-1.4.fwsc",
+      "version": "1.4.1",
+      "file": "fmloop-fm1-1.4.1.fwsc",
       "bytes": 616816,
-      "sha256": "bd9f2926aa25c337dd26acaca5b64f197a556e3650e8120e38496a99d7f1130a",
-      "identity": "FM-1_952010400",
+      "sha256": "b3efca4d7239fe14fa8daf74d8bd20026150c54fa61ce26b64d20308103dff1e",
+      "identity": "FM-1_952010401",
       "updated": "2026-12-05"
     }
   }
