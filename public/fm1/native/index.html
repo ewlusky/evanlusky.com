@@ -336,10 +336,10 @@ progress { width: 100%; height: 0.9rem; accent-color: var(--key); }
 <p class="meta"><a data-link="file" href="looptron-fm1-0.9.fwsc">Download the .fwsc</a> &middot; Source: <a href="https://github.com/ewlusky/megamloop/tree/main/fm1">ewlusky/megamloop, fm1/</a> (GPL-3.0)</p>
 </li>
 <li class="vibe fw" data-kind="pad" data-fw="fingerpaint">
-<p class="legend"><span class="kind">MPE pad synth and loop pedal</span><span>v<span data-v="version">1.2</span></span><span data-v="identity">FM-1_953010200</span></p>
+<p class="legend"><span class="kind">MPE pad synth and loop pedal</span><span>v<span data-v="version">1.3</span></span><span data-v="identity">FM-1_953010300</span></p>
 <h3>FINGERPAINT, FM-1 edition</h3>
-<p>An expressive synth and loop pedal for an MPE pad that runs inside the FM-1. The pad links by Bluetooth MIDI, or on the USB port behind a powered hub: every finger has its own glide, pressure and slide. Four parts, thirty sounds, loops with layers, sixteen punch-in effects on the keys, dice that play a part on by themselves, a field that listens to the order you play in, and the glide and late vibrato of a chip-game lead. Written around the ROLI Lightpad Block M. Any MPE controller works, and the FM-1's own keys play too.</p>
-<p class="caution">Version 1.2: installed and played on a real FM-1 (a loop, an effect, stop and play: no crash, clean sound), and it passes 142 sound checks on a bench and the framework's simulator scripts. Not yet played with a pad on the hardware. If it does not start twice in a row it comes up in SAFE MODE, with no sound and only the updater: install any firmware from there.</p>
+<p>An expressive synth and loop pedal for an MPE pad that runs inside the FM-1. The pad links by Bluetooth MIDI, or on the USB port behind a powered hub: every finger has its own glide, pressure and slide. Four parts, thirty sounds, loops with layers, sixteen punch-in effects on the keys, dice that play a part on by themselves, a field that listens to the order you play in, and the glide and late vibrato of a chip-game lead. Written around the ROLI Lightpad Block M, which it sets up by itself when it links: MPE, slide, the grid, the key and the scale. Any MPE controller works, and the FM-1's own keys play too.</p>
+<p class="caution">Version 1.3, the Lightpad overhaul after the first playtest with the pad: light touches are heard, leaning in swells a note, every sound answers slide and glide, the 4x4 grid matches the screen, the side button picks the next part, and all sixteen effects are clearly heard. It passes 178 sound checks on a bench and ten simulator scripts. 1.2 was installed and played on a real FM-1; 1.3 is not yet tried on the hardware with the pad. If it does not start twice in a row it comes up in SAFE MODE, with no sound and only the updater: install any firmware from there.</p>
 <div class="btns">
 <button class="go solid" type="button" data-act="ask"><span>Install</span><small>on the FM-1 &middot; <span data-v="size">&nbsp;</span></small></button>
 <a class="go" data-link="try" href="https://joakimeriksson.github.io/fm1-emu/" target="_blank" rel="noopener"><span>Try it</span><small>in the browser</small></a>
@@ -367,7 +367,7 @@ progress { width: 100%; height: 0.9rem; accent-color: var(--key); }
 <details class="keys">
 <summary>The first minute</summary>
 <dl>
-<dt>1</dt><dd>Touch the pad: part 1 plays GLASS KEYS. Press harder, glide sideways, slide up and down. The dot on the screen follows.</dd>
+<dt>1</dt><dd>Touch the pad: part 1 plays GLASS KEYS. Press harder, glide sideways, slide up and down. The dot on the screen follows. Hold HOME for PAD CHECK: what the pad sends, as it sends it.</dd>
 <dt>2</dt><dd>REC, play a phrase, REC again. That loop sets the length and the tempo.</dd>
 <dt>3</dt><dd>ENV is part 2 (a bass), LFO part 3 (a lead), EDIT part 4 (a drum kit). REC on each gives it a loop. REC on a part that plays adds a layer.</dd>
 <dt>4</dt><dd>Hold FX and press a white key: an effect while you hold it. A double tap latches it.</dd>
@@ -387,17 +387,19 @@ progress { width: 100%; height: 0.9rem; accent-color: var(--key); }
 <details class="keys">
 <summary>The panel</summary>
 <dl>
-<dt>Keys</dt><dd>Play the selected part, with velocity and pressure. OCT&minus; and OCT+ move them by octaves.</dd>
+<dt>Keys</dt><dd>Play the selected part, with velocity and pressure. OCT&minus; and OCT+ move them and the pad by octaves; FX + OCT moves the key a semitone; one OCT held and the other pressed goes back to the middle.</dd>
+<dt>The pad's side button</dt><dd>The next part.</dd>
+<dt>ARP</dt><dd>Tapped: the next way to play. Held: SUSTAIN, what you let go of rings on.</dd>
 <dt>SEL, ENV, LFO, EDIT</dt><dd>Parts 1 to 4. With FX held: mute the part, or bring it back.</dd>
 <dt>REC</dt><dd>The selected part's loop button. Empty: record, and REC again closes the loop. Playing: a new layer. Held a second: the last layer comes off. FX + REC: the part is empty again.</dd>
 <dt>PLAY / SEQ</dt><dd>Every loop from its top, or stop / the layer taken off comes back.</dd>
-<dt>FX held + keys</dt><dd>White keys: repeat 1, 1/2, 1/4, rise, reverse, tape stop, half, double, wobble, crush, low-pass, hi-pass, gate, pump, echo, freeze. Black keys: the loop buttons and mutes of the four parts, layer off, layer back, play.</dd>
+<dt>FX held + keys</dt><dd>White keys: repeat 1, 1/2, 1/4, rise, reverse, tape stop, half, double, wobble, crush, low-pass, hi-pass, gate, pump, echo, freeze (press the key harder to take it deeper). Black keys: the loop buttons and mutes of the four parts, layer off, layer back, play.</dd>
 <dt>PRESETS / SELECT</dt><dd>The selected part's sound (30) / the part.</dd>
-<dt>KNOB 1&ndash;4</dt><dd>The four values at the foot of the screen. HOME or ALGORITHM turns to the next page: PLAY, SOUND, MOTION (GLIDE, VIBRATO, DELAY, TREMOLO), MIX, FX, DICE.</dd>
-<dt>GLO / SAVE</dt><dd>The pad's link, then SETUP, then back / keep the settings.</dd>
+<dt>KNOB 1&ndash;4</dt><dd>The four values at the foot of the screen. HOME or ALGORITHM turns to the next page: PLAY, SOUND, MOTION (GLIDE, VIBRATO, DELAY, TREMOLO), MIX, FX, DICE. HOME held: PAD CHECK.</dd>
+<dt>GLO / SAVE</dt><dd>The pad's link, then SETUP (with PAD FEEL: soft, medium or firm, and PAD NOTES: all with the scale lit, or the scale only), then back / keep the settings.</dd>
 </dl>
 </details>
-<p class="meta"><a data-link="file" href="fingerpaint-fm1-1.2.fwsc">Download the .fwsc</a> &middot; Source and manual: <a href="https://github.com/ewlusky/fingerpaint/tree/main/fm1">ewlusky/fingerpaint, fm1/</a> (MIT)</p>
+<p class="meta"><a data-link="file" href="fingerpaint-fm1-1.3.fwsc">Download the .fwsc</a> &middot; Source and manual: <a href="https://github.com/ewlusky/fingerpaint/tree/main/fm1">ewlusky/fingerpaint, fm1/</a> (MIT)</p>
 </li>
 </ul>
 </section>
