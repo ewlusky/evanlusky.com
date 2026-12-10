@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>Evan's Vibes</title>
+<title>Evan's Vibes: FMLOOP, FINGERPAINT, PIKOVIBE</title>
 <link rel="preconnect" href="https://play.thefirmwarehub.com">
 <style>
-/* Same panel as /fm1/: flat keys, mono legends. This page is a three-step installer for Evan's own VIBE FM
-   firmwares: put VIBE FM Link on the FM-1, start the Vibe in a host, play it from the FM-1. */
+/* Same panel as /fm1/: flat keys, mono legends. This page shows Evan's three VIBE FM firmwares (his VIBE Box
+   Challenge entries): play one in the browser, get the .wasm or .zip, and play it from an FM-1 under VIBE FM Link. */
 :root {
   --bg: #1c1917; --panel: #26211e; --press: #332b27; --line: #3b332e; --fg: #f1e9df; --muted: #a89c8f;
   --key: #4fb8ae; --key-ink: #0e2a28; --key-edge: #3a968d; --key-press: #429f96;
@@ -117,6 +117,10 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--link); outline-
 .foot p { margin: 0; }
 .exits { display: flex; flex-wrap: wrap; gap: 0.4rem 1.3rem; font-weight: 600; font-size: 0.95rem; }
 :root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+.btns.three { grid-template-columns: 1fr 1fr 1fr; }
+.vibe img { width: 100%; height: auto; border-radius: 6px; background: #000; display: block; }
+.vibe .note { font-size: 0.85rem; color: var(--muted); }
+.older { margin-top: 0.8rem; font-size: 0.85rem; color: var(--muted); }
 </style>
 </head>
 <body>
@@ -124,162 +128,136 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--link); outline-
 <header>
 <p class="legend"><a href="../">M-VAVE FM-1</a> &middot; VIBE FM</p>
 <h1>Evan's Vibes</h1>
-<p class="lede">PIKOVIBE and LOOPTRON, played from a real FM-1. Three steps, on a computer with Chrome or Edge.</p>
+<p class="lede">Three firmwares for the VIBE FM, all three entered in The Firmware Hub's VIBE Box Challenge. They run in your browser, in the VIBE FM app and plugin, and on the VIBE itself. Nothing to install to try one.</p>
 </header>
 
 <div class="truth">
-<p><strong>What this does.</strong> These two are VIBE FM firmwares, not FM-1 firmwares. They run on the computer, in the Playground in your browser or in the VIBE FM app. The FM-1, running VIBE FM Link, becomes their controller: its keys, knobs and buttons play them, and its screen shows their page.</p>
-<p><strong>What it doesn't.</strong> Nothing here writes PIKOVIBE or LOOPTRON into the FM-1, and the sound comes out of the computer, not the FM-1. For a PIKOVIBE that runs inside the FM-1, see <a href="../native/">the FM-1 edition</a>. The FM-1 has no pads, so pad-only moves use the keys and F buttons instead.</p>
+<p><strong>Try one in a minute.</strong> Open the Playground in Chrome or Edge. PIKOVIBE is in its own list. For FMLOOP and FINGERPAINT, download the <code>.wasm</code>, choose <em>Load your own .wasm&hellip;</em> at the end of the Playground's list, and pick the file.</p>
+<p>Your computer's keys play them, and the mouse plays the stage. A MIDI keyboard, an MPE pad or an FM-1 works too once MIDI is on in the Playground's top bar.</p>
 </div>
 
 <section class="step" aria-labelledby="s1">
-<div class="step-head"><span class="num">1</span><h2 id="s1">Put VIBE FM Link on the FM-1</h2></div>
-<div class="row">
-<div class="what">
-<p class="legend">FM-1 firmware &middot; by zvenson</p>
-<h3>VIBE FM Link</h3>
-<p class="desc">Turns the FM-1 into a VIBE controller. Install it from the Hub like any other firmware.</p>
-<p class="meta">Version 0.4 or newer, so the FM-1's screen can show the Vibe's own picture.</p>
-</div>
-<a class="go" href="https://thefirmwarehub.com/?q=vibe-link#fw-vibe-link" aria-label="Install VIBE FM Link from The Firmware Hub">Install</a>
-</div>
-<p class="meta">Plug the FM-1 in with a USB-C data cable, tap Install on the Hub's card and allow MIDI. Leave the cable in while it says Writing. A new firmware may not read what the last one saved, so back up first if you want to keep it.</p>
-</section>
-
-<section class="step" aria-labelledby="s2">
-<div class="step-head"><span class="num">2</span><h2 id="s2">Get a Vibe</h2></div>
-<p class="meta">The <strong>.wasm</strong> is for the Playground in your browser. The <strong>.zip</strong> is for the VIBE FM app or plugin.</p>
+<div class="step-head"><span class="num">1</span><h2 id="s1">The three Vibes</h2></div>
 <ul class="vibes">
+<li class="vibe" data-kind="loop" data-id="fmloop">
+<p class="legend"><span class="kind">Chip band in a loop pedal</span><span>v<span data-v="fmloop.version">2.5.1</span></span></p>
+<h3>FMLOOP</h3>
+<p>Press PLAY and a chiptune band plays at once: drums, bass and strummed chords on a progression. Play the lead over it, press REC and it loops on the bar line. Thirty Mega Drive FM sounds and sampled 8-bit drum kits. Chords strum or arpeggiate in figures that build and resolve like game themes. The band improvises on your loops, sections A, B and C have fills, and there are sixteen punch-in effects. A TAPE loops your guitar or voice from IN 1 in time with the band.</p>
+<video controls preload="none" playsinline poster="fmloop/poster.jpg" src="fmloop/demo.mp4" aria-label="FMLOOP in 60 seconds"></video>
+<div class="btns">
+<a class="go solid" href="fmloop/fmloop.wasm" download="fmloop-2.5.1.wasm" data-file="fmloop.wasm"><span>.wasm</span><small>Playground &middot; <span data-v="fmloop.wasm">1328 KB</span></small></a>
+<a class="go" href="fmloop/fmloop.zip" download="fmloop-2.5.1.zip" data-file="fmloop.zip"><span>.zip</span><small>App &middot; <span data-v="fmloop.zip">535 KB</span></small></a>
+</div>
+<details class="keys">
+<summary>The first minute</summary>
+<dl>
+<dt>Space</dt><dd>PLAY: the band starts. Space again stops it.</dd>
+<dt>Z to /</dt><dd>The lead, over the band. The lit keys fit the chord.</dd>
+<dt>O</dt><dd>REC: play, press it again, and the loop closes on the bar line.</dd>
+<dt>K5 held</dt><dd>The white keys are sixteen punch-in effects.</dd>
+<dt>K6</dt><dd>Section B, with a drum fill into it. K6 again goes back.</dd>
+<dt>K4 held</dt><dd>The chosen part's style page: strums, arpeggios, SHAPES.</dd>
+<dt>K3</dt><dd>TAPE: loops what comes in at IN 1, in whole bars.</dd>
+<dt>In a DAW</dt><dd>It follows play and tempo. 47 parameters to automate, and the band goes out as MIDI, a channel a part, with the clock.</dd>
+</dl>
+</details>
+<p class="meta">Manual and source: <a href="https://github.com/ewlusky/megamloop/blob/main/fmloop/vibe/README.md">ewlusky/megamloop, fmloop/vibe</a> &middot; <a href="https://github.com/ewlusky/megamloop/releases/latest">release notes</a> &middot; FM-1 edition: <a href="../native/">install it</a></p>
+</li>
+<li class="vibe" data-kind="synth" data-id="fingerpaint">
+<p class="legend"><span class="kind">MPE synth and loop pedal</span><span>v<span data-v="fingerpaint.version">1.4.0</span></span></p>
+<h3>FINGERPAINT</h3>
+<p>A synth for your fingers that loops what they do. Every touch keeps its strike, pressure, slide and glide, and a loop replays every move. Four parts, thirty sounds, sixteen punch-in effects, and a FIELD of painted notes that plays on by dice. New in 1.4: PACKS plays SFZ instruments and ROLI NOISE packs from your own folder. A ROLI Lightpad on the MIDI port is set up by itself, in NOISE's colours, and MIDI OUT sends it all as MPE.</p>
+<video controls preload="none" playsinline poster="fingerpaint/poster.jpg" src="fingerpaint/demo.mp4" aria-label="FINGERPAINT in 60 seconds"></video>
+<div class="btns">
+<a class="go solid" href="fingerpaint/fingerpaint.wasm" download="fingerpaint-1.4.0.wasm" data-file="fingerpaint.wasm"><span>.wasm</span><small>Playground &middot; <span data-v="fingerpaint.wasm">1361 KB</span></small></a>
+<a class="go" href="fingerpaint/fingerpaint.zip" download="fingerpaint-1.4.0.zip" data-file="fingerpaint.zip"><span>.zip</span><small>App &middot; <span data-v="fingerpaint.zip">632 KB</span></small></a>
+</div>
+<details class="keys">
+<summary>No pad? The first minute</summary>
+<dl>
+<dt>PLAY</dt><dd>A demo plays itself in: loops, a field, a lead that glides.</dd>
+<dt>The stage</dt><dd>Click and drag on the grid: sideways glides, up and down slides, holding leans in, the mouse wheel presses harder.</dd>
+<dt>The keys</dt><dd>The VIBE's keys and pads play too, with velocity and pressure.</dd>
+<dt>F5</dt><dd>Punches the picked effect. F1 PAINT puts all sixteen on the keys.</dd>
+<dt>SOUND, K2</dt><dd>PACKS: pick a folder of SFZ instruments or NOISE packs, and the selected part plays the sound you load.</dd>
+<dt>A Lightpad</dt><dd>Plug it in: FINGERPAINT sets it up by itself (MPE, its screen, the side button for the next part; held, the sixteen effects).</dd>
+</dl>
+</details>
+<p class="meta">Manual and source: <a href="https://github.com/ewlusky/fingerpaint">ewlusky/fingerpaint</a> &middot; <a href="https://github.com/ewlusky/fingerpaint/releases/latest">release notes</a> &middot; FM-1 edition: <a href="../native/">install it</a></p>
+</li>
 <li class="vibe" data-kind="drums" data-id="pikovibe">
-<p class="legend"><span class="kind">Breakbeat mangler</span><span>v<span data-v="pikovibe.version">0.9</span></span></p>
+<p class="legend"><span class="kind">Break machine with a ghost</span><span>v<span data-v="pikovibe.version">2.3.1</span></span></p>
 <h3>PIKOVIBE</h3>
-<p>A Pikocore-style lo-fi break chopper. Slices, retriggers, chaos and 8-bit grit on four built-in breaks.</p>
-<audio controls preload="none" src="pikovibe/demo.mp3" aria-label="PIKOVIBE demo"></audio>
-<div class="btns">
-<a class="go solid" href="pikovibe/pikovibe.wasm" download="pikovibe.wasm" data-file="pikovibe.wasm"><span>.wasm</span><small>Playground &middot; <span data-v="pikovibe.wasm">370 KB</span></small></a>
-<a class="go" href="pikovibe/pikovibe.zip" download="pikovibe.zip" data-file="pikovibe.zip"><span>.zip</span><small>App &middot; <span data-v="pikovibe.zip">161 KB</span></small></a>
+<p>A break machine you play with a ghost, after the Pikocore XL. Kits with grooves A to D and fills, thirty-eight punch-in effects, and a ghost that cuts in time by dice you can keep. A tape grabs the last bars, and LIVE turns two bars of your input into a kit. On the VIBE it has a stage you play with the mouse, MIDI out and DAW parameters.</p>
+<img src="pikovibe/stage.png" alt="PIKOVIBE's stage: the wave of the groove, its slices, the effect keys and the buttons" loading="lazy" width="960" height="540">
+<div class="btns three">
+<a class="go solid" href="https://play.thefirmwarehub.com/?fw=pikovibe-vibe" target="_blank" rel="noopener"><span>Play</span><small>in the Playground</small></a>
+<a class="go" href="pikovibe/pikovibe.wasm" download="pikovibe-2.3.1.wasm" data-file="pikovibe.wasm"><span>.wasm</span><small><span data-v="pikovibe.wasm">1486 KB</span></small></a>
+<a class="go" href="pikovibe/pikovibe.zip" download="pikovibe-2.3.1.zip" data-file="pikovibe.zip"><span>.zip</span><small><span data-v="pikovibe.zip">962 KB</span></small></a>
 </div>
+<p class="note">Its kits are made in code. For the nine recorded kits too, drop <a href="https://github.com/ewlusky/pikovibe/releases/latest/download/pikovibe-kits.pvb.wav">pikovibe-kits.pvb.wav</a> on the player.</p>
 <details class="keys">
-<summary>On the FM-1</summary>
+<summary>The first minute</summary>
 <dl>
-<dt>Keys</dt><dd>Hold a key to play that slice (C3 is slice 1). Two keys held retrigger.</dd>
-<dt>KNOB 1&ndash;4</dt><dd>The four values on the page.</dd>
-<dt>EDIT&hellip;SEQ</dt><dd>Pages K1&ndash;K6: Break, Tone, Chaos, Load, Lo-fi, Seq.</dd>
-<dt>GLO + EDIT&hellip;SEQ</dt><dd>F1&ndash;F6: half time, lock, reset, stutter, reverse, save.</dd>
-<dt>ALGORITHM / PRESETS / SELECT</dt><dd>Sample / break / tempo.</dd>
-<dt>PLAY / REC</dt><dd>Restart from the top / sequencer record. SAVE + PLAY stops.</dd>
+<dt>PLAY</dt><dd>The kit's groove A runs, and the ghost touches it now and then.</dd>
+<dt>Pads, white keys</dt><dd>The sixteen slices. Let go and the groove is where it would have been.</dd>
+<dt>Black keys</dt><dd>The effect keys, while held. Held, encoders 1&ndash;3 are its settings and 4 locks it on.</dd>
+<dt>OCT &minus; / +</dt><dd>The groove: A, B, C, D. K4 held: the fill.</dd>
+<dt>Encoder 1</dt><dd>GHOST: up, and a second player cuts and punches for you.</dd>
+<dt>The stage</dt><dd>Touch a slice, slide along the slices, touch an effect, drag a value.</dd>
 </dl>
 </details>
-<p class="meta">Source: <a href="https://github.com/ewlusky/pikovibe">ewlusky/pikovibe</a></p>
-</li>
-<li class="vibe" data-kind="drums" data-id="pikovibe-next">
-<p class="legend"><span class="kind">Newer build &middot; not tried by ear</span><span>v<span data-v="pikovibe-next.version">1.1.1</span></span></p>
-<h3>PIKOVIBE 1.1.1</h3>
-<p>The contest build. Everything in 0.9, plus a tape loop for your guitar or mic that is always listening (GRAB keeps the bars you just played), 16 punch-in effects, slices cut on the hits, and a big stage view in the Playground. 1.1.1 fixes a crackle on recorded loops and keys that could get stuck.</p>
-<video controls preload="none" playsinline poster="pikovibe-next/poster.jpg" src="pikovibe-next/demo.mp4" aria-label="PIKOVIBE demo video, 55 seconds"></video>
-<div class="btns">
-<a class="go solid" href="pikovibe-next/pikovibe.wasm" download="pikovibe-1.1.1.wasm" data-file="pikovibe.wasm"><span>.wasm</span><small>Playground &middot; <span data-v="pikovibe-next.wasm">600 KB</span></small></a>
-<a class="go" href="pikovibe-next/pikovibe.zip" download="pikovibe-1.1.1.zip" data-file="pikovibe.zip"><span>.zip</span><small>App &middot; <span data-v="pikovibe-next.zip">255 KB</span></small></a>
-</div>
-<details class="keys">
-<summary>On the FM-1</summary>
-<dl>
-<dt>Keys</dt><dd>The first 16 keys from C play slices. The next 16 hold effects. It repeats every three octaves.</dd>
-<dt>EDIT&hellip;SEQ</dt><dd>Pages Break, Tone, Chaos, Tape, FX, Seq. Press a page key again for its second page.</dd>
-<dt>GLO + EDIT&hellip;SEQ</dt><dd>F1&ndash;F6.</dd>
-<dt>KNOB 1&ndash;4</dt><dd>The four values on the page.</dd>
-<dt>REC</dt><dd>The tape loop: record, play, overdub. The first loop sets the tempo.</dd>
-<dt>SEL on Tape</dt><dd>GRAB: keep the bars you just played as a loop or a layer.</dd>
-<dt>PLAY / SAVE + PLAY</dt><dd>Play / stop. Stop twice while stopped lets go of anything still held.</dd>
-</dl>
-<p>The FM-1's screen shows the knobs. For PIKOVIBE's own picture, press SEQ twice for Setup and turn KNOB 2 to PICTURE.</p>
-</details>
-<p class="caution">The tape needs an audio input: let the Playground use your microphone or audio interface. The Playground opens on the stage view; Esc shows the device.</p>
-<p class="meta">Same firmware id as 0.9, so loading one replaces the other. Source: the pull request in <a href="https://github.com/ewlusky/pikovibe/pulls">ewlusky/pikovibe</a></p>
-</li>
-<li class="vibe" data-kind="loop" data-id="looptron">
-<p class="legend"><span class="kind">Chiptune loop station</span><span>v<span data-v="looptron.version">1.0</span></span></p>
-<h3>LOOPTRON</h3>
-<p>Four tape loop tracks and a chip voice with glide and delayed vibrato. Layer, then punch in effects.</p>
-<audio controls preload="none" src="looptron/demo.mp3" aria-label="LOOPTRON demo"></audio>
-<div class="btns">
-<a class="go solid" href="looptron/looptron.wasm" download="looptron.wasm" data-file="looptron.wasm"><span>.wasm</span><small>Playground &middot; <span data-v="looptron.wasm">428 KB</span></small></a>
-<a class="go" href="looptron/looptron.zip" download="looptron.zip" data-file="looptron.zip"><span>.zip</span><small>App &middot; <span data-v="looptron.zip">161 KB</span></small></a>
-</div>
-<details class="keys">
-<summary>On the FM-1</summary>
-<dl>
-<dt>Keys</dt><dd>Play the selected track's chip voice.</dd>
-<dt>ALGORITHM</dt><dd>Choose the track (1&ndash;4). PRESETS chooses its sound.</dd>
-<dt>REC</dt><dd>Record, play, overdub the chosen track. The first loop sets the length.</dd>
-<dt>SELECT</dt><dd>Choose an effect. GLO + FX (F5) punches it in while held.</dd>
-<dt>KNOB 1&ndash;4</dt><dd>The four values on the page (on LOOP: track levels).</dd>
-<dt>PLAY / SAVE + PLAY</dt><dd>All loops from the top / stop.</dd>
-</dl>
-<p>The FM-1's screen shows LOOPTRON's own picture: the four track rings, the sound, the effect and the tempo.</p>
-</details>
-<p class="meta">Source: <a href="https://github.com/ewlusky/megamloop">ewlusky/megamloop</a></p>
-</li>
-<li class="vibe" data-kind="loop" data-id="looptron-next">
-<p class="legend"><span class="kind">Newer build &middot; not tried by ear</span><span>v<span data-v="looptron-next.version">1.1.1</span></span></p>
-<h3>LOOPTRON 1.1.1</h3>
-<p>Everything in 1.0, plus controls that need no pads, CAPTURE (keeps the good take you forgot to record) and a big stage view of the reels beside the device. 1.1.1 lets notes and drums ring as long as their settings say: in 1.1 every decay and release was cut short.</p>
-<div class="btns">
-<a class="go solid" href="looptron-next/looptron.wasm" download="looptron-1.1.1.wasm" data-file="looptron.wasm"><span>.wasm</span><small>Playground &middot; <span data-v="looptron-next.wasm">454 KB</span></small></a>
-<a class="go" href="looptron-next/looptron.zip" download="looptron-1.1.1.zip" data-file="looptron.zip"><span>.zip</span><small>App &middot; <span data-v="looptron-next.zip">172 KB</span></small></a>
-</div>
-<details class="keys">
-<summary>On the FM-1, what's new</summary>
-<dl>
-<dt>REC held 1 s</dt><dd>Undo the last layer. SAVE held + REC mutes the track.</dd>
-<dt>GLO + ENV</dt><dd>F2. On an empty track while loops play: CAPTURE what you just played.</dd>
-<dt>SAVE + GLO + EDIT&hellip;ARP</dt><dd>SHIFT + F1&ndash;F4: tracks 1&ndash;4 directly, like the pads.</dd>
-<dt>GLO + FX twice</dt><dd>Double-tap F5 to latch the effect, again to let go.</dd>
-</dl>
-</details>
-<p class="meta">Same firmware id as 1.0, so loading one replaces the other. Source: <a href="https://github.com/ewlusky/megamloop">ewlusky/megamloop</a></p>
+<p class="meta">Manual and source: <a href="https://github.com/ewlusky/pikovibe">ewlusky/pikovibe</a> &middot; <a href="https://thefirmwarehub.com/firmware/pikovibe/">hub card</a> &middot; <a href="https://github.com/ewlusky/pikovibe/releases/latest">release notes</a> &middot; FM-1 edition: <a href="../native/">install it</a></p>
 </li>
 </ul>
 </section>
 
-<section class="step" aria-labelledby="s3">
-<div class="step-head"><span class="num">3</span><h2 id="s3">Start it and play from the FM-1</h2></div>
+<section class="step" aria-labelledby="s2">
+<div class="step-head"><span class="num">2</span><h2 id="s2">Where to play them</h2></div>
 <div class="ways">
 <div class="way">
 <p class="legend">In the browser</p>
 <h3>The Playground</h3>
 <ol>
-<li>Open it in Chrome or Edge and switch the device on.</li>
-<li>Drop the <code>.wasm</code> onto the device.</li>
-<li>Turn MIDI on in the top bar and allow it, with SysEx, so the FM-1's screen works too.</li>
-<li>Play the FM-1's keys and knobs.</li>
+<li>Open it in Chrome or Edge.</li>
+<li>Pick PIKOVIBE from its list, or <em>Load your own .wasm&hellip;</em> and the <code>.wasm</code> you downloaded.</li>
+<li>For MIDI, turn MIDI on in the top bar and allow it, with SysEx (a Lightpad and the FM-1's screen need it).</li>
 </ol>
 <a class="go solid" href="https://play.thefirmwarehub.com/" target="_blank" rel="noopener">Open the Playground</a>
 </div>
 <div class="way">
-<p class="legend">On Windows or macOS</p>
-<h3>The VIBE FM app</h3>
+<p class="legend">On Windows, macOS or Linux</p>
+<h3>The VIBE FM app and plugin</h3>
 <ol>
-<li>Install VIBE FM (free). It comes as a standalone app and a DAW plugin.</li>
+<li>Install VIBE FM (free). It comes as a standalone app and a DAW plugin (VST3, CLAP).</li>
 <li>Drop the <code>.zip</code> onto its window.</li>
-<li>Pick the FM-1 as its MIDI input if it doesn't find it on its own.</li>
-<li>Play the FM-1's keys and knobs.</li>
+<li>Pick your MIDI input if it doesn't find it on its own.</li>
 </ol>
 <a class="go" href="https://thefirmwarehub.com/convert/#plugdl" target="_blank" rel="noopener">Get VIBE FM</a>
 </div>
 </div>
-<p class="caution">Phones: the Playground asks for a sideways phone and Web MIDI, and neither Vibe has been tried on one. A computer is the safe bet.</p>
+<p class="caution">Phones: the Playground asks for a sideways phone and Web MIDI, and none of the three has been tried on one. A computer is the safe bet.</p>
 </section>
 
-<section class="step" aria-labelledby="s4">
-<div class="step-head"><span class="num">&#8617;</span><h2 id="s4">Done testing</h2></div>
-<p>Put any FM-1 firmware back from the <a href="../">FM-1 Shortlist</a> or the Hub. VIBE FM Link stays on the FM-1 until you do.</p>
+<section class="step" aria-labelledby="s3">
+<div class="step-head"><span class="num">3</span><h2 id="s3">Play them from an FM-1</h2></div>
+<div class="row">
+<div class="what">
+<p class="legend">FM-1 firmware &middot; by zvenson</p>
+<h3>VIBE FM Link</h3>
+<p class="desc">Turns the FM-1 into a VIBE controller: its keys, knobs and buttons play the Vibe, and its screen shows the Vibe's page. Install it from the Hub like any other firmware.</p>
+<p class="meta">Version 0.4 or newer, so the FM-1's screen can show the Vibe's own picture.</p>
+</div>
+<a class="go" href="https://thefirmwarehub.com/?q=vibe-link#fw-vibe-link" aria-label="Install VIBE FM Link from The Firmware Hub">Install</a>
+</div>
+<p class="meta">Plug the FM-1 in with a USB-C data cable, tap Install on the Hub's card and allow MIDI. Leave the cable in while it says Writing. Then start a Vibe in the Playground or the app with MIDI on: the sound comes out of the computer, not the FM-1. For firmwares that run inside the FM-1 itself, see <a href="../native/">the FM-1 editions</a>. To go back, put any FM-1 firmware on from the <a href="../">FM-1 Shortlist</a> or the Hub.</p>
+<p class="older">Older builds, before the contest editions: <a href="pikovibe-next/pikovibe.wasm" download="pikovibe-1.1.1.wasm">PIKOVIBE 1.1.1</a> (<a href="pikovibe-next/pikovibe.zip" download="pikovibe-1.1.1.zip">.zip</a>), <a href="looptron-next/looptron.wasm" download="looptron-1.1.1.wasm">LOOPTRON 1.1.1</a> (<a href="looptron-next/looptron.zip" download="looptron-1.1.1.zip">.zip</a>), which FMLOOP replaced.</p>
 </section>
 
 <footer class="foot">
-<p class="exits"><a href="../">FM-1 Shortlist</a><a href="https://thefirmwarehub.com/#official">Back to the official firmware</a><a href="https://thefirmwarehub.com/tools/rescue/">Rescue a stuck FM-1</a></p>
-<p>PIKOVIBE and LOOPTRON are Evan's, MIT licensed, built with the VIBE FM SDK. PIKOVIBE's engine is a port of the Pikocore by Zack Scholl (MIT). Not affiliated with Infinite Digits, Erica Synths or M-VAVE. VIBE FM Link, the Playground and the VIBE FM app belong to their maker, zvenson.</p>
-<p>Builds updated <span data-v="updated">3 Dec 2026</span>.</p>
+<p class="exits"><a href="../">FM-1 Shortlist</a><a href="../native/">FM-1 editions</a><a href="https://thefirmwarehub.com/#official">Back to the official firmware</a><a href="https://thefirmwarehub.com/tools/rescue/">Rescue a stuck FM-1</a></p>
+<p>FMLOOP, FINGERPAINT and PIKOVIBE are Evan's, MIT licensed, built with the VIBE FM SDK. PIKOVIBE's engine is a port of the Pikocore by Zack Scholl (MIT). Not affiliated with Infinite Digits, Erica Synths, ROLI or M-VAVE. VIBE FM Link, the Playground and the VIBE FM app belong to their maker, zvenson.</p>
+<p>Builds updated <span data-v="updated">10 Dec 2026</span>.</p>
 </footer>
 </div>
 <script>
