@@ -2,10 +2,10 @@
   "vibes": {
     "pikovibe": {
       "name": "PIKOVIBE",
-      "version": "2.4.0",
+      "version": "2.4.1",
       "updated": "2026-12-11",
-      "wasmBytes": 1602094,
-      "zipBytes": 1010602
+      "wasmBytes": 1602478,
+      "zipBytes": 1010782
     },
     "looptron": {
       "name": "LOOPTRON",
