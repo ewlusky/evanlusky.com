@@ -37,10 +37,10 @@
     },
     "fingerpaint": {
       "name": "FINGERPAINT",
-      "version": "1.6.0",
+      "version": "1.7.0",
       "updated": "2026-12-11",
-      "wasmBytes": 1464316,
-      "zipBytes": 677174
+      "wasmBytes": 1483499,
+      "zipBytes": 684834
     }
   }
 }
