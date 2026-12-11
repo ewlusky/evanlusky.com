@@ -2,10 +2,10 @@
   "vibes": {
     "pikovibe": {
       "name": "PIKOVIBE",
-      "version": "2.3.1",
-      "updated": "2026-12-10",
-      "wasmBytes": 1521883,
-      "zipBytes": 985050
+      "version": "2.4.0",
+      "updated": "2026-12-11",
+      "wasmBytes": 1602094,
+      "zipBytes": 1010602
     },
     "looptron": {
       "name": "LOOPTRON",
@@ -37,10 +37,10 @@
     },
     "fingerpaint": {
       "name": "FINGERPAINT",
-      "version": "1.5.0",
+      "version": "1.5.1",
       "updated": "2026-12-11",
-      "wasmBytes": 1460085,
-      "zipBytes": 674524
+      "wasmBytes": 1460747,
+      "zipBytes": 674588
     }
   }
 }
