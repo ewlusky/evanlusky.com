@@ -165,13 +165,13 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--link); outline-
 <p class="meta">Manual and source: <a href="https://github.com/ewlusky/megamloop/blob/main/fmloop/vibe/README.md">ewlusky/megamloop, fmloop/vibe</a> &middot; <a href="https://github.com/ewlusky/megamloop/releases/latest">release notes</a> &middot; FM-1 edition: <a href="../native/">install it</a></p>
 </li>
 <li class="vibe" data-kind="synth" data-id="fingerpaint">
-<p class="legend"><span class="kind">MPE synth and loop pedal</span><span>v<span data-v="fingerpaint.version">1.4.0</span></span></p>
+<p class="legend"><span class="kind">MPE synth and loop pedal</span><span>v<span data-v="fingerpaint.version">1.5.0</span></span></p>
 <h3>FINGERPAINT</h3>
-<p>A synth for your fingers that loops what they do. Every touch keeps its strike, pressure, slide and glide, and a loop replays every move. Four parts, thirty sounds, sixteen punch-in effects, and a FIELD of painted notes that plays on by dice. New in 1.4: PACKS plays SFZ instruments and ROLI NOISE packs from your own folder. A ROLI Lightpad on the MIDI port is set up by itself, in NOISE's colours, and MIDI OUT sends it all as MPE.</p>
+<p>A synth for your fingers that loops what they do. Every touch keeps its strike, pressure, slide and glide, and a loop replays every move. Four parts, thirty sounds, sixteen punch-in effects, and a FIELD of painted notes that plays on by dice. New in 1.5: LIVE. Sing, whistle or play one note into IN 1 and every key plays it, in tune; hold a key and the note holds. PACKS plays SFZ instruments and ROLI NOISE packs from your own folder. A ROLI Lightpad on the MIDI port is set up by itself, in NOISE's colours, and MIDI OUT sends it all as MPE.</p>
 <video controls preload="none" playsinline poster="fingerpaint/poster.jpg" src="fingerpaint/demo.mp4" aria-label="FINGERPAINT in 60 seconds"></video>
 <div class="btns">
-<a class="go solid" href="fingerpaint/fingerpaint.wasm" download="fingerpaint-1.4.0.wasm" data-file="fingerpaint.wasm"><span>.wasm</span><small>Playground &middot; <span data-v="fingerpaint.wasm">1361 KB</span></small></a>
-<a class="go" href="fingerpaint/fingerpaint.zip" download="fingerpaint-1.4.0.zip" data-file="fingerpaint.zip"><span>.zip</span><small>App &middot; <span data-v="fingerpaint.zip">632 KB</span></small></a>
+<a class="go solid" href="fingerpaint/fingerpaint.wasm" download="fingerpaint-1.5.0.wasm" data-file="fingerpaint.wasm"><span>.wasm</span><small>Playground &middot; <span data-v="fingerpaint.wasm">1426 KB</span></small></a>
+<a class="go" href="fingerpaint/fingerpaint.zip" download="fingerpaint-1.5.0.zip" data-file="fingerpaint.zip"><span>.zip</span><small>App &middot; <span data-v="fingerpaint.zip">659 KB</span></small></a>
 </div>
 <details class="keys">
 <summary>No pad? The first minute</summary>
@@ -180,6 +180,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--link); outline-
 <dt>The stage</dt><dd>Click and drag on the grid: sideways glides, up and down slides, holding leans in, the mouse wheel presses harder.</dd>
 <dt>The keys</dt><dd>The VIBE's keys and pads play too, with velocity and pressure.</dd>
 <dt>F5</dt><dd>Punches the picked effect. F1 PAINT puts all sixteen on the keys.</dd>
+<dt>LIVE</dt><dd>The button on the stage: press Audio input at the top of the Playground (headphones on), then sing one note. The selected part plays it on every key.</dd>
 <dt>SOUND, K2</dt><dd>PACKS: pick a folder of SFZ instruments or NOISE packs, and the selected part plays the sound you load.</dd>
 <dt>A Lightpad</dt><dd>Plug it in: FINGERPAINT sets it up by itself (MPE, its screen, the side button for the next part; held, the sixteen effects).</dd>
 </dl>
@@ -258,7 +259,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--link); outline-
 <footer class="foot">
 <p class="exits"><a href="../">FM-1 Shortlist</a><a href="../native/">FM-1 editions</a><a href="https://thefirmwarehub.com/#official">Back to the official firmware</a><a href="https://thefirmwarehub.com/tools/rescue/">Rescue a stuck FM-1</a></p>
 <p>FMLOOP, FINGERPAINT and PIKOVIBE are Evan's, MIT licensed, built with the VIBE FM SDK. PIKOVIBE's engine is a port of the Pikocore by Zack Scholl (MIT). Not affiliated with Infinite Digits, Erica Synths, ROLI or M-VAVE. VIBE FM Link, the Playground and the VIBE FM app belong to their maker, zvenson.</p>
-<p>Builds updated <span data-v="updated">10 Dec 2026</span>.</p>
+<p>Builds updated <span data-v="updated">11 Dec 2026</span>.</p>
 </footer>
 </div>
 <script>
