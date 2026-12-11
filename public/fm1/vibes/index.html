@@ -165,13 +165,13 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--link); outline-
 <p class="meta">Manual and source: <a href="https://github.com/ewlusky/megamloop/blob/main/fmloop/vibe/README.md">ewlusky/megamloop, fmloop/vibe</a> &middot; <a href="https://github.com/ewlusky/megamloop/releases/latest">release notes</a> &middot; FM-1 edition: <a href="../native/">install it</a></p>
 </li>
 <li class="vibe" data-kind="synth" data-id="fingerpaint">
-<p class="legend"><span class="kind">MPE synth and loop pedal</span><span>v<span data-v="fingerpaint.version">1.5.1</span></span></p>
+<p class="legend"><span class="kind">MPE synth and loop pedal</span><span>v<span data-v="fingerpaint.version">1.6.0</span></span></p>
 <h3>FINGERPAINT</h3>
-<p>A synth for your fingers that loops what they do. Every touch keeps its strike, pressure, slide and glide, and a loop replays every move. Four parts, thirty sounds, sixteen punch-in effects, and a FIELD of painted notes that plays on by dice. New in 1.5: LIVE. Sing, whistle or play one note into IN 1 and every key plays it, in tune; hold a key and the note holds. PACKS plays SFZ instruments and ROLI NOISE packs from your own folder. A ROLI Lightpad on the MIDI port is set up by itself, in NOISE's colours, and MIDI OUT sends it all as MPE.</p>
+<p>A synth for your fingers that loops what they do. Every touch keeps its strike, pressure, slide and glide, and a loop replays every move. Four parts, thirty sounds, sixteen punch-in effects, and a FIELD of painted notes that plays on by dice. New in 1.6: CV OUT and GATE OUT play a modular from the selected part, its loops too, and the pitch CV carries your finger's glide and bend. LIVE (1.5): sing, whistle or play one note into IN 1 and every key plays it, in tune. PACKS plays SFZ instruments and ROLI NOISE packs from your own folder. A ROLI Lightpad on the MIDI port is set up by itself, in NOISE's colours, and MIDI OUT sends it all as MPE.</p>
 <video controls preload="none" playsinline poster="fingerpaint/poster.jpg" src="fingerpaint/demo.mp4" aria-label="FINGERPAINT in 60 seconds"></video>
 <div class="btns">
-<a class="go solid" href="fingerpaint/fingerpaint.wasm" download="fingerpaint-1.5.1.wasm" data-file="fingerpaint.wasm"><span>.wasm</span><small>Playground &middot; <span data-v="fingerpaint.wasm">1427 KB</span></small></a>
-<a class="go" href="fingerpaint/fingerpaint.zip" download="fingerpaint-1.5.1.zip" data-file="fingerpaint.zip"><span>.zip</span><small>App &middot; <span data-v="fingerpaint.zip">659 KB</span></small></a>
+<a class="go solid" href="fingerpaint/fingerpaint.wasm" download="fingerpaint-1.6.0.wasm" data-file="fingerpaint.wasm"><span>.wasm</span><small>Playground &middot; <span data-v="fingerpaint.wasm">1430 KB</span></small></a>
+<a class="go" href="fingerpaint/fingerpaint.zip" download="fingerpaint-1.6.0.zip" data-file="fingerpaint.zip"><span>.zip</span><small>App &middot; <span data-v="fingerpaint.zip">661 KB</span></small></a>
 </div>
 <details class="keys">
 <summary>No pad? The first minute</summary>
@@ -182,6 +182,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--link); outline-
 <dt>F5</dt><dd>Punches the picked effect. F1 PAINT puts all sixteen on the keys.</dd>
 <dt>LIVE</dt><dd>The button on the stage: press Audio input at the top of the Playground (headphones on), then sing one note. The selected part plays it on every key.</dd>
 <dt>SOUND, K2</dt><dd>PACKS: pick a folder of SFZ instruments or NOISE packs, and the selected part plays the sound you load.</dd>
+<dt>The rear jacks</dt><dd>GATE OUT opens while the selected part plays; CV OUT carries its newest note, 1 V an octave. SETUP, SHIFT, encoder 3 sends PRESS or SLIDE instead. The Playground shows both on its rear panel (the &hellip; menu, in Full view).</dd>
 <dt>A Lightpad</dt><dd>Plug it in: FINGERPAINT sets it up by itself (MPE, its screen, the side button for the next part; held, the sixteen effects).</dd>
 </dl>
 </details>
