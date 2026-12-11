@@ -140,13 +140,13 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--link); outline-
 <div class="step-head"><span class="num">1</span><h2 id="s1">The three Vibes</h2></div>
 <ul class="vibes">
 <li class="vibe" data-kind="loop" data-id="fmloop">
-<p class="legend"><span class="kind">Chip band in a loop pedal</span><span>v<span data-v="fmloop.version">2.7.0</span></span></p>
+<p class="legend"><span class="kind">Chip band in a loop pedal</span><span>v<span data-v="fmloop.version">2.8.0</span></span></p>
 <h3>FMLOOP</h3>
-<p>Press PLAY and a chiptune band plays at once: drums, bass and strummed chords on a progression. Play the lead over it, press REC and it loops on the bar line. Thirty Mega Drive FM sounds and sampled 8-bit drum kits. Chords strum or arpeggiate in figures that build and resolve like game themes. The band improvises on your loops, sections A, B and C have fills, and there are sixteen punch-in effects. A TAPE loops your guitar or voice from IN 1 in time with the band. INTENSITY takes the band down to a lone kick and builds it back up a layer at a time, from a strip on the stage, SHIFT + B, a pedal or your DAW. New in 2.7: stereo, with every part and drum in its place and the echo bouncing side to side, and all thirteen drum kits as loud as one another.</p>
+<p>Press PLAY and a chiptune band plays at once: drums, bass and strummed chords on a progression. Play the lead over it, press REC and it loops on the bar line. Thirty Mega Drive FM sounds and sampled 8-bit drum kits. Chords strum or arpeggiate in figures that build and resolve like game themes. The band improvises on your loops, sections A, B and C have fills, and there are sixteen punch-in effects. A TAPE loops your guitar or voice from IN 1 in time with the band. INTENSITY takes the band down to a lone kick and builds it back up a layer at a time, from a strip on the stage, SHIFT + B, a pedal or your DAW. New in 2.8: CV OUT and GATE OUT play the bass, the lead or the kicks on a modular, and CLK IN follows its clock or your taps. 2.7 brought stereo, with every part and drum in its place, and all thirteen drum kits as loud as one another.</p>
 <video controls preload="none" playsinline poster="fmloop/poster.jpg" src="fmloop/demo.mp4" aria-label="FMLOOP in 60 seconds"></video>
 <div class="btns">
-<a class="go solid" href="fmloop/fmloop.wasm" download="fmloop-2.7.0.wasm" data-file="fmloop.wasm"><span>.wasm</span><small>Playground &middot; <span data-v="fmloop.wasm">1352 KB</span></small></a>
-<a class="go" href="fmloop/fmloop.zip" download="fmloop-2.7.0.zip" data-file="fmloop.zip"><span>.zip</span><small>App &middot; <span data-v="fmloop.zip">546 KB</span></small></a>
+<a class="go solid" href="fmloop/fmloop.wasm" download="fmloop-2.8.0.wasm" data-file="fmloop.wasm"><span>.wasm</span><small>Playground &middot; <span data-v="fmloop.wasm">1363 KB</span></small></a>
+<a class="go" href="fmloop/fmloop.zip" download="fmloop-2.8.0.zip" data-file="fmloop.zip"><span>.zip</span><small>App &middot; <span data-v="fmloop.zip">551 KB</span></small></a>
 </div>
 <details class="keys">
 <summary>The first minute</summary>
@@ -159,7 +159,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--link); outline-
 <dt>K4 held</dt><dd>The chosen part's style page: strums, arpeggios, SHAPES.</dd>
 <dt>K3</dt><dd>TAPE: loops what comes in at IN 1, in whole bars.</dd>
 <dt>The strip</dt><dd>INTENSITY, under the stage's pads: tap KICK for a breakdown, then bring the band back a step at a time. On the VIBE: SHIFT + B.</dd>
-<dt>In a DAW</dt><dd>It follows play and tempo. 48 parameters to automate, INTENSITY among them, and the band goes out as MIDI, a channel a part, with the clock.</dd>
+<dt>In a DAW</dt><dd>It follows play and tempo. 49 parameters to automate, INTENSITY among them, and the band goes out as MIDI, a channel a part, with the clock.</dd>
+<dt>The rear jacks</dt><dd>CV OUT and GATE OUT play the bass on a modular (or the lead, or the kicks: the REAR card). CLK IN sets the tempo from a clock or your taps, and PLAY waits for the next pulse.</dd>
 </dl>
 </details>
 <p class="meta">Manual and source: <a href="https://github.com/ewlusky/megamloop/blob/main/fmloop/vibe/README.md">ewlusky/megamloop, fmloop/vibe</a> &middot; <a href="https://github.com/ewlusky/megamloop/releases/latest">release notes</a> &middot; FM-1 edition: <a href="../native/">install it</a></p>
