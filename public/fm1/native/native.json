@@ -38,10 +38,10 @@
     },
     "afterglow": {
       "name": "AFTERGLOW",
-      "version": "0.3-dev2",
-      "file": "afterglow-fm1-0.3-dev2.fwsc",
+      "version": "0.4-dev",
+      "file": "afterglow-fm1-0.4-dev.fwsc",
       "bytes": 616895,
-      "sha256": "f6c4708c93da40e5c14d4f902e1d03c19ca226b44047b44d0498dace5097ca60",
+      "sha256": "ec5fa2305b93ceb4c51bbe4d8af0d66f8c1f15492a119842d7d68d1bb6df07db",
       "identity": "FM-1_95400",
       "updated": "2026-12-13"
     }
