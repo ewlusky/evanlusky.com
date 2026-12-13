@@ -164,10 +164,11 @@ progress { width: 100%; height: 0.9rem; accent-color: var(--key); }
 <div class="step-head"><span class="num">2</span><h2 id="s2">Install</h2></div>
 <ul class="vibes one">
 <li class="vibe fw" id="afterglow" data-kind="glow" data-fw="afterglow">
-<p class="legend"><span class="kind">Test build &middot; NOISE-style pad synth</span><span>v<span data-v="version">0.3-dev</span></span><span data-v="identity">FM-1_95400</span></p>
+<p class="legend"><span class="kind">Test build &middot; NOISE-style pad synth</span><span>v<span data-v="version">0.3-dev2</span></span><span data-v="identity">FM-1_95400</span></p>
 <h3>AFTERGLOW, test build</h3>
 <p>What still glows after NOISE went dark: an expressive synth for a ROLI Lightpad, or any MPE pad, played the way NOISE played it. Four tracks, each a sound with two colours of its own; the pad lights in them, the root white and the scale showing, and every finger glides, presses and slides. Thirty-one sounds made on the FM-1 itself (keys, plucks, basses, leads, pads, two effect sounds and three kits), each with three knobs named for what they do, and an echo and a room. ROLI Studio&rsquo;s fourteen touch effects come in from the top row of keys, Studio&rsquo;s Smart Chords from SEQ and its three-layer arp from ARP. No pad needed to start: the FM-1&rsquo;s keys play with their velocity and pressure, and PLAY plays a phrase of the sound.</p>
-<p class="caution"><strong>A test build, for Evan&rsquo;s playtest:</strong> version 0.3, not released and not on the Hub. This exact package was installed on a real FM-1 on 11 December 2026 and played there without a pad: at its heaviest (CHOIR, three chords held, the busiest arp) it used at most 67&nbsp;% of the chip&rsquo;s time, with no dropout. It has <strong>never yet played with a Lightpad</strong>: linking the pad, its colours and glow, and how touches feel are what this test is for. Everything here plays without your NOISE sounds, which come separately as a sample bank written from the PC (see Your own sounds). Not in it yet: loops (REC says so) and the pad&rsquo;s own screens (the side button held says so). If it does not start twice in a row it comes up in SAFE MODE, with no sound and only the updater: install any firmware from there.</p>
+<p class="caution"><strong>A test build, for Evan&rsquo;s playtest:</strong> version 0.3, not released and not on the Hub. This second build of it is the same AFTERGLOW on fm1-base&rsquo;s newest code (13 December), whose boot fix keeps an FM-1 from starting in the chip&rsquo;s update mode when one firmware is installed over another. The first build, on the earlier code, was installed on a real FM-1 on 11 December 2026 and played there without a pad: at its heaviest (CHOIR, three chords held, the busiest arp) it used at most 67&nbsp;% of the chip&rsquo;s time, with no dropout. This one passes the same bench and simulator checks and has not yet run on a real FM-1. Neither has played with a Lightpad yet: linking the pad, its colours and glow, and how touches feel are what this test is for. Everything here plays without your NOISE sounds, which come separately as a sample bank written from the PC (see Your own sounds). Not in it yet: loops (REC says so) and the pad&rsquo;s own screens (the side button held says so). If it does not start twice in a row it comes up in SAFE MODE, with no sound and only the updater: install any firmware from there.</p>
+<p class="caution"><strong>Going back to another firmware:</strong> switch the FM-1 off and on first, then install it. The others on this page are built on older code for now, and one installed straight after AFTERGLOW can start in the chip&rsquo;s update mode. If that happens, switch the FM-1 off and on.</p>
 <div class="btns">
 <button class="go solid" type="button" data-act="ask"><span>Install</span><small>on the FM-1 &middot; <span data-v="size">602 KB</span></small></button>
 <a class="go" data-link="try" href="https://joakimeriksson.github.io/fm1-emu/" target="_blank" rel="noopener"><span>Try it</span><small>in the browser</small></a>
@@ -223,7 +224,7 @@ progress { width: 100%; height: 0.9rem; accent-color: var(--key); }
 <dt>The sound</dt><dd>Which sounds to keep, the chords&rsquo; voicing and strum, the arp&rsquo;s presets, the fourteen effects by ear, and the FM-1&rsquo;s own speaker.</dd>
 </dl>
 </details>
-<p class="meta"><a data-link="file" href="afterglow-fm1-0.3-dev.fwsc">Download the .fwsc</a> &middot; Source and manual: <a href="https://github.com/ewlusky/afterglow">ewlusky/afterglow</a> (MIT; no ROLI audio is in it or in any build of it)</p>
+<p class="meta"><a data-link="file" href="afterglow-fm1-0.3-dev2.fwsc">Download the .fwsc</a> &middot; Source and manual: <a href="https://github.com/ewlusky/afterglow">ewlusky/afterglow</a> (MIT; no ROLI audio is in it or in any build of it) &middot; older: <a href="afterglow-fm1-0.3-dev.fwsc">0.3-dev</a> (the first build, on the earlier code)</p>
 </li>
 <li class="vibe fw" data-kind="drums" data-fw="pikovibe">
 <p class="legend"><span class="kind">Break chopper with a ghost</span><span>v<span data-v="version">4.2</span></span><span data-v="identity">FM-1_951040200</span></p>
@@ -481,6 +482,7 @@ progress { width: 100%; height: 0.9rem; accent-color: var(--key); }
 <li>If the FM-1 does not start: hold <strong>OCT&minus;</strong> while switching it on. That is the USB rescue, with no sound and only the updater. Install any firmware from there.</li>
 <li>PIKOVIBE (2.0 and later), FMLOOP, FINGERPAINT and AFTERGLOW are built on another framework: after two failed starts they come up in <strong>SAFE MODE</strong> by themselves, and <strong>REC</strong> held while switching on is the chip's own update mode.</li>
 <li>If an install was cut off: replug the cable and press Install again. It goes on where it stopped.</li>
+<li>After AFTERGLOW, which is built on newer code than the others for now: switch the FM-1 off and on before installing another firmware. One of the others installed straight after it can start in the chip&rsquo;s update mode; then switch it off and on.</li>
 </ul>
 </section>
 
