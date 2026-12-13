@@ -422,17 +422,18 @@ progress { width: 100%; height: 0.9rem; accent-color: var(--key); }
 </details>
 <p class="meta"><a data-link="file" href="looptron-fm1-0.9.fwsc">Download the .fwsc</a> &middot; Source: <a href="https://github.com/ewlusky/megamloop/tree/main/fm1">ewlusky/megamloop, fm1/</a> (GPL-3.0)</p>
 </li>
-<li class="vibe fw" data-kind="pad" data-fw="fingerpaint">
-<p class="legend"><span class="kind">MPE pad synth and loop pedal</span><span>v<span data-v="version">1.4</span></span><span data-v="identity">FM-1_953010400</span></p>
+<li class="vibe fw" id="fingerpaint" data-kind="pad" data-fw="fingerpaint">
+<p class="legend"><span class="kind">Test build &middot; MPE pad synth and loop pedal</span><span>v<span data-v="version">1.5-dev</span></span><span data-v="identity">FM-1_953010500</span></p>
 <h3>FINGERPAINT, FM-1 edition</h3>
 <p>An expressive synth and loop pedal for an MPE pad that runs inside the FM-1. The pad links by Bluetooth MIDI, or on the USB port behind a powered hub: every finger has its own glide, pressure and slide. Four parts, thirty sounds, loops with layers, sixteen punch-in effects on the keys, dice that play a part on by themselves, a field that listens to the order you play in, and the glide and late vibrato of a chip-game lead. Written around the ROLI Lightpad Block M, which it sets up by itself when it links: MPE, slide, the grid, the key and the scale. Any MPE controller works, and the FM-1's own keys play too.</p>
+<p class="caution"><strong>A test build, for Evan&rsquo;s playtest:</strong> version 1.5 (13 December), not released and not on the Hub. New: the <strong>FX PAD</strong>, a sixth way to play (ARP, with a pad linked). The keys play and the Lightpad is four XY effects, a zone in each quarter, as on ROLI Studio&rsquo;s effects screen: a finger in a zone brings its effect in, sideways and up and down are two of its controls and pressing harder the third; let go and it is gone. A double tap latches a zone where the finger leaves it, another double tap lets it go, and FX tapped alone lets every latched zone go. The zones start as FILTER, REPEAT, DUB ECHO and SPACE; on the FX PAD page KNOB 1 to 4 make each zone any of eight (also WOBBLE, CRUSH, DRIVE and GATE), and SAVE keeps them. The pad shows the zones in their effects&rsquo; colours, a latched one pulsing where it holds; the side button held is still the sixteen effects. Also new: ten voices at once instead of eight, and a string let go gives its voice back as soon as it has died away. It passes the bench (258 checks) and the simulator (14 scripts, one of them for the FX PAD), on the same fm1-base as 1.4. It has not yet been on a real FM-1: how much of the chip it takes with ten voices and the zones, and how the zones feel under your fingers, are what this test is for. 1.4, the release, is linked below to go back to.</p>
 <p class="caution">Version 1.4: SAVE held keeps every part&rsquo;s loops through a power-off (they come back stopped, until PLAY), and the built-in speaker gets its own voice: it plays one side only and nothing under about 280&nbsp;Hz, so with nothing in the jack FINGERPAINT folds to mono, leaves out the bass the speaker cannot play and plays louder, with a limiter near the top of MASTER (headphones and USB recordings sound as before). BOWED and DRONE no longer distort in a chord, the drums are balanced, the Lightpad&rsquo;s colours follow KEY and SCALE, and with no pad ARP steps between DUO and FIELD. Built on the newest fm1-base (13 December). Installed on a real FM-1 on 13 December 2026 (silently: nothing was played); the speaker&rsquo;s voice has not yet been heard there. <strong>Installing PIKOVIBE erases the kept loops.</strong> If it does not start twice in a row it comes up in SAFE MODE, with no sound and only the updater: install any firmware from there.</p>
 <div class="btns">
 <button class="go solid" type="button" data-act="ask"><span>Install</span><small>on the FM-1 &middot; <span data-v="size">&nbsp;</span></small></button>
 <a class="go" data-link="try" href="https://joakimeriksson.github.io/fm1-emu/" target="_blank" rel="noopener"><span>Try it</span><small>in the browser</small></a>
 </div>
 <div class="confirm" hidden>
-<p>This replaces the firmware on the FM-1. It takes about two minutes, on some Windows PCs up to eight. Leave the cable in until it says Done.</p>
+<p>This replaces the firmware on the FM-1 with a test build. It takes about two minutes, on some Windows PCs up to eight. Leave the cable in until it says Done.</p>
 <div class="btns">
 <button class="go solid" type="button" data-act="install">Write it</button>
 <button class="go" type="button" data-act="cancel">Not now</button>
@@ -458,17 +459,18 @@ progress { width: 100%; height: 0.9rem; accent-color: var(--key); }
 <dt>2</dt><dd>REC, play a phrase, REC again. That loop sets the length and the tempo.</dd>
 <dt>3</dt><dd>ENV is part 2 (a bass), LFO part 3 (a lead), EDIT part 4 (a drum kit). REC on each gives it a loop. REC on a part that plays adds a layer.</dd>
 <dt>4</dt><dd>Hold FX and press a white key: an effect while you hold it. A double tap latches it.</dd>
-<dt>5</dt><dd>ARP changes who plays what: see the five ways to play. FIELD paints what you play into a field that plays on by itself.</dd>
+<dt>5</dt><dd>ARP changes who plays what: see the six ways to play. FIELD paints what you play into a field that plays on by itself; FX PAD turns the pad into four XY effects.</dd>
 </dl>
 </details>
 <details class="keys">
-<summary>Five ways to play</summary>
+<summary>Six ways to play</summary>
 <dl>
 <dt>DUO</dt><dd>The pad and the keys both play the selected part.</dd>
 <dt>PAINT</dt><dd>The pad plays. The keys are the loop pedal (black keys) and the sixteen effects (white keys).</dd>
 <dt>SHAPE</dt><dd>The keys play. One finger on the pad presses, bends and brightens their notes.</dd>
 <dt>SHAPE FX</dt><dd>The keys play. The pad's squares punch the effects in, and pressure is how deep.</dd>
 <dt>FIELD</dt><dd>The pad and the keys play and paint: the notes go into the part's field, which plays on by dice (DENSITY, DRIFT, RATE, STAY BARS on the DICE page; FX + SELECT picks the dice number, 1 to 99, always the same phrase for the same number). REC writes the field into a loop.</dd>
+<dt>FX PAD</dt><dd>The keys play. The pad is four XY effects, a zone a quarter (top left FILTER, top right REPEAT, bottom left DUB ECHO, bottom right SPACE to start): a finger brings its zone&rsquo;s effect in, moving it and pressing play it, a double tap latches it, FX tapped lets go. KNOB 1 to 4 on the FX PAD page: what each zone is, one of eight.</dd>
 </dl>
 </details>
 <details class="keys">
@@ -482,11 +484,11 @@ progress { width: 100%; height: 0.9rem; accent-color: var(--key); }
 <dt>PLAY / SEQ</dt><dd>Every loop from its top, or stop / the layer taken off comes back.</dd>
 <dt>FX held + keys</dt><dd>White keys: repeat 1, 1/2, 1/4, rise, reverse, tape stop, half, double, wobble, crush, low-pass, hi-pass, gate, pump, echo, freeze (press the key harder to take it deeper). Black keys: the loop buttons and mutes of the four parts, layer off, layer back, play.</dd>
 <dt>PRESETS / SELECT</dt><dd>The selected part's sound (30) / the part.</dd>
-<dt>KNOB 1&ndash;4</dt><dd>The four values at the foot of the screen. HOME or ALGORITHM turns to the next page: PLAY, SOUND, MOTION (GLIDE, VIBRATO, DELAY, TREMOLO), MIX, FX, DICE. HOME held: PAD CHECK.</dd>
+<dt>KNOB 1&ndash;4</dt><dd>The four values at the foot of the screen. HOME or ALGORITHM turns to the next page: PLAY, SOUND, MOTION (GLIDE, VIBRATO, DELAY, TREMOLO), MIX, FX, DICE, and in FX PAD the zones (ZONE 1 to 4). HOME held: PAD CHECK.</dd>
 <dt>GLO / SAVE</dt><dd>The pad's link, then SETUP (with PAD FEEL: soft, medium or firm, and PAD NOTES: all with the scale lit, or the scale only), then back / keep the settings; held, the loops too.</dd>
 </dl>
 </details>
-<p class="meta"><a data-link="file" href="fingerpaint-fm1-1.4.fwsc">Download the .fwsc</a> &middot; Source and manual: <a href="https://github.com/ewlusky/fingerpaint/tree/main/fm1">ewlusky/fingerpaint, fm1/</a> (MIT)</p>
+<p class="meta"><a data-link="file" href="fingerpaint-fm1-1.5-dev.fwsc">Download the .fwsc</a> &middot; Source and manual: <a href="https://github.com/ewlusky/fingerpaint/tree/main/fm1">ewlusky/fingerpaint, fm1/</a> (MIT) &middot; older: <a href="fingerpaint-fm1-1.4.fwsc">1.4</a> (the release), <a href="fingerpaint-fm1-1.3.fwsc">1.3</a></p>
 </li>
 </ul>
 </section>
