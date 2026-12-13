@@ -11,7 +11,7 @@
 :root {
   --bg: #1c1917; --panel: #26211e; --press: #332b27; --line: #3b332e; --fg: #f1e9df; --muted: #a89c8f;
   --key: #4fb8ae; --key-ink: #0e2a28; --key-edge: #3a968d; --key-press: #429f96;
-  --mark: #e58aa6; --link: #b9a9e3; --warn: #e8b35a;
+  --mark: #e58aa6; --link: #b9a9e3; --warn: #e8b35a; --glow: #ffba41;
   --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
   color-scheme: dark;
@@ -20,14 +20,14 @@
   :root:not([data-theme="dark"]) {
     --bg: #ece8e3; --panel: #f8f5f1; --press: #e2dbd3; --line: #d2cac1; --fg: #231e1b; --muted: #675d55;
     --key: #1f7f78; --key-ink: #ffffff; --key-edge: #176058; --key-press: #1a6c65;
-    --mark: #b03c66; --link: #5943a6; --warn: #8a5a00;
+    --mark: #b03c66; --link: #5943a6; --warn: #8a5a00; --glow: #9c5d00;
     color-scheme: light;
   }
 }
 :root[data-theme="light"] {
   --bg: #ece8e3; --panel: #f8f5f1; --press: #e2dbd3; --line: #d2cac1; --fg: #231e1b; --muted: #675d55;
   --key: #1f7f78; --key-ink: #ffffff; --key-edge: #176058; --key-press: #1a6c65;
-  --mark: #b03c66; --link: #5943a6; --warn: #8a5a00;
+  --mark: #b03c66; --link: #5943a6; --warn: #8a5a00; --glow: #9c5d00;
   color-scheme: light;
 }
 [hidden] { display: none !important; }
@@ -90,6 +90,7 @@ a { color: var(--link); text-underline-offset: 2px; }
 .vibe[data-kind="drums"] { --kind: var(--warn); }
 .vibe[data-kind="loop"] { --kind: var(--mark); }
 .vibe[data-kind="pad"] { --kind: var(--link); }
+.vibe[data-kind="glow"] { --kind: var(--glow); }
 .vibe h3 { margin: 0; font-size: 1.2rem; line-height: 1.15; }
 .vibe .legend { display: flex; flex-wrap: wrap; gap: 0.2rem 0.6rem; }
 .vibe .kind { color: var(--kind); }
@@ -162,6 +163,68 @@ progress { width: 100%; height: 0.9rem; accent-color: var(--key); }
 <section class="step" aria-labelledby="s2">
 <div class="step-head"><span class="num">2</span><h2 id="s2">Install</h2></div>
 <ul class="vibes one">
+<li class="vibe fw" id="afterglow" data-kind="glow" data-fw="afterglow">
+<p class="legend"><span class="kind">Test build &middot; NOISE-style pad synth</span><span>v<span data-v="version">0.3-dev</span></span><span data-v="identity">FM-1_95400</span></p>
+<h3>AFTERGLOW, test build</h3>
+<p>What still glows after NOISE went dark: an expressive synth for a ROLI Lightpad, or any MPE pad, played the way NOISE played it. Four tracks, each a sound with two colours of its own; the pad lights in them, the root white and the scale showing, and every finger glides, presses and slides. Thirty-one sounds made on the FM-1 itself (keys, plucks, basses, leads, pads, two effect sounds and three kits), each with three knobs named for what they do, and an echo and a room. ROLI Studio&rsquo;s fourteen touch effects come in from the top row of keys, Studio&rsquo;s Smart Chords from SEQ and its three-layer arp from ARP. No pad needed to start: the FM-1&rsquo;s keys play with their velocity and pressure, and PLAY plays a phrase of the sound.</p>
+<p class="caution"><strong>A test build, for Evan&rsquo;s playtest:</strong> version 0.3, not released and not on the Hub. This exact package was installed on a real FM-1 on 11 December 2026 and played there without a pad: at its heaviest (CHOIR, three chords held, the busiest arp) it used at most 67&nbsp;% of the chip&rsquo;s time, with no dropout. It has <strong>never yet played with a Lightpad</strong>: linking the pad, its colours and glow, and how touches feel are what this test is for. Everything here plays without your NOISE sounds, which come separately as a sample bank written from the PC (see Your own sounds). Not in it yet: loops (REC says so) and the pad&rsquo;s own screens (the side button held says so). If it does not start twice in a row it comes up in SAFE MODE, with no sound and only the updater: install any firmware from there.</p>
+<div class="btns">
+<button class="go solid" type="button" data-act="ask"><span>Install</span><small>on the FM-1 &middot; <span data-v="size">602 KB</span></small></button>
+<a class="go" data-link="try" href="https://joakimeriksson.github.io/fm1-emu/" target="_blank" rel="noopener"><span>Try it</span><small>in the browser</small></a>
+</div>
+<div class="confirm" hidden>
+<p>This replaces the firmware on the FM-1 with a test build. It takes about two minutes, on some Windows PCs up to eight. Leave the cable in until it says Done.</p>
+<div class="btns">
+<button class="go solid" type="button" data-act="install">Write it</button>
+<button class="go" type="button" data-act="cancel">Not now</button>
+</div>
+</div>
+<div class="progress" hidden>
+<progress max="100" value="0" aria-label="Install progress"></progress>
+<p class="status" aria-live="polite"></p>
+<details class="keys"><summary>Details</summary><pre class="log"></pre></details>
+</div>
+<details class="keys">
+<summary>Linking the pad</summary>
+<dl>
+<dt>Bluetooth</dt><dd>Switch the Lightpad on, with nothing else connected to it (no ROLI app, no computer). On the FM-1 press GLO: PAD LINK lists the pads it finds. SELECT picks one, SAVE links it. The FM-1 remembers the pad and looks for it at every power-on.</dd>
+<dt>USB</dt><dd>On PAD LINK turn KNOB 1 to the right and plug the pad in through a powered USB hub (the FM-1 gives the port no power). While the port hosts a pad, no computer or phone sees the FM-1 and this page cannot install: turn KNOB 1 back first.</dd>
+<dt>Once linked</dt><dd>AFTERGLOW sets the pad up by itself each time (MPE, bend range, slide, sensitivity, key, scale) and loads its own program, AFTERGLOW GRID, into the pad&rsquo;s memory. It is never saved on the pad: switched off, the pad runs its own program again. The pad lights in the track&rsquo;s two colours with the root white, and its side button steps to the next track. HOME held: PAD CHECK, what the pad is and the five values of the last touch as it sends them.</dd>
+</dl>
+</details>
+<details class="keys">
+<summary>The first minute</summary>
+<dl>
+<dt>PLAY</dt><dd>The selected track (track 1 at first) plays a phrase of its sound, round and round, so you hear it without a pad. PLAY again stops it.</dd>
+<dt>Keys</dt><dd>Play the selected track, louder the harder you hit, and leaning on a key moves the sound. OCT&minus; / OCT+ move the keys and the pad an octave (both: the middle); FX + OCT moves the key.</dd>
+<dt>Tracks</dt><dd>SEL, ENV, LFO and EDIT pick tracks 1 to 4: AFTERGLOW (keys), SUB PRESS (bass), WARM PAD and GLOW 808 (a kit). FX + one of them mutes that track, or brings it back.</dd>
+<dt>PRESET</dt><dd>The selected track&rsquo;s sound: thirty-one, then a bank&rsquo;s.</dd>
+<dt>KNOB 1&ndash;4</dt><dd>The four values on the screen. HOME tapped, or ALGORITHM, turns to the next page: SOUND (the sound&rsquo;s three macros and SPACE), MIX (LEVEL, PAN, OCTAVE, TEMPO), KEY (KEY, SCALE, PAD NOTES, PAD FEEL), FX, CHORDS, ARP.</dd>
+<dt>SEQ</dt><dd>Tapped: Smart Chords on or off. Every note of the key plays the key&rsquo;s own chord (in C minor, where it starts: C plays C minor, D plays D diminished, E flat plays E flat major), and a note outside the key plays a dominant. Held: the CHORDS page (SIZE, STRUM, ADD BASS, INVERT; SELECT the type).</dd>
+<dt>ARP</dt><dd>Tapped: the arp on or off, Studio&rsquo;s three layers at once. Held: the ARP page (PATTERN, DENSITY, OCTAVES, LATCH; SELECT one of Studio&rsquo;s ten presets).</dd>
+<dt>FX</dt><dd>Tapped: the FX page. The top row of keys (C#5 to G5) are seven effects while held, each leaving its tail when let go; KNOB 1&ndash;3 shape the one touched last, KNOB 4 latches it, SELECT gives it another of the fourteen. FX again: back.</dd>
+<dt>GLO / SAVE</dt><dd>PAD LINK, then SETUP (PAD FEEL soft, medium or firm, PAD NOTES, the keys&rsquo; velocity and pressure, Bluetooth, the USB port, the sample bank, the version), then back / keep the settings.</dd>
+</dl>
+</details>
+<details class="keys">
+<summary>Your own sounds</summary>
+<dl>
+<dt>Without a bank</dt><dd>Everything on this card: the thirty-one built-in sounds, the pad, the effects, the chords and the arp. This build has no ROLI audio in it.</dd>
+<dt>A sample bank</dt><dd>Your NOISE sounds, up to sixteen after the thirty-one, chosen with PRESET like the others. A bank is made and written from the computer that has the packs (<code>tools/bank</code> in the source: <code>agbank.mjs</code> builds it, <code>send.html</code>, opened in Chrome or Edge, writes it over USB). Nothing of a bank is on this page or in this build.</dd>
+<dt>After this install</dt><dd>A bank written to this FM-1 before is still there, unless another firmware wrote over that part of the flash since (installing PIKOVIBE does, and other firmwares&rsquo; saves can). SETUP&rsquo;s SAMPLE BANK row (GLO twice) names the bank there, or says NONE.</dd>
+</dl>
+</details>
+<details class="keys">
+<summary>What this test is for</summary>
+<dl>
+<dt>The link</dt><dd>Does the pad link by Bluetooth, and come back by itself at power-on? Does it light in the track&rsquo;s colours as soon as it links?</dd>
+<dt>The touch</dt><dd>Are light touches heard? Does leaning in swell a note, gliding bend it, sliding change it? Which PAD FEEL is right?</dd>
+<dt>The look</dt><dd>Each sound&rsquo;s two colours, the root white, the glow a finger leaves behind, the side button stepping the tracks.</dd>
+<dt>The sound</dt><dd>Which sounds to keep, the chords&rsquo; voicing and strum, the arp&rsquo;s presets, the fourteen effects by ear, and the FM-1&rsquo;s own speaker.</dd>
+</dl>
+</details>
+<p class="meta"><a data-link="file" href="afterglow-fm1-0.3-dev.fwsc">Download the .fwsc</a> &middot; Source and manual: <a href="https://github.com/ewlusky/afterglow">ewlusky/afterglow</a> (MIT; no ROLI audio is in it or in any build of it)</p>
+</li>
 <li class="vibe fw" data-kind="drums" data-fw="pikovibe">
 <p class="legend"><span class="kind">Break chopper with a ghost</span><span>v<span data-v="version">4.2</span></span><span data-v="identity">FM-1_951040200</span></p>
 <h3>PIKOVIBE, FM-1 edition</h3>
@@ -416,14 +479,14 @@ progress { width: 100%; height: 0.9rem; accent-color: var(--key); }
 <ul>
 <li>Any other firmware installs over it the same way, from the <a href="../">FM-1 Shortlist</a> or the <a href="https://thefirmwarehub.com">Hub</a>.</li>
 <li>If the FM-1 does not start: hold <strong>OCT&minus;</strong> while switching it on. That is the USB rescue, with no sound and only the updater. Install any firmware from there.</li>
-<li>PIKOVIBE (2.0 and later), FMLOOP and FINGERPAINT are built on another framework: after two failed starts they come up in <strong>SAFE MODE</strong> by themselves, and <strong>REC</strong> held while switching on is the chip's own update mode.</li>
+<li>PIKOVIBE (2.0 and later), FMLOOP, FINGERPAINT and AFTERGLOW are built on another framework: after two failed starts they come up in <strong>SAFE MODE</strong> by themselves, and <strong>REC</strong> held while switching on is the chip's own update mode.</li>
 <li>If an install was cut off: replug the cable and press Install again. It goes on where it stopped.</li>
 </ul>
 </section>
 
 <footer class="foot">
 <p class="exits"><a href="../">FM-1 Shortlist</a><a href="../vibes/">Evan's Vibes (VIBE FM)</a><a href="https://thefirmwarehub.com/#official">Back to the official firmware</a><a href="https://thefirmwarehub.com/tools/rescue/">Rescue a stuck FM-1</a></p>
-<p>The FM-1 editions are Evan's. LOOPTRON's and PIKOVIBE 0.9 are GPL-3.0 (<a href="LICENSE.txt">licence</a>), built on <a href="https://github.com/zvenson/dinghy">Dinghy</a> by zvenson, which is based on Felucca by Leo Kuroshita. PIKOVIBE 2.0's, FMLOOP's and FINGERPAINT's are MIT, built on <a href="https://github.com/charlesvestal/fm1-base">fm1-base</a> by Charles Vestal and felucca-bsp by Leo Kuroshita (MPL-2.0). PIKOVIBE follows the Pikocore by Zack Scholl (MIT). The installer on this page uses the update code of <a href="https://github.com/konsumer/foma">foma</a> (Leo Kuroshita, GPL-3.0). Try it opens the <a href="https://github.com/joakimeriksson/fm1-emu">FM-1 emulator</a> by Joakim Eriksson. Not affiliated with Infinite Digits, Erica Synths, ROLI or M-VAVE. Installing firmware is at your own risk.</p>
+<p>The FM-1 editions are Evan's. LOOPTRON's and PIKOVIBE 0.9 are GPL-3.0 (<a href="LICENSE.txt">licence</a>), built on <a href="https://github.com/zvenson/dinghy">Dinghy</a> by zvenson, which is based on Felucca by Leo Kuroshita. PIKOVIBE 2.0's, FMLOOP's, FINGERPAINT's and AFTERGLOW's are MIT, built on <a href="https://github.com/charlesvestal/fm1-base">fm1-base</a> by Charles Vestal and felucca-bsp by Leo Kuroshita (MPL-2.0). PIKOVIBE follows the Pikocore by Zack Scholl (MIT). The installer on this page uses the update code of <a href="https://github.com/konsumer/foma">foma</a> (Leo Kuroshita, GPL-3.0). Try it opens the <a href="https://github.com/joakimeriksson/fm1-emu">FM-1 emulator</a> by Joakim Eriksson. Not affiliated with Infinite Digits, Erica Synths, ROLI or M-VAVE. Installing firmware is at your own risk.</p>
 <p>Builds updated <span data-v="updated">3 Dec 2026</span>. Installer 3, 4 Dec 2026.</p>
 </footer>
 </div>

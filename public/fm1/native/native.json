@@ -35,6 +35,15 @@
       "sha256": "2d32da4fe7e214cc1b52cfd72f35daf3b2a8d1e535ddfb92eece805cd960eaf1",
       "identity": "FM-1_952020100",
       "updated": "2026-12-12"
+    },
+    "afterglow": {
+      "name": "AFTERGLOW",
+      "version": "0.3-dev",
+      "file": "afterglow-fm1-0.3-dev.fwsc",
+      "bytes": 616816,
+      "sha256": "8615818b3c594509f732398040391ef042f232191b055fbca863858ad6c9a1ff",
+      "identity": "FM-1_95400",
+      "updated": "2026-12-13"
     }
   }
 }

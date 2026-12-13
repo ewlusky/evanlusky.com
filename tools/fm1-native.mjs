@@ -15,8 +15,8 @@ const args = process.argv.slice(2);
 const ni = args.indexOf('--name');
 const givenName = ni >= 0 ? args.splice(ni, 2)[1] : null;
 const [id, file, version] = args;
-if (!id || !file || !version || !/^[a-z0-9-]+$/.test(id) || !/^[0-9][0-9a-z.]*$/.test(version)) {
-  console.error('usage: node tools/fm1-native.mjs <id> <package.fwsc> <version> [--name "NAME"]   (id: pikovibe, looptron, fingerpaint)');
+if (!id || !file || !version || !/^[a-z0-9-]+$/.test(id) || !/^[0-9][0-9a-z.-]*$/.test(version)) {
+  console.error('usage: node tools/fm1-native.mjs <id> <package.fwsc> <version> [--name "NAME"]   (id: pikovibe, fmloop, looptron, fingerpaint, afterglow; a test build says so in its version: 0.3-dev)');
   process.exit(1);
 }
 const root = resolve(new URL('..', import.meta.url).pathname);
