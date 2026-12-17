@@ -20,8 +20,8 @@
     },
     "fingerpaint": {
       "name": "FINGERPAINT FM-1",
-      "version": "1.6-dev7",
-      "file": "fingerpaint-fm1-1.6-dev7.fwsc",
+      "version": "1.6",
+      "file": "fingerpaint-fm1-1.6.fwsc",
       "bytes": 616895,
       "sha256": "7e8a5b608e67e8c6bbfa4261f30c1f87a25c2bc494138a80ea13fdc2a36246a5",
       "identity": "FM-1_953010600",
