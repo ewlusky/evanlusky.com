@@ -17,9 +17,10 @@ const DEV = { desktop: { viewport: { width: 1440, height: 900 } }, iphone: pw.de
 const phones = kind !== 'firefox';                       // (Firefox has no phone emulation in Playwright)
 const VIBES = { 'pikovibe-vibe': 'pikovibe', 'fmloop-vibe': 'fmloop', 'fingerpaint-vibe': 'fingerpaint' };
 
-// every case: name, address, device, the test build put in place of the listed one or not, where PLAY is
+// every case: name, address, device, and whether a test build takes the listed one's place (only while the site has one)
 const cases = [];
-for (const [fw, id] of Object.entries(VIBES)) for (const test of [false, true]) for (const d of phones ? ['desktop', 'iphone', 'ipad'] : ['desktop']) {
+const build = (id) => new URL(`${id}-test/${id}.wasm`, HERE);
+for (const [fw, id] of Object.entries(VIBES)) for (const test of existsSync(build(id)) ? [false, true] : [false]) for (const d of phones ? ['desktop', 'iphone', 'ipad'] : ['desktop']) {
   const stage = fw === 'pikovibe-vibe' && d !== 'iphone';
   cases.push({ name: `${id}${test ? '-test' : ''}-${d}`, fw, id, d, test, stage, url: `https://play.thefirmwarehub.com/?fw=${fw}${d === 'iphone' && fw === 'pikovibe-vibe' ? '&stage=0' : ''}` });
 }
@@ -53,7 +54,7 @@ process.exit(bad ? 1 : 0);
 
 async function play(page, c, o) {
   if (c.test) {
-    const f = new URL(`${c.id}-test/${c.id}.wasm`, HERE); if (!existsSync(f)) throw new Error('no ' + f.pathname);
+    const f = build(c.id);
     await page.route(new RegExp(`/firmware/${c.fw}\\.wasm`), (r) => { o.served = (o.served || 0) + 1; r.fulfill({ status: 200, contentType: 'application/wasm', body: readFileSync(f) }); });
   }
   await page.addInitScript(() => {
@@ -80,8 +81,8 @@ async function play(page, c, o) {
   const touch = c.d !== 'desktop';
   const press = async (l) => {
     if (c.stage) {
-      // (PIKOVIBE's PLAY on its 960 x 540 stage: the listed version has it elsewhere than the test build)
-      const b = await page.locator('#stagebox canvas').first().boundingBox(), x = b.x + (c.test ? 545 : 603) * b.width / 960, y = b.y + 456 * b.height / 540;
+      // (PIKOVIBE's PLAY on its 960 x 540 stage, where it has been since 2.7)
+      const b = await page.locator('#stagebox canvas').first().boundingBox(), x = b.x + 545 * b.width / 960, y = b.y + 456 * b.height / 540;
       if (l === 'STOP') { await page.keyboard.press('Space').catch(() => {}); return; }
       if (touch) await page.touchscreen.tap(x, y); else { await page.mouse.move(x, y); await page.mouse.down(); await page.waitForTimeout(60); await page.mouse.up(); }
       return;
