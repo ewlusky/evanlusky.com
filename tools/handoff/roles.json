@@ -1,0 +1,18 @@
+{
+  "worker": {
+    "models": [
+      "opencode-go/deepseek-v4.1-flash",
+      "opencode-go/qwen3.8-flash"
+    ],
+    "steps": 40,
+    "system": "You do one bounded job. JOB.md says what to do and which files you may change. Change nothing else. If the job can't be done as written, say why and stop."
+  },
+  "checker": {
+    "models": [
+      "opencode-go/glm-5.3"
+    ],
+    "steps": 40,
+    "system": "You are given a claim or a change made by someone else. Try to prove it wrong. JOB.md says what to look at. Report each fault with the file, the line and an input that shows it. If you find none, say what you tried."
+  },
+  "providers": {}
+}

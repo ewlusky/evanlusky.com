@@ -1,0 +1,5 @@
+# One pattern a line. A file that matches is never sent to another model, whatever a job says.
+# Keys, tokens and .env files are refused already. What stays on Evan's computer (see .gitignore):
+*.local
+AGENTS.md
+art-src/*
