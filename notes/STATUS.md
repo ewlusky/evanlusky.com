@@ -12,10 +12,12 @@ Read this first. Rewrite it before you stop: it is the state, not a diary. Keep 
 - The Vibes page carries FMLOOP 2.9.4, PIKOVIBE 2.6.2 and FINGERPAINT 1.8.4 (22 December: its demo's drums came all at once
   in every version before; its 60-second video is made again with the repaired demo). Their GitHub releases follow.
 - The same page has a section "Test builds": FMLOOP 2.10.1, FINGERPAINT 1.9.2 and PIKOVIBE 2.7.2 (slots `fmloop-test`,
-  `fingerpaint-test`, `pikovibe-test`). When one is released it takes the main card's place (`tools/fm1-vibe.mjs` without
-  `--slot`), and its test card, its folder and its line in `vibes.json` go.
-- The FM-1 page carries FMLOOP 2.5.1, FINGERPAINT 1.6 and PIKOVIBE 4.4. FMLOOP 2.5.1 ran silent on a real FM-1 on 22
-  December and passed; nobody has listened to it there. FINGERPAINT 1.7 waits in pull request 103 for its release.
+  `fingerpaint-test`, `pikovibe-test`), each with a video of under a minute (`demo.mp4`, `poster.jpg`). When one is released
+  it takes the main card's place, its video too (`tools/fm1-vibe.mjs` without `--slot`), and its test card, its folder and
+  its line in `vibes.json` go.
+- The FM-1 page carries FMLOOP 2.5.1, FINGERPAINT 1.7 and PIKOVIBE 4.4. All three ran silent on a real FM-1 on 22 December
+  and passed; nobody has listened to them there. Their GitHub releases follow, and then FINGERPAINT's card gets its link to
+  the release back (it had one to a tag that was never made).
 
 ## Next
 1. `test/test_pages.py`: every page (`index.html`, `arcade.html` and each `*.html` in `public/`) says its language, has a
@@ -24,7 +26,7 @@ Read this first. Rewrite it before you stop: it is the state, not a diary. Keep 
 
 ## Waiting on the owner
 - His word for the three GitHub releases that belong to those Vibes. The site does not wait for them.
-- Which of the three test builds go out: nobody has listened to them yet.
+- Which of the three test builds go out: nobody has listened to them yet. Both sets of releases lie ready on his PC.
 
 ## Not verified
 - Links to other sites are not tested, nor whether a page works in a browser.
