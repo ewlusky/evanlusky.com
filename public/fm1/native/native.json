@@ -2,12 +2,12 @@
   "firmwares": {
     "pikovibe": {
       "name": "PIKOVIBE FM-1",
-      "version": "4.2.1",
-      "file": "pikovibe-fm1-4.2.1.fwsc",
+      "version": "4.4",
+      "file": "pikovibe-fm1-4.4.fwsc",
       "bytes": 915921,
-      "sha256": "7e20500686e247ec012beb1a089eeae624369f308a4146edd84e5a63ebf36e1a",
-      "identity": "FM-1_951040201",
-      "updated": "2026-12-13"
+      "sha256": "de8cc86d4b5973603a698f995230ef130bd4c5a324afe264ff8b47c0636f0021",
+      "identity": "FM-1_951040400",
+      "updated": "2026-12-22"
     },
     "looptron": {
       "name": "LOOPTRON FM-1",
@@ -29,12 +29,12 @@
     },
     "fmloop": {
       "name": "FMLOOP",
-      "version": "2.4",
-      "file": "fmloop-fm1-2.4.fwsc",
+      "version": "2.5",
+      "file": "fmloop-fm1-2.5.fwsc",
       "bytes": 616895,
-      "sha256": "636bd7106d4c95dd573e6fe3a305210f1c3d751c2940553eada305310be4edfa",
-      "identity": "FM-1_952020400",
-      "updated": "2026-12-16"
+      "sha256": "cdb44ca2e6b6119b9fa5230f45eedd6f197bd2ea0c89afd9de8e4ab933b0f852",
+      "identity": "FM-1_952020500",
+      "updated": "2026-12-22"
     },
     "afterglow": {
       "name": "AFTERGLOW",
