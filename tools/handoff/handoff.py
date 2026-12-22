@@ -127,10 +127,23 @@ def make_folder(repo, job, role, providers, give):
     edits = "".join("  - { action: edit, resource: %s, effect: allow }\n" % json.dumps(f) for f in job["edit"])
     agent = "---\ndescription: One bounded job\nmode: primary\nsteps: %d\npermissions:\n%s---\n%s\n" % (
         role.get("steps", 40), RULES % edits, role["system"])
-    (folder / ".opencode" / "agents").mkdir(parents=True, exist_ok=True)
-    (folder / ".opencode" / "agents" / "handoff.md").write_text(agent, encoding="utf-8")
-    (folder / "opencode.jsonc").write_text(json.dumps({"providers": providers}), encoding="utf-8")
+    own = folder / ".opencode"
+    (own / "agents").mkdir(parents=True, exist_ok=True)
+    (own / "agents" / "handoff.md").write_text(agent, encoding="utf-8")
+    (own / "opencode.jsonc").write_text(json.dumps({"providers": providers}), encoding="utf-8")
+    for f in ("AGENTS.md", "CLAUDE.md"):  # the project's rules, where only_ours() makes OpenCode look
+        if (folder / f).is_file():
+            shutil.copyfile(folder / f, own / "AGENTS.md")
+            break
     return folder
+
+
+def only_ours(folder):
+    """Left alone, OpenCode reads the person's own rules into every session: ~/.claude/CLAUDE.md, the AGENTS.md of its settings
+    and any in a folder above the job's. They describe the person and go to the model's host. So: the job's own settings
+    folder, and no looking anywhere else."""
+    return dict(os.environ, OPENCODE_CONFIG_DIR=str(folder / ".opencode"), OPENCODE_DISABLE_PROJECT_CONFIG="1",
+                OPENCODE_DISABLE_CLAUDE_CODE="1")
 
 
 def write_job(folder, job, trouble):
@@ -187,7 +200,7 @@ def ask(folder, model, minutes):
         raise Refused("OpenCode isn't installed: npm install -g @opencode/cli")
     code, raw = limited([exe, "run", "--standalone", "--auto", "--archived", "--format", "json", "--agent", "handoff",
                          "--model", model, "Read JOB.md and do that job."], folder, minutes,
-                        hopeless=keeps_retrying)
+                        only_ours(folder), hopeless=keeps_retrying)
     got = {"input": 0, "output": 0, "cached": 0, "cost": 0.0, "answer": "", "denied": 0, "finished": False, "declined": ""}
     for line in raw.splitlines():
         try:
