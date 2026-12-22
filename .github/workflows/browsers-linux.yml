@@ -1,0 +1,37 @@
+name: browsers-linux
+on:
+  push:
+    branches: ['ewl/**']
+    paths: ['.github/workflows/browsers-linux.yml']
+permissions:
+  contents: read
+jobs:
+  webkit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [pikovibe, fmloop, fingerpaint, other, site]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Playwright's WebKit, and a sound card that is none
+        run: |
+          npm i --no-save --no-package-lock --ignore-scripts playwright@1.63.0
+          npx playwright install --with-deps webkit
+          sudo apt-get install -y -qq pulseaudio > /dev/null
+          pulseaudio --start --exit-idle-time=-1 && pactl load-module module-null-sink sink_name=none && pactl set-default-sink none
+      - name: ${{ matrix.part }}
+        env:
+          BROWSER: webkit
+          OUT: /tmp/shots
+          ONLY: ${{ matrix.part }}
+        run: |
+          sed -i "s|b.x + 545 \* b.width|b.x + (c.test ? 545 : 603) * b.width|" tools/browsers/vibes.mjs
+          node tools/browsers/vibes.mjs
+      - name: The pictures, into the log (base64)
+        if: always()
+        run: for f in /tmp/shots/*.jpg; do [ -f "$f" ] || continue; echo "@@FILE $(basename "$f") $(wc -c < "$f")"; base64 -w 0 "$f"; echo; echo "@@END"; done
