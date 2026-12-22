@@ -44,10 +44,10 @@
     },
     "pikovibe-test": {
       "name": "PIKOVIBE",
-      "version": "2.7.1",
+      "version": "2.7.2",
       "updated": "2026-12-22",
-      "wasmBytes": 1717852,
-      "zipBytes": 1057836
+      "wasmBytes": 1724592,
+      "zipBytes": 1060892
     },
     "fmloop-test": {
       "name": "FMLOOP",
@@ -58,10 +58,10 @@
     },
     "fingerpaint-test": {
       "name": "FINGERPAINT",
-      "version": "1.9.1",
+      "version": "1.9.2",
       "updated": "2026-12-22",
-      "wasmBytes": 1608544,
-      "zipBytes": 734665
+      "wasmBytes": 1616715,
+      "zipBytes": 737692
     }
   }
 }
