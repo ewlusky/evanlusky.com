@@ -20,12 +20,12 @@
     },
     "fingerpaint": {
       "name": "FINGERPAINT FM-1",
-      "version": "1.6",
-      "file": "fingerpaint-fm1-1.6.fwsc",
+      "version": "1.7",
+      "file": "fingerpaint-fm1-1.7.fwsc",
       "bytes": 616895,
-      "sha256": "7e8a5b608e67e8c6bbfa4261f30c1f87a25c2bc494138a80ea13fdc2a36246a5",
-      "identity": "FM-1_953010600",
-      "updated": "2026-12-16"
+      "sha256": "7e68830ceebfefa9d4ec79fa8c68596f7eda7ef8e9879db4eabe68bd3b6182a1",
+      "identity": "FM-1_953010700",
+      "updated": "2026-12-22"
     },
     "fmloop": {
       "name": "FMLOOP",
