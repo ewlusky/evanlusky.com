@@ -44,24 +44,24 @@
     },
     "pikovibe-test": {
       "name": "PIKOVIBE",
-      "version": "2.7.2",
+      "version": "2.7.3",
       "updated": "2026-12-22",
-      "wasmBytes": 1724592,
-      "zipBytes": 1060892
+      "wasmBytes": 1726301,
+      "zipBytes": 1061548
     },
     "fmloop-test": {
       "name": "FMLOOP",
-      "version": "2.10.1",
+      "version": "2.10.2",
       "updated": "2026-12-22",
-      "wasmBytes": 1499153,
-      "zipBytes": 604778
+      "wasmBytes": 1503200,
+      "zipBytes": 606711
     },
     "fingerpaint-test": {
       "name": "FINGERPAINT",
-      "version": "1.9.2",
+      "version": "1.9.3",
       "updated": "2026-12-22",
-      "wasmBytes": 1616715,
-      "zipBytes": 737692
+      "wasmBytes": 1631737,
+      "zipBytes": 742657
     }
   }
 }
