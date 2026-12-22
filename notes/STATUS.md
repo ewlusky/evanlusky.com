@@ -9,21 +9,18 @@ Read this first. Rewrite it before you stop: it is the state, not a diary. Keep 
 - `test/test_links.py`: every link, picture, sound, script and font that a page, script or style names is there. DeepSeek
   V4.1 Flash wrote it from `jobs/links.md`. Tried on this site too: each of its 142 links broken one at a time, all found.
 
-- The Vibes page carries FMLOOP 2.9.4, PIKOVIBE 2.6.2 and FINGERPAINT 1.8.4 (22 December: its demo's drums came all at once
-  in every version before; its 60-second video is made again with the repaired demo). Their GitHub releases follow.
-- The same page has a section "Test builds": FMLOOP 2.10.2, FINGERPAINT 1.9.3 and PIKOVIBE 2.7.3 (slots `fmloop-test`,
-  `fingerpaint-test`, `pikovibe-test`), each with a video of under a minute (`demo.mp4`, `poster.jpg`). When one is released
-  it takes the main card's place, its video too (`node tools/fm1-vibe.mjs ID FOLDER` without `--slot`), and its test card,
-  its folder and its line in `vibes.json` go (`node tools/fm1-vibe.mjs --remove ID-test`).
+- The Vibes page carries FMLOOP 2.10.2, PIKOVIBE 2.7.3 and FINGERPAINT 1.9.3, each with its video of under a minute. All
+  three are released on GitHub (22 December: pikovibe v2.7.3, megamloop fmloop-v2.10.2, fingerpaint v1.9.3).
+- A newer build to try gets a second card (`node tools/fm1-vibe.mjs ID FOLDER --slot ID-test`, and the card by hand);
+  `node tools/fm1-vibe.mjs --remove ID-test` takes it away again. There is none now.
 - `tools/browsers/vibes.mjs` with `.github/workflows/browsers.yml` (Actions, browsers, Run workflow) opens the live
   Playground and these pages in Safari's and Firefox's engines, presses PLAY and STOP, listens, and plays every video.
   On 22 December everything was right in Firefox, and in Safari's engine (on Linux: as a Mac, an iPhone and an iPad) too,
   but for FINGERPAINT's page, which that engine closed in 2 of its first 6 visits. A run made to count it (12 visits each
-  as a Mac and as an iPhone) closed none, FMLOOP's and PIKOVIBE's neither: taken for chance. On a real Mac the run waits
-  for a free machine; nobody has tried a real iPhone.
-- The FM-1 page carries FMLOOP 2.5.1, FINGERPAINT 1.7 and PIKOVIBE 4.4. All three ran silent on a real FM-1 on 22 December
-  and passed; nobody has listened to them there. Their GitHub releases follow, and then FINGERPAINT's card gets its link to
-  the release back (it had one to a tag that was never made).
+  as a Mac and as an iPhone) closed none, FMLOOP's and PIKOVIBE's neither: taken for chance. No Mac of GitHub's came free
+  for our pages that day (one job got one: two other Vibes ran there); nobody has tried a real iPhone.
+- The FM-1 page carries FMLOOP 2.5.1, FINGERPAINT 1.7 and PIKOVIBE 4.4, the files of the same three releases. All three ran
+  silent on a real FM-1 on 22 December and passed; nobody has listened to them there.
 - The three FM-1 firmwares have repairs in their sources that no package carries yet (each README's section "Since ...").
   The packages here stay the tested ones until a new version has its own number and a silent run on a real FM-1.
 
@@ -33,8 +30,7 @@ Read this first. Rewrite it before you stop: it is the state, not a diary. Keep 
    test passes, and those pages are listed here.
 
 ## Waiting on the owner
-- His word for the three GitHub releases that belong to those Vibes. The site does not wait for them.
-- Which of the three test builds go out: nobody has listened to them yet. Both sets of releases lie ready on his PC.
+- Nothing for the site.
 
 ## Not verified
 - Links to other sites are not tested. Whether a page works in a browser is tested only when somebody starts the browser
