@@ -18,10 +18,14 @@ Read this first. Rewrite it before you stop: it is the state, not a diary. Keep 
 - `tools/browsers/vibes.mjs` with `.github/workflows/browsers.yml` (Actions, browsers, Run workflow) opens the live
   Playground and these pages in Safari's and Firefox's engines, presses PLAY and STOP, listens, and plays every video.
   On 22 December everything was right in Firefox, and in Safari's engine (on Linux: as a Mac, an iPhone and an iPad) too,
-  but for FINGERPAINT's page, which that engine closed in 2 of its first 6 visits and in none of the next 18.
+  but for FINGERPAINT's page, which that engine closed in 2 of its first 6 visits. A run made to count it (12 visits each
+  as a Mac and as an iPhone) closed none, FMLOOP's and PIKOVIBE's neither: taken for chance. On a real Mac the run waits
+  for a free machine; nobody has tried a real iPhone.
 - The FM-1 page carries FMLOOP 2.5.1, FINGERPAINT 1.7 and PIKOVIBE 4.4. All three ran silent on a real FM-1 on 22 December
   and passed; nobody has listened to them there. Their GitHub releases follow, and then FINGERPAINT's card gets its link to
   the release back (it had one to a tag that was never made).
+- The three FM-1 firmwares have repairs in their sources that no package carries yet (each README's section "Since ...").
+  The packages here stay the tested ones until a new version has its own number and a silent run on a real FM-1.
 
 ## Next
 1. `test/test_pages.py`: every page (`index.html`, `arcade.html` and each `*.html` in `public/`) says its language, has a
