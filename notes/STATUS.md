@@ -9,13 +9,16 @@ Read this first. Rewrite it before you stop: it is the state, not a diary. Keep 
 - `test/test_links.py`: every link, picture, sound, script and font that a page, script or style names is there. DeepSeek
   V4.1 Flash wrote it from `jobs/links.md`. Tried on this site too: each of its 142 links broken one at a time, all found.
 
+- The Vibes page carries FMLOOP 2.9.4, PIKOVIBE 2.6.2 and FINGERPAINT 1.8.4 (22 December: its demo's drums came all at once
+  in every version before; its 60-second video is made again with the repaired demo). Their GitHub releases follow.
+
 ## Next
 1. `test/test_pages.py`: every page (`index.html`, `arcade.html` and each `*.html` in `public/`) says its language, has a
    viewport and a title that no other page has, and uses no `id` twice. A page without a description is not a fault: the
    test passes, and those pages are listed here.
 
 ## Waiting on the owner
-- Nothing.
+- His word for the three GitHub releases that belong to those Vibes. The site does not wait for them.
 
 ## Not verified
 - Links to other sites are not tested, nor whether a page works in a browser.
