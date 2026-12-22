@@ -11,10 +11,14 @@ Read this first. Rewrite it before you stop: it is the state, not a diary. Keep 
 
 - The Vibes page carries FMLOOP 2.9.4, PIKOVIBE 2.6.2 and FINGERPAINT 1.8.4 (22 December: its demo's drums came all at once
   in every version before; its 60-second video is made again with the repaired demo). Their GitHub releases follow.
-- The same page has a section "Test builds": FMLOOP 2.10.1, FINGERPAINT 1.9.2 and PIKOVIBE 2.7.2 (slots `fmloop-test`,
+- The same page has a section "Test builds": FMLOOP 2.10.2, FINGERPAINT 1.9.3 and PIKOVIBE 2.7.3 (slots `fmloop-test`,
   `fingerpaint-test`, `pikovibe-test`), each with a video of under a minute (`demo.mp4`, `poster.jpg`). When one is released
-  it takes the main card's place, its video too (`tools/fm1-vibe.mjs` without `--slot`), and its test card, its folder and
-  its line in `vibes.json` go.
+  it takes the main card's place, its video too (`node tools/fm1-vibe.mjs ID FOLDER` without `--slot`), and its test card,
+  its folder and its line in `vibes.json` go (`node tools/fm1-vibe.mjs --remove ID-test`).
+- `tools/browsers/vibes.mjs` with `.github/workflows/browsers.yml` (Actions, browsers, Run workflow) opens the live
+  Playground and these pages in Safari's and Firefox's engines, presses PLAY and STOP, listens, and plays every video.
+  On 22 December everything was right in Firefox, and in Safari's engine (on Linux: as a Mac, an iPhone and an iPad) too,
+  but for FINGERPAINT's page, which that engine closed in 2 of its first 6 visits and in none of the next 18.
 - The FM-1 page carries FMLOOP 2.5.1, FINGERPAINT 1.7 and PIKOVIBE 4.4. All three ran silent on a real FM-1 on 22 December
   and passed; nobody has listened to them there. Their GitHub releases follow, and then FINGERPAINT's card gets its link to
   the release back (it had one to a tag that was never made).
@@ -29,4 +33,5 @@ Read this first. Rewrite it before you stop: it is the state, not a diary. Keep 
 - Which of the three test builds go out: nobody has listened to them yet. Both sets of releases lie ready on his PC.
 
 ## Not verified
-- Links to other sites are not tested, nor whether a page works in a browser.
+- Links to other sites are not tested. Whether a page works in a browser is tested only when somebody starts the browser
+  check.
