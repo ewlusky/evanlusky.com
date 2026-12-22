@@ -6,10 +6,13 @@ Read this first. Rewrite it before you stop: it is the state, not a diary. Keep 
 - 2026-12-22: the site is live and in daily use for the FM-1 pages. This way of working (rules in CLAUDE.md, notes,
   job cards, `check.py` on every pull request) was added the same day. Before that nothing tested the site.
 - `test/test_packages.py`: every firmware package and Vibe is the one its list names.
+- `test/test_links.py`: every link, picture, sound, script and font that a page, script or style names is there. DeepSeek
+  V4.1 Flash wrote it from `jobs/links.md`. Tried on this site too: each of its 142 links broken one at a time, all found.
 
 ## Next
-1. `test/test_links.py`: every link, picture, sound, script and font that a page names is there. The card is
-   `jobs/links.md`, its check `jobs/links-check.py`.
+1. `test/test_pages.py`: every page (`index.html`, `arcade.html` and each `*.html` in `public/`) says its language, has a
+   viewport and a title that no other page has, and uses no `id` twice. A page without a description is not a fault: the
+   test passes, and those pages are listed here.
 
 ## Waiting on the owner
 - Nothing.
