@@ -2,10 +2,10 @@
   "vibes": {
     "pikovibe": {
       "name": "PIKOVIBE",
-      "version": "2.6.1",
+      "version": "2.6.2",
       "updated": "2026-12-22",
-      "wasmBytes": 1623642,
-      "zipBytes": 1019205
+      "wasmBytes": 1629874,
+      "zipBytes": 1022222
     },
     "looptron": {
       "name": "LOOPTRON",
@@ -30,17 +30,17 @@
     },
     "fmloop": {
       "name": "FMLOOP",
-      "version": "2.9.3",
+      "version": "2.9.4",
       "updated": "2026-12-22",
-      "wasmBytes": 1422240,
-      "zipBytes": 574706
+      "wasmBytes": 1451592,
+      "zipBytes": 585381
     },
     "fingerpaint": {
       "name": "FINGERPAINT",
-      "version": "1.8.2",
+      "version": "1.8.3",
       "updated": "2026-12-22",
-      "wasmBytes": 1563501,
-      "zipBytes": 715429
+      "wasmBytes": 1570331,
+      "zipBytes": 717797
     }
   }
 }
