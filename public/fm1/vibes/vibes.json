@@ -41,6 +41,27 @@
       "updated": "2026-12-22",
       "wasmBytes": 1570804,
       "zipBytes": 718138
+    },
+    "pikovibe-test": {
+      "name": "PIKOVIBE",
+      "version": "2.7.0",
+      "updated": "2026-12-22",
+      "wasmBytes": 1710450,
+      "zipBytes": 1053402
+    },
+    "fmloop-test": {
+      "name": "FMLOOP",
+      "version": "2.10.0",
+      "updated": "2026-12-22",
+      "wasmBytes": 1473392,
+      "zipBytes": 593880
+    },
+    "fingerpaint-test": {
+      "name": "FINGERPAINT",
+      "version": "1.9.0",
+      "updated": "2026-12-22",
+      "wasmBytes": 1586168,
+      "zipBytes": 725452
     }
   }
 }

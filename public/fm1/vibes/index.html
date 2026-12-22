@@ -82,8 +82,8 @@ a { color: var(--link); text-underline-offset: 2px; }
 .go.solid { background: var(--key); color: var(--key-ink); border-color: var(--key-edge); }
 .go:active { background: var(--press); }
 .go.solid:active { background: var(--key-press); }
-.vibes { list-style: none; margin: 0.9rem 0 0; padding: 0; display: grid; grid-template-columns: 1fr; gap: 0.8rem; }
-@media (min-width: 38rem) { .vibes { grid-template-columns: 1fr 1fr; } }
+.vibes { list-style: none; margin: 0.9rem 0 0; }
+.step .vibes { padding: 0; gap: 0.8rem; }
 .vibe {
   display: flex; flex-direction: column; gap: 0.55rem; padding: 0.85rem 0.9rem 0.95rem;
   background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--kind, var(--key)); border-radius: 8px;
@@ -264,6 +264,40 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--link); outline-
 <a class="go" href="https://thefirmwarehub.com/?q=vibe-link#fw-vibe-link" aria-label="Install VIBE FM Link from The Firmware Hub">Install</a>
 </div>
 <p class="meta">Plug the FM-1 in with a USB-C data cable, tap Install on the Hub's card and allow MIDI. Leave the cable in while it says Writing. Then start a Vibe in the Playground or the app with MIDI on: the sound comes out of the computer, not the FM-1. For firmwares that run inside the FM-1 itself, see <a href="../native/">the FM-1 editions</a>. To go back, put any FM-1 firmware on from the <a href="../">FM-1 Shortlist</a> or the Hub.</p>
+</section>
+
+<section class="step" id="tests" aria-labelledby="s4">
+<div class="step-head"><span class="num">4</span><h2 id="s4">Test builds</h2></div>
+<p>The next version of each, not released and not the one in the contest. They pass their tests, but nobody has listened to them yet. Download the <code>.wasm</code>, open <a href="https://play.thefirmwarehub.com/" target="_blank" rel="noopener">the Playground</a> and choose <em>Load your own .wasm&hellip;</em> at the end of its list, or drop the <code>.zip</code> onto the VIBE FM app.</p>
+<ul class="vibes">
+<li class="vibe" data-kind="loop" data-id="fmloop-test">
+<p class="legend"><span class="kind">Test build</span><span>v<span data-v="fmloop-test.version">2.10.0</span></span></p>
+<h3>FMLOOP</h3>
+<p>The sound of the FM-1 edition 2.5: a new room, a limiter that sees a peak coming, and every sound and drum at its level. NEW BAND is a button in the stage&rsquo;s sky with the name of the band that plays. Click it for another one, or drag along it to pick one of the eighteen by name.</p>
+<div class="btns">
+<a class="go" href="fmloop-test/fmloop.wasm" download="fmloop-2.10.0.wasm" data-file="fmloop.wasm"><span>.wasm</span><small><span data-v="fmloop-test.wasm">1439 KB</span></small></a>
+<a class="go" href="fmloop-test/fmloop.zip" download="fmloop-2.10.0.zip" data-file="fmloop.zip"><span>.zip</span><small><span data-v="fmloop-test.zip">580 KB</span></small></a>
+</div>
+</li>
+<li class="vibe" data-kind="synth" data-id="fingerpaint-test">
+<p class="legend"><span class="kind">Test build</span><span>v<span data-v="fingerpaint-test.version">1.9.0</span></span></p>
+<h3>FINGERPAINT</h3>
+<p>Three demos in place of one. PLAY starts the first, and the button beside the tempo starts the next. All thirty sounds are as loud as each other under the same touch, and the whole is 2 dB louder.</p>
+<div class="btns">
+<a class="go" href="fingerpaint-test/fingerpaint.wasm" download="fingerpaint-1.9.0.wasm" data-file="fingerpaint.wasm"><span>.wasm</span><small><span data-v="fingerpaint-test.wasm">1549 KB</span></small></a>
+<a class="go" href="fingerpaint-test/fingerpaint.zip" download="fingerpaint-1.9.0.zip" data-file="fingerpaint.zip"><span>.zip</span><small><span data-v="fingerpaint-test.zip">708 KB</span></small></a>
+</div>
+</li>
+<li class="vibe" data-kind="drums" data-id="pikovibe-test">
+<p class="legend"><span class="kind">Test build</span><span>v<span data-v="pikovibe-test.version">2.7.0</span></span></p>
+<h3>PIKOVIBE</h3>
+<p>The sixteen scenes stand on the stage by name, and two arrows on every effect key go through all forty-two effects. RUSH has a sub under every kick, and MASH plays two breaks turn and turn about. A/B goes back and forth between two states, and VARY rolls new dice for the two bars that play.</p>
+<div class="btns">
+<a class="go" href="pikovibe-test/pikovibe.wasm" download="pikovibe-2.7.0.wasm" data-file="pikovibe.wasm"><span>.wasm</span><small><span data-v="pikovibe-test.wasm">1670 KB</span></small></a>
+<a class="go" href="pikovibe-test/pikovibe.zip" download="pikovibe-2.7.0.zip" data-file="pikovibe.zip"><span>.zip</span><small><span data-v="pikovibe-test.zip">1029 KB</span></small></a>
+</div>
+</li>
+</ul>
 <p class="older">Older builds, before the contest editions: <a href="pikovibe-next/pikovibe.wasm" download="pikovibe-1.1.1.wasm">PIKOVIBE 1.1.1</a> (<a href="pikovibe-next/pikovibe.zip" download="pikovibe-1.1.1.zip">.zip</a>), <a href="looptron-next/looptron.wasm" download="looptron-1.1.1.wasm">LOOPTRON 1.1.1</a> (<a href="looptron-next/looptron.zip" download="looptron-1.1.1.zip">.zip</a>), which FMLOOP replaced.</p>
 </section>
 
