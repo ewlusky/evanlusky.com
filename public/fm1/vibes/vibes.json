@@ -51,10 +51,10 @@
     },
     "fmloop-test": {
       "name": "FMLOOP",
-      "version": "2.10.0",
+      "version": "2.10.1",
       "updated": "2026-12-22",
-      "wasmBytes": 1473392,
-      "zipBytes": 593880
+      "wasmBytes": 1499153,
+      "zipBytes": 604778
     },
     "fingerpaint-test": {
       "name": "FINGERPAINT",
