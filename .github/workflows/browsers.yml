@@ -10,9 +10,6 @@ on:
         description: Also on a Mac (it can wait long for one)
         type: boolean
         default: false
-  push:
-    branches: ['ewl/**']
-    paths: ['.github/workflows/browsers.yml', 'tools/browsers/**']
 permissions:
   contents: read
 concurrency:
@@ -53,7 +50,7 @@ jobs:
         if: always()
         run: for f in /tmp/shots/*.jpg; do [ -f "$f" ] || continue; echo "@@FILE $(basename "$f") $(wc -c < "$f")"; base64 -w 0 "$f"; echo; echo "@@END"; done
   mac:
-    if: github.event_name == 'push' || inputs.mac
+    if: inputs.mac
     runs-on: macos-15
     timeout-minutes: 25
     strategy:
