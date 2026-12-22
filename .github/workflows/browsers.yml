@@ -1,11 +1,17 @@
-# The three Vibes and this site's FM-1 pages in the browsers visitors use: Safari's engine on a Mac (as a Mac, an
-# iPhone and an iPad ask for the page), and Firefox. It opens the live Playground and the live site, so it is started by
-# hand (Actions, browsers, Run workflow) and never holds up a pull request. tools/browsers/vibes.mjs says what it asks.
+# The three Vibes and this site's FM-1 pages in the engines of the browsers visitors use: Safari's (WebKit, asked for as
+# a Mac, an iPhone and an iPad) and Firefox's. It opens the live Playground and the live site, so it is started by hand
+# (Actions, browsers, Run workflow) and never holds up a pull request. "mac" adds Safari's engine on a real Mac, whose
+# videos and sound are Apple's own; those machines are often busy. What it asks: tools/browsers/vibes.mjs.
 name: browsers
 on:
   workflow_dispatch:
+    inputs:
+      mac:
+        description: Also on a Mac (it can wait long for one)
+        type: boolean
+        default: false
   push:
-    branches: ['ewl/**', 'claude/**']
+    branches: ['ewl/**']
     paths: ['.github/workflows/browsers.yml', 'tools/browsers/**']
 permissions:
   contents: read
@@ -13,7 +19,41 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 jobs:
-  safari:
+  linux:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { browser: firefox, part: '' }
+          - { browser: webkit, part: pikovibe }
+          - { browser: webkit, part: fmloop }
+          - { browser: webkit, part: fingerpaint }
+          - { browser: webkit, part: other }
+          - { browser: webkit, part: site }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Playwright's ${{ matrix.browser }}, and a sound card that is none
+        run: |
+          npm i --no-save --no-package-lock --ignore-scripts playwright@1.63.0
+          npx playwright install --with-deps ${{ matrix.browser }}
+          sudo apt-get install -y -qq pulseaudio > /dev/null
+          pulseaudio --start --exit-idle-time=-1 && pactl load-module module-null-sink sink_name=none && pactl set-default-sink none
+      - name: ${{ matrix.browser }} ${{ matrix.part }}
+        env:
+          BROWSER: ${{ matrix.browser }}
+          OUT: /tmp/shots
+          ONLY: ${{ matrix.part }}
+        run: node tools/browsers/vibes.mjs
+      - name: The pictures, into the log (base64)
+        if: always()
+        run: for f in /tmp/shots/*.jpg; do [ -f "$f" ] || continue; echo "@@FILE $(basename "$f") $(wc -c < "$f")"; base64 -w 0 "$f"; echo; echo "@@END"; done
+  mac:
+    if: github.event_name == 'push' || inputs.mac
     runs-on: macos-15
     timeout-minutes: 25
     strategy:
@@ -45,25 +85,3 @@ jobs:
       - name: The pictures, into the log (base64)
         if: always()
         run: for f in /tmp/shots/*.jpg; do [ -f "$f" ] || continue; echo "@@FILE $(basename "$f") $(wc -c < "$f" | tr -d ' ')"; base64 -i "$f"; echo "@@END"; done
-  firefox:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 25
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-      - name: Playwright's Firefox, and a sound card that is none
-        run: |
-          npm i --no-save --no-package-lock --ignore-scripts playwright@1.63.0
-          npx playwright install --with-deps firefox
-          sudo apt-get install -y -qq pulseaudio > /dev/null
-          pulseaudio --start --exit-idle-time=-1 && pactl load-module module-null-sink sink_name=none && pactl set-default-sink none
-      - name: Everything in Firefox
-        env:
-          BROWSER: firefox
-          OUT: /tmp/shots
-        run: node tools/browsers/vibes.mjs
-      - name: The pictures, into the log (base64)
-        if: always()
-        run: for f in /tmp/shots/*.jpg; do [ -f "$f" ] || continue; echo "@@FILE $(basename "$f") $(wc -c < "$f")"; base64 -w 0 "$f"; echo; echo "@@END"; done

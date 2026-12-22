@@ -2,13 +2,15 @@
 // engine (WebKit), Firefox's or Chrome's. It presses PLAY, listens at the page's own output, presses STOP, and takes a
 // picture. Nothing is sent anywhere; the Playground's visitor count is left alone.
 //
-//   BROWSER=webkit|firefox|chromium  OUT=folder  [ONLY=text]  node tools/browsers/vibes.mjs
+//   BROWSER=webkit|firefox|chromium  OUT=folder  [ONLY=text]  [SITE=address]  node tools/browsers/vibes.mjs
 //
+// It needs Playwright (npm i --no-save playwright) and the engine asked for (npx playwright install webkit); on GitHub
+// .github/workflows/browsers.yml does it all.
 // One line of JSON a case; exit code 1 when a page has an error, stays silent after PLAY or goes on after STOP.
 // SPDX-License-Identifier: MIT - Copyright (c) 2026 Evan (ewlusky).
 import * as pw from 'playwright';
 import { readFileSync, mkdirSync, existsSync } from 'node:fs';
-const kind = process.env.BROWSER || 'chromium', OUT = process.env.OUT || '/tmp/browsers', ONLY = process.env.ONLY || '';
+const kind = process.env.BROWSER || 'chromium', OUT = process.env.OUT || '/tmp/browsers', ONLY = process.env.ONLY || '', SITE = process.env.SITE || 'https://evanlusky.com';
 const HERE = new URL('../../public/fm1/vibes/', import.meta.url);
 mkdirSync(OUT, { recursive: true });
 const DEV = { desktop: { viewport: { width: 1440, height: 900 } }, iphone: pw.devices['iPhone 13'], sideways: pw.devices['iPhone 13 landscape'], ipad: pw.devices['iPad Pro 11'] };
@@ -23,7 +25,7 @@ for (const [fw, id] of Object.entries(VIBES)) for (const test of [false, true]) 
 }
 // two Vibes of other makers beside them: what this machine does to anybody's sound
 for (const fw of ['echofield-vibe', 'obervave']) cases.push({ name: `other-${fw}-desktop`, fw, d: 'desktop', url: `https://play.thefirmwarehub.com/?fw=${fw}&stage=0`, other: true });
-for (const p of ['vibes', 'native']) for (const d of phones ? ['desktop', 'iphone', 'sideways', 'ipad'] : ['desktop']) cases.push({ name: `site-${p}-${d}`, site: true, d, url: `https://evanlusky.com/fm1/${p}/` });
+for (const p of ['vibes', 'native']) for (const d of phones ? ['desktop', 'iphone', 'sideways', 'ipad'] : ['desktop']) cases.push({ name: `site-${p}-${d}`, site: true, d, url: `${SITE}/fm1/${p}/` });
 
 const browser = await pw[kind].launch(kind === 'chromium' ? { args: ['--autoplay-policy=document-user-activation-required'] } : kind === 'firefox' ? { firefoxUserPrefs: { 'media.autoplay.default': 1 } } : {});
 console.log(`${kind} ${browser.version()}`);
@@ -78,7 +80,8 @@ async function play(page, c, o) {
   const touch = c.d !== 'desktop';
   const press = async (l) => {
     if (c.stage) {
-      const b = await page.locator('#stagebox canvas').first().boundingBox(), x = b.x + 545 * b.width / 960, y = b.y + 456 * b.height / 540;
+      // (PIKOVIBE's PLAY on its 960 x 540 stage: the listed version has it elsewhere than the test build)
+      const b = await page.locator('#stagebox canvas').first().boundingBox(), x = b.x + (c.test ? 545 : 603) * b.width / 960, y = b.y + 456 * b.height / 540;
       if (l === 'STOP') { await page.keyboard.press('Space').catch(() => {}); return; }
       if (touch) await page.touchscreen.tap(x, y); else { await page.mouse.move(x, y); await page.mouse.down(); await page.waitForTimeout(60); await page.mouse.up(); }
       return;
@@ -116,7 +119,7 @@ async function site(page, c, o) {
     for (const v of document.querySelectorAll('video')) {
       v.scrollIntoView({ block: 'center' }); v.muted = true; let err = '';
       try { await Promise.race([v.play(), new Promise((_, n) => setTimeout(() => n(new Error('play() did not answer in 12 s')), 12000))]); } catch (e) { err = String(e.message || e).slice(0, 100); }
-      await new Promise((r) => setTimeout(r, 1500));
+      for (let i = 0; i < 40 && !err && !(v.currentTime > 0.5); i++) await new Promise((r) => setTimeout(r, 250));   // (it loads first)
       out.push({ src: (v.currentSrc || v.src).split('/').slice(-2).join('/'), w: v.videoWidth, s: Math.round(v.duration), at: +v.currentTime.toFixed(1), err: err || (v.error && v.error.code) || undefined });
       v.pause();
     }
