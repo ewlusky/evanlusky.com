@@ -11,7 +11,7 @@ Read this first. Rewrite it before you stop: it is the state, not a diary. Keep 
 
 - The Vibes page carries FMLOOP 2.10.2, PIKOVIBE 2.7.3 and FINGERPAINT 1.9.3, each with its video of under a minute. All
   three are released on GitHub (22 December: pikovibe v2.7.3, megamloop fmloop-v2.10.2, fingerpaint v1.9.3; fingerpaint
-  v1.9.4 of that night carries the same two VIBE files).
+  v1.9.4 and megamloop fmloop-v2.10.3 of that night carry the same VIBE files).
 - A newer build to try gets a second card (`node tools/fm1-vibe.mjs ID FOLDER --slot ID-test`, and the card by hand);
   `node tools/fm1-vibe.mjs --remove ID-test` takes it away again. There is none now.
 - `tools/browsers/vibes.mjs` with `.github/workflows/browsers.yml` (Actions, browsers, Run workflow) opens the live
@@ -26,9 +26,9 @@ Read this first. Rewrite it before you stop: it is the state, not a diary. Keep 
   silent run on a real FM-1, and released on GitHub that night on the owner's yes (fingerpaint v1.9.4, with the VIBE's
   1.9.3 files unchanged). The card links to that release, and 1.7 stays here among the older downloads. FMLOOP 2.6 (four more drum kits on top of 2.5.2's repairs:
   STOP is silence whatever is locked) is megamloop's package ca2ced81, put here on the evening of 22 December after
-  its silent run; 2.5.2 (69cae358, same evening) stays among the older downloads. Its GitHub release waits for the
-  owner's yes (it would be fmloop-v2.10.3 with the VIBE's 2.10.2 files), and until then megamloop's newest release
-  (fmloop-v2.10.2) still carries 2.5.1. All three ran silent on
+  its silent run; 2.5.2 (69cae358, same evening) stays among the older downloads. It was released on GitHub that night on the
+  owner's yes (megamloop fmloop-v2.10.3, with the VIBE's 2.10.2 files unchanged; the release's file is the one here,
+  by its hash). All three ran silent on
   a real FM-1 on 22 December and passed; nobody has listened to them there.
 - PIKOVIBE's FM-1 firmware has repairs in its sources that no package carries yet (its README's section "Since ...").
   Its package here stays the tested one until a new version has its own number and a silent run on a real FM-1.
