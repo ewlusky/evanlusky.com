@@ -30,9 +30,10 @@ Read this first. Rewrite it before you stop: it is the state, not a diary. Keep 
   owner's yes (megamloop fmloop-v2.10.3, with the VIBE's 2.10.2 files unchanged; the release's file is the one here,
   by its hash). Both ran silent on
   a real FM-1 on 22 December and passed; nobody has listened to them there.
-- PIKOVIBE FM-1 4.5 (with the repairs that waited in its sources) has the card since 23 December and is not yet
-  released on GitHub: the card says so, and 4.4, the file of the release of 22 December, stays among the older
-  downloads. Its package and its .rfm1 are the build of ewlusky/pikovibe's main fa33e54 (GitHub's own build). That
+- PIKOVIBE FM-1 4.5 (with the repairs that waited in its sources) has the card and is on GitHub since 23 December,
+  on the owner's yes (pikovibe v2.7.4, with the VIBE's 2.7.3 files unchanged; the release's files are the ones here,
+  by their hashes): the card links to it, and 4.4 stays among the older downloads. Its package and its .rfm1 are the
+  build of ewlusky/pikovibe's main fa33e54 (GitHub's own build). That
   build ran silent on a real FM-1 on 23 December, the third run of 4.5 that day: 49 of 49 checks; under a clock from
   a computer REC made its loop at 120, after changes to 126 and 174 and after the clock's STOP; no block late, the
   longest at 56 % of its time. The kit page and its kits

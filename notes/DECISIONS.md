@@ -3,6 +3,12 @@
 Newest first. One entry a decision: the date, what was decided, why, and who decided. An entry is never rewritten:
 a decision that changes gets a new entry that names the old one.
 
+## 2026-12-23: PIKOVIBE FM-1 4.5 is on GitHub as pikovibe v2.7.4
+The owner said yes on a card that asked about this release by name. The release carries the VIBE's 2.7.3 files
+unchanged beside the FM-1 package and its .rfm1, because the Hub reads only a repository's newest release. The card
+here links to it now (it took the card first: see "PIKOVIBE FM-1 4.5 takes the card before its GitHub release").
+Decided by the owner.
+
 ## 2026-12-23: PIKOVIBE's card says that an install costs FINGERPAINT its kept loops and AFTERGLOW its bank
 FINGERPAINT's and AFTERGLOW's cards said it already; PIKOVIBE's card and the question before its install named only
 FMLOOP's song. The sources say why: PIKOVIBE's image reaches to 0xD4D58 in the flash, FINGERPAINT keeps its two copies
