@@ -19,10 +19,14 @@ Read this first. Rewrite it before you stop: it is the state, not a diary. Keep 
   but for FINGERPAINT's page, which that engine closed in 2 of its first 6 visits. A run made to count it (12 visits each
   as a Mac and as an iPhone) closed none, FMLOOP's and PIKOVIBE's neither: taken for chance. No Mac of GitHub's came free
   for our pages that day (one job got one: two other Vibes ran there); nobody has tried a real iPhone.
-- The FM-1 page carries FMLOOP 2.5.1, FINGERPAINT 1.7 and PIKOVIBE 4.4, the files of the same three releases. All three ran
-  silent on a real FM-1 on 22 December and passed; nobody has listened to them there.
-- The three FM-1 firmwares have repairs in their sources that no package carries yet (each README's section "Since ...").
-  The packages here stay the tested ones until a new version has its own number and a silent run on a real FM-1.
+- The FM-1 page carries FMLOOP 2.5.2, FINGERPAINT 1.7 and PIKOVIBE 4.4. FINGERPAINT's and PIKOVIBE's are the files of
+  the releases of 22 December. FMLOOP 2.5.2 (2.5.1 with its repairs: STOP is silence whatever is locked) is megamloop's
+  package 69cae358, put here on the evening of 22 December after its silent run; its GitHub release waits for the
+  owner's yes, and until then megamloop's newest release (fmloop-v2.10.2) still carries 2.5.1. All three ran silent on
+  a real FM-1 on 22 December and passed; nobody has listened to them there.
+- FINGERPAINT's and PIKOVIBE's FM-1 firmwares have repairs in their sources that no package carries yet (each README's
+  section "Since ..."). Their packages here stay the tested ones until a new version has its own number and a silent
+  run on a real FM-1.
 
 ## Next
 1. `test/test_pages.py`: every page (`index.html`, `arcade.html` and each `*.html` in `public/`) says its language, has a
