@@ -28,6 +28,9 @@ Read this first. Rewrite it before you stop: it is the state, not a diary. Keep 
   section "Since ..."). Their packages here stay the tested ones until a new version has its own number and a silent
   run on a real FM-1.
 
+- The iPad pages carry ATELIER 0.3.6 and AFTERGLOW for iPad 0.3.2 (22 December: nineteen scales).
+  They come from ewlusky/afterglow, `ipad/`, main; nobody has tried these two versions on a real iPad.
+
 ## Next
 1. `test/test_pages.py`: every page (`index.html`, `arcade.html` and each `*.html` in `public/`) says its language, has a
    viewport and a title that no other page has, and uses no `id` twice. A page without a description is not a fault: the
