@@ -19,14 +19,16 @@ Read this first. Rewrite it before you stop: it is the state, not a diary. Keep 
   but for FINGERPAINT's page, which that engine closed in 2 of its first 6 visits. A run made to count it (12 visits each
   as a Mac and as an iPhone) closed none, FMLOOP's and PIKOVIBE's neither: taken for chance. No Mac of GitHub's came free
   for our pages that day (one job got one: two other Vibes ran there); nobody has tried a real iPhone.
-- The FM-1 page carries FMLOOP 2.5.2, FINGERPAINT 1.7.1 and PIKOVIBE 4.4. PIKOVIBE's is the file of the release of
+- The FM-1 page carries FMLOOP 2.6, FINGERPAINT 1.7.1 and PIKOVIBE 4.4. PIKOVIBE's is the file of the release of
   22 December. FINGERPAINT 1.7.1 (1.7 with seven repairs: kept loops of unequal length come back, PLAY stops a painted
   field) is fingerpaint's package 51327e8f, put here on the evening of 22 December after its own
   silent run on a real FM-1; its GitHub release waits for the owner's yes (it would be v1.9.4 with the VIBE's 1.9.3
   files), and until then fingerpaint's newest release (v1.9.3) still carries 1.7, which stays here among the older
-  downloads. Once it is out, the card's "not on GitHub yet" becomes the link. FMLOOP 2.5.2 (2.5.1 with its repairs: STOP is silence whatever is locked) is megamloop's
-  package 69cae358, put here on the evening of 22 December after its silent run; its GitHub release waits for the
-  owner's yes, and until then megamloop's newest release (fmloop-v2.10.2) still carries 2.5.1. All three ran silent on
+  downloads. Once it is out, the card's "not on GitHub yet" becomes the link. FMLOOP 2.6 (four more drum kits on top of 2.5.2's repairs:
+  STOP is silence whatever is locked) is megamloop's package ca2ced81, put here on the evening of 22 December after
+  its silent run; 2.5.2 (69cae358, same evening) stays among the older downloads. Its GitHub release waits for the
+  owner's yes (it would be fmloop-v2.10.3 with the VIBE's 2.10.2 files), and until then megamloop's newest release
+  (fmloop-v2.10.2) still carries 2.5.1. All three ran silent on
   a real FM-1 on 22 December and passed; nobody has listened to them there.
 - PIKOVIBE's FM-1 firmware has repairs in its sources that no package carries yet (its README's section "Since ...").
   Its package here stays the tested one until a new version has its own number and a silent run on a real FM-1.
