@@ -33,14 +33,16 @@ Read this first. Rewrite it before you stop: it is the state, not a diary. Keep 
 - PIKOVIBE FM-1 4.5 (with the repairs that waited in its sources) has the card since 23 December and is not yet
   released on GitHub: the card says so, and 4.4, the file of the release of 22 December, stays among the older
   downloads. Its package and its .rfm1 are the build of ewlusky/pikovibe's main fa33e54 (GitHub's own build). That
-  build has not run on a real FM-1 yet: it is the second run's build with one fault mended (the tape under a MIDI
-  clock), and its own short silent run is owed and then told on the card. The kit page and its kits
+  build ran silent on a real FM-1 on 23 December, the third run of 4.5 that day: 49 of 49 checks; under a clock from
+  a computer REC made its loop at 120, after changes to 126 and 174 and after the clock's STOP; no block late, the
+  longest at 56 % of its time. The kit page and its kits
   (`index.json`, four .pvu) in `public/fm1/native/pikovibe/` are ewlusky/pikovibe's `fm1/tools/yours.html` and
-  `fm1/kits/` files byte for byte: change them there (`fm1/tools/kitlib.py check FOLDER`). 4.5 ran silent on a real
-  FM-1 twice on 23 December: an early build (129 of 130 checks), then a build with the block's code in RAM beside one
+  `fm1/kits/` files byte for byte: change them there (`fm1/tools/kitlib.py check FOLDER`). Two runs came before it that
+  day: an early build (129 of 130 checks), then a build with the block's code in RAM beside one
   without (157 of 159 and 103 of 103; no block late, the longest at 59 % of its time against 73 %). The card names the
-  two checks that did not pass; one was that fault. Not in those runs: the kit page in a
-  browser (the kits and the scenes went to the FM-1 from a command line). Not tried: the .rfm1 in the RemoteFM1 app.
+  two checks that did not pass; one was the fault this build mends (under a MIDI clock REC only armed the tape). Not
+  in any run: the kit page in a browser (the kits and the scenes went to the FM-1 from a command line), and a clock
+  from a sequencer or a DAW. Not tried: the .rfm1 in the RemoteFM1 app.
 
 - The iPad pages carry ATELIER 0.3.6 and AFTERGLOW for iPad 0.3.2 (22 December: nineteen scales).
   They come from ewlusky/afterglow, `ipad/`, main; nobody has tried these two versions on a real iPad.

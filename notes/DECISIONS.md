@@ -6,8 +6,8 @@ a decision that changes gets a new entry that names the old one.
 ## 2026-12-23: PIKOVIBE FM-1 4.5 takes the card before its GitHub release
 4.5 carries the repairs that waited in PIKOVIBE's sources since 4.4 and what was built after it (ready-made kits, the
 saves on a computer, the block's code in RAM), and whoever installs from this page should get them. It passed the
-bench and the simulator, and its builds ran silent on a real FM-1 twice; the card says what those runs were of, what
-they found and what is still owed. The card says that GitHub's release is still 4.4 until the owner says yes to
+bench and the simulator, and its builds ran silent on a real FM-1 three times, the last the package itself; the card says what those runs
+were of, what they found and what they did not try. The card says that GitHub's release is still 4.4 until the owner says yes to
 publishing, and 4.4 stays among the older downloads. The same way FINGERPAINT 1.7.1 went on 22 December. Decided by the
 lead model.
 
