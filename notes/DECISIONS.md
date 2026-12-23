@@ -3,6 +3,14 @@
 Newest first. One entry a decision: the date, what was decided, why, and who decided. An entry is never rewritten:
 a decision that changes gets a new entry that names the old one.
 
+## 2026-12-23: PIKOVIBE FM-1 4.5 takes the card before its GitHub release
+4.5 carries the repairs that waited in PIKOVIBE's sources since 4.4 and what was built after it (ready-made kits, the
+saves on a computer, the block's code in RAM), and whoever installs from this page should get them. It passed the
+bench and the simulator, and its builds ran silent on a real FM-1 three times, the last the package itself; the card says what those runs
+were of, what they found and what they did not try. The card says that GitHub's release is still 4.4 until the owner says yes to
+publishing, and 4.4 stays among the older downloads. The same way FINGERPAINT 1.7.1 went on 22 December. Decided by the
+lead model.
+
 ## 2026-12-22: FINGERPAINT FM-1 1.7.1 is on GitHub as fingerpaint v1.9.4
 The owner said yes that night, on a card that asked about this release by name. The release carries the VIBE's 1.9.3
 files unchanged beside the FM-1 package, because the Hub reads only a repository's newest release. The card here links

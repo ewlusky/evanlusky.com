@@ -2,12 +2,12 @@
   "firmwares": {
     "pikovibe": {
       "name": "PIKOVIBE FM-1",
-      "version": "4.4",
-      "file": "pikovibe-fm1-4.4.fwsc",
+      "version": "4.5",
+      "file": "pikovibe-fm1-4.5.fwsc",
       "bytes": 915921,
-      "sha256": "de8cc86d4b5973603a698f995230ef130bd4c5a324afe264ff8b47c0636f0021",
-      "identity": "FM-1_951040400",
-      "updated": "2026-12-22"
+      "sha256": "d956471badb2841c4eddc53369496e3eb001ee8b6fa3a61bf1ebaf84d64429e6",
+      "identity": "FM-1_951040500",
+      "updated": "2026-12-23"
     },
     "looptron": {
       "name": "LOOPTRON FM-1",
