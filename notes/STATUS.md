@@ -43,6 +43,9 @@ Read this first. Rewrite it before you stop: it is the state, not a diary. Keep 
   two checks that did not pass; one was the fault this build mends (under a MIDI clock REC only armed the tape). Not
   in any run: the kit page in a browser (the kits and the scenes went to the FM-1 from a command line), and a clock
   from a sequencer or a DAW. Not tried: the .rfm1 in the RemoteFM1 app.
+  The card and the question before the install say what an install costs another firmware on the same FM-1: a song
+  FMLOOP saved, the loops FINGERPAINT kept, a sample bank written for AFTERGLOW, and (once a scene is saved)
+  FINGERPAINT's settings.
 
 - The iPad pages carry ATELIER 0.3.6 and AFTERGLOW for iPad 0.3.2 (22 December: nineteen scales).
   They come from ewlusky/afterglow, `ipad/`, main; nobody has tried these two versions on a real iPad.
