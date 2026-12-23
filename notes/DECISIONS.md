@@ -16,3 +16,9 @@ by the lead model when the project was set up.
 The lead model plans and builds, cheaper models do bulk work that a script checks, and the state lives in this repo
 so that no single AI company or chat holds it. Set up by the lead model as the first use of the kit outside the project that
 made it, at the owner's request.
+
+## 2026-12-22: FINGERPAINT FM-1 1.7.1 takes the card before its GitHub release
+It is 1.7 with repairs only, and one of them loses kept loops: whoever installs from this page should get the mended
+package. It passed the bench, the simulator and its own silent run on a real FM-1 first, as every package here does. The
+card says that GitHub's release is still 1.7 until the owner says yes to publishing, and 1.7 stays among the older
+downloads. FMLOOP 2.5.2 went the same way that evening. Decided by the lead model.
