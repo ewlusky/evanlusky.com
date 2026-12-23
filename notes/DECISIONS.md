@@ -3,6 +3,15 @@
 Newest first. One entry a decision: the date, what was decided, why, and who decided. An entry is never rewritten:
 a decision that changes gets a new entry that names the old one.
 
+## 2026-12-23: PIKOVIBE's card says that an install costs FINGERPAINT its kept loops and AFTERGLOW its bank
+FINGERPAINT's and AFTERGLOW's cards said it already; PIKOVIBE's card and the question before its install named only
+FMLOOP's song. The sources say why: PIKOVIBE's image reaches to 0xD4D58 in the flash, FINGERPAINT keeps its two copies
+of the loops at 0xB3000 and 0xC7000, and a scene saved in PIKOVIBE is written where FINGERPAINT keeps its settings. On
+a real FM-1 what FINGERPAINT had kept (16 bytes, with no loop in it) read 0 bytes after the PIKOVIBE installs of 23
+December. That AFTERGLOW's bank goes is taken from AFTERGLOW's own card, not looked up in its sources. Whoever installs
+should read it on the card they install from, with the way to save the song and the loops first. Decided by the lead
+model.
+
 ## 2026-12-23: PIKOVIBE FM-1 4.5 takes the card before its GitHub release
 4.5 carries the repairs that waited in PIKOVIBE's sources since 4.4 and what was built after it (ready-made kits, the
 saves on a computer, the block's code in RAM), and whoever installs from this page should get them. It passed the
