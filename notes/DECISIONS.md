@@ -3,6 +3,12 @@
 Newest first. One entry a decision: the date, what was decided, why, and who decided. An entry is never rewritten:
 a decision that changes gets a new entry that names the old one.
 
+## 2026-12-22: FINGERPAINT FM-1 1.7.1 is on GitHub as fingerpaint v1.9.4
+The owner said yes that night, on a card that asked about this release by name. The release carries the VIBE's 1.9.3
+files unchanged beside the FM-1 package, because the Hub reads only a repository's newest release. The card here links
+to it now (it took the card first: see "FINGERPAINT FM-1 1.7.1 takes the card before its GitHub release"). Decided by
+the owner.
+
 ## 2026-12-22: test builds of the Vibes stand on the Vibes page, in a section of their own
 So the owner can try one from any device before it is released, and nobody takes it for the version in the contest. A test
 build never takes the main card's place: that card carries what is released or about to be. Decided by the lead model.
