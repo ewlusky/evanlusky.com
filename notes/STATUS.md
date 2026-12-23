@@ -30,16 +30,17 @@ Read this first. Rewrite it before you stop: it is the state, not a diary. Keep 
   owner's yes (megamloop fmloop-v2.10.3, with the VIBE's 2.10.2 files unchanged; the release's file is the one here,
   by its hash). Both ran silent on
   a real FM-1 on 22 December and passed; nobody has listened to them there.
-- PIKOVIBE FM-1 4.5 has the card since 23 December (four ready-made kits for kit 10, kit 10 and the scenes kept on a
-  computer and the scenes put back, ROLL's characters, an .rfm1, the block's code in RAM). It is not yet released on
-  GitHub; 4.4, the file of the release of 22 December, stays among the older downloads. The repairs its README listed
-  as "Since 4.4 (in the sources; no package yet)" are in 4.5's change list and in this package: STOP is silence
-  whatever is locked, the tape's loop in step after PLAY and RESET, RESAMPLE keeps no silent loop. The kit page and
-  `kits/` in `public/fm1/native/pikovibe/` are ewlusky/pikovibe's `fm1/tools/yours.html` and `fm1/kits/` byte for
-  byte: change them there (`fm1/tools/kitlib.py check FOLDER` holds the kits to their index). 4.5 ran silent on a real
+- PIKOVIBE FM-1 4.5 (with the repairs that waited in its sources) has the card since 23 December and is not yet
+  released on GitHub: the card says so, and 4.4, the file of the release of 22 December, stays among the older
+  downloads. Its two package files are builds that the final ones replace under the same names (the .fwsc is the
+  second run's build, the .rfm1 is of the commit before it). Then: `node tools/fm1-native.mjs pikovibe FILE 4.5`
+  again, the .rfm1 copied over, and the final build's own silent run told on the card. The kit page and its kits
+  (`index.json`, four .pvu) in `public/fm1/native/pikovibe/` are ewlusky/pikovibe's `fm1/tools/yours.html` and
+  `fm1/kits/` files byte for byte: change them there (`fm1/tools/kitlib.py check FOLDER`). 4.5 ran silent on a real
   FM-1 twice on 23 December: an early build (129 of 130 checks), then a build with the block's code in RAM beside one
-  without (157 of 159 and 103 of 103; no block late, the longest at 59 % of its time against 73 %). Nobody has
-  listened to it there, and the .rfm1 has not been opened in the RemoteFM1 app.
+  without (157 of 159 and 103 of 103; no block late, the longest at 59 % of its time against 73 %). The card names one
+  of the two checks that did not pass: the other is still to be told there. Not in those runs: the kit page in a
+  browser (the kits and the scenes went to the FM-1 from a command line). Not tried: the .rfm1 in the RemoteFM1 app.
 
 - The iPad pages carry ATELIER 0.3.6 and AFTERGLOW for iPad 0.3.2 (22 December: nineteen scales).
   They come from ewlusky/afterglow, `ipad/`, main; nobody has tried these two versions on a real iPad.
