@@ -22,7 +22,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 SKELETON = HERE / "project"
-NAMES = {"gitignore": ".gitignore", "AGENTS.template.md": "AGENTS.md", "CLAUDE.template.md": "CLAUDE.md"}
+NAMES = {"gitignore": ".gitignore", "gitattributes": ".gitattributes", "AGENTS.template.md": "AGENTS.md", "CLAUDE.template.md": "CLAUDE.md"}
 ROLES = ("worker", "checker")   # what every project needs; other roles of the kit are taken on purpose
 OWN_CHECK = "python check.py"
 LEFT = "FILL IN"
@@ -39,6 +39,17 @@ def git(folder, *args):
 def kit_roles():
     all_roles = json.loads((HERE / "roles.json").read_text(encoding="utf-8"))
     return {k: v for k, v in all_roles.items() if k in ROLES or k == "providers"}
+
+
+def first_job_passed(folder):
+    """What this computer's ledger says. Another computer has another ledger, so the note it guards says "if"."""
+    ledger = Path(os.environ.get("HANDOFF_HOME", Path.home() / ".handoff")) / "ledger.jsonl"
+    top = git(folder, "rev-parse", "--show-toplevel").stdout.strip()
+    try:
+        rows = [json.loads(l) for l in ledger.read_text(encoding="utf-8").splitlines() if l.strip()]
+    except (OSError, ValueError):
+        return False
+    return any(r.get("job") == "first" and r.get("result") == "passed" and r.get("repo") == Path(top).name for r in rows)
 
 
 def need_kit():
@@ -100,13 +111,17 @@ def new(args):
     if git(folder, "rev-parse", "--git-dir").returncode:
         git(folder, "init", "-q", "-b", "main")
         wrote.append(".git (a new repository, nothing committed)")
+    clash = [p.relative_to(folder).as_posix() for p in folder.rglob("notes.py") if ".git" not in p.parts][:3]
     print("%s: %d written, %d left as they were" % (folder, len(wrote), len(kept)))
     for line in wrote:
         print("  new   " + line)
     for line in kept:
         print("  kept  " + line)
-    print("\nNext: fill in every line marked %s, write the first test, commit, then\n  python tools/handoff/start.py "
-          "doctor\nnotes/FIRST-MESSAGE.md has the owner's four steps for the Claude project." % LEFT)
+    if clash:
+        print("\nMind: %s and the folder notes/ share a name, and Python finds one where it wants the other. Rename "
+              "the module." % ", ".join(clash))
+    print("\nNext: fill in every line marked %s, write the first test, commit, send jobs/first.md, then\n  python "
+          "tools/handoff/start.py doctor\nnotes/FIRST-MESSAGE.md has the owner's four steps for the Claude project." % LEFT)
     return 0
 
 
@@ -135,7 +150,7 @@ def doctor(args):
                 "CLAUDE.md has to begin with the line @AGENTS.md, or the two files drift apart")
         long = len(rules.splitlines())
         say(long <= 200, "%s is %d lines" % (rules_name, long), "keep it under 200: it goes along with every job")
-    todo = ["%s (%d)" % (n, t.count(LEFT)) for n in ("AGENTS.md", "notes/STATUS.md", "notes/FIRST-MESSAGE.md")
+    todo = ["%s (%d)" % (n, t.count(LEFT)) for n in ("AGENTS.md", "notes/STATUS.md", "notes/FIRST-MESSAGE.md", "jobs/first.md")
             for t in [text(n)] if t and LEFT in t]
     say(not todo, "nothing left to fill in", "still marked %s: %s" % (LEFT, ", ".join(todo)))
     for name, why in (("notes/STATUS.md", "where the work stands"), ("notes/DECISIONS.md", "what was decided and why"),
@@ -171,6 +186,9 @@ def doctor(args):
             tail = " | ".join((p.stdout + p.stderr).strip().splitlines()[-2:])
             say(p.returncode == 0, "the check passes: " + check if p.returncode == 0 else "the check",
                 "`%s` ended with code %d: %s" % (check, p.returncode, tail))
+            if p.returncode and text("jobs/first.md") is not None and not first_job_passed(folder):
+                say(None, "if the first job has not been sent yet, a failing check is as it should be: send it (python "
+                          "tools/handoff/handoff.py run jobs/first.md), commit what it made, and run doctor again")
         except subprocess.TimeoutExpired:
             say(False, "the check", "`%s` was still running after 15 minutes" % check)
     exe = shutil.which("opencode")
