@@ -10,10 +10,9 @@ Read this first. Rewrite it before you stop: it is the state, not a diary. Keep 
   V4.1 Flash wrote it from `jobs/links.md`. Tried on this site too: each of its 142 links broken one at a time, all found.
 
 - The Vibes page carries FMLOOP 2.10.4, PIKOVIBE 2.7.3 and FINGERPAINT 1.9.3, each with its video of under a minute.
-  PIKOVIBE's and FINGERPAINT's are the files of their newest releases on GitHub (pikovibe v2.7.4, fingerpaint v1.9.4).
-  FMLOOP 2.10.4 (26 December: a part that improvises plays only steps the player played) is built from megamloop's pull
-  request 92 and waits for the owner's yes as the release fmloop-v2.10.4. The newest release, fmloop-v2.10.3, carries
-  the VIBE's 2.10.2, and the Playground plays that one until then.
+  They are the files of their newest releases on GitHub: megamloop fmloop-v2.10.4 (26 December, on the owner's yes; a
+  part that improvises plays only steps the player played), pikovibe v2.7.4 and fingerpaint v1.9.4 (23 December).
+  FMLOOP's FM-1 edition 2.6 does not have that repair yet: it comes with the next FM-1 package.
 - A newer build to try gets a second card (`node tools/fm1-vibe.mjs ID FOLDER --slot ID-test`, and the card by hand);
   `node tools/fm1-vibe.mjs --remove ID-test` takes it away again. There is none now.
 - `tools/browsers/vibes.mjs` with `.github/workflows/browsers.yml` (Actions, browsers, Run workflow) opens the live
