@@ -30,10 +30,10 @@
     },
     "fmloop": {
       "name": "FMLOOP",
-      "version": "2.10.2",
-      "updated": "2026-12-22",
-      "wasmBytes": 1503200,
-      "zipBytes": 606711
+      "version": "2.10.4",
+      "updated": "2026-12-26",
+      "wasmBytes": 1505885,
+      "zipBytes": 607680
     },
     "fingerpaint": {
       "name": "FINGERPAINT",
