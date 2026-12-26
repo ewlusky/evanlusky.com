@@ -3,6 +3,14 @@
 Newest first. One entry a decision: the date, what was decided, why, and who decided. An entry is never rewritten:
 a decision that changes gets a new entry that names the old one.
 
+## 2026-12-26: FMLOOP VIBE 2.10.4 is on GitHub as megamloop fmloop-v2.10.4
+The owner said yes on a card that asked about this release by name. A part that improvises joined notes that the player
+had never played in a row, against what the manual says; 2.10.4 mends it, and the Hub's contest, which takes entries until
+27 December, counts the last version. The release carries the FM-1 edition 2.6 unchanged beside the VIBE's files,
+because the Hub reads only a repository's newest release. The Vibes page had the same files some hours before the
+release: a tested repair, about to be released, may take the main card. Decided by the owner; the page first, by the
+lead model.
+
 ## 2026-12-23: PIKOVIBE FM-1 4.5 is on GitHub as pikovibe v2.7.4
 The owner said yes on a card that asked about this release by name. The release carries the VIBE's 2.7.3 files
 unchanged beside the FM-1 package and its .rfm1, because the Hub reads only a repository's newest release. The card
