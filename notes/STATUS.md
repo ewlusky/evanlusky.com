@@ -13,9 +13,9 @@ Read this first. Rewrite it before you stop: it is the state, not a diary. Keep 
   They are the files of their newest releases on GitHub: megamloop fmloop-v2.10.5 and fingerpaint v1.9.5 (27 December,
   published by the owner; both open on the big picture, with the sound unchanged) and pikovibe v2.7.4 (23 December).
   FMLOOP 2.10.4's repair (a part that improvises plays only steps the player played) is in it.
+  FMLOOP's FM-1 edition 2.6 does not have that repair yet: it comes with the next FM-1 package.
 - Above the three cards stands a line that asks for votes for FMLOOP in the Hub's VIBE Box Challenge. The vote closes on
   10 January 2027, 23:59 CET: take the line off after that.
-  FMLOOP's FM-1 edition 2.6 does not have that repair yet: it comes with the next FM-1 package.
 - A newer build to try gets a second card (`node tools/fm1-vibe.mjs ID FOLDER --slot ID-test`, and the card by hand);
   `node tools/fm1-vibe.mjs --remove ID-test` takes it away again. There is none now.
 - `tools/browsers/vibes.mjs` with `.github/workflows/browsers.yml` (Actions, browsers, Run workflow) opens the live
