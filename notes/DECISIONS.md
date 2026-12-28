@@ -3,6 +3,12 @@
 Newest first. One entry a decision: the date, what was decided, why, and who decided. An entry is never rewritten:
 a decision that changes gets a new entry that names the old one.
 
+## 2026-12-28: The Vibes page asks for votes for FMLOOP until 10 January
+The public vote of the Hub's VIBE Box Challenge is open, with three votes an account. The line names FMLOOP alone, because
+one person can win only one box and one ask is easier to follow than three. The page's builds of FMLOOP and FINGERPAINT
+became 2.10.5 and 1.9.5 with it, the files the owner released on GitHub on 27 December. Decided by the owner, who saw the
+line word for word.
+
 ## 2026-12-26: FMLOOP VIBE 2.10.4 is on GitHub as megamloop fmloop-v2.10.4
 The owner said yes on a card that asked about this release by name. A part that improvises joined notes that the player
 had never played in a row, against what the manual says; 2.10.4 mends it, and the Hub's contest, which takes entries until
