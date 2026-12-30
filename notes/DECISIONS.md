@@ -3,6 +3,15 @@
 Newest first. One entry a decision: the date, what was decided, why, and who decided. An entry is never rewritten:
 a decision that changes gets a new entry that names the old one.
 
+## 2026-12-29: FMLOOP FM-1 2.6.1 takes the card and is on GitHub as megamloop fmloop-v2.10.6
+The owner asked for it in the project's chat: "do the test for FMLOOP then merge and release". 2.6.1 is 2.6 with the
+repair of IMPROVISE that the VIBE edition has since 2.10.4, and it passed its run on a real FM-1 that evening. The
+release carries the VIBE's 2.10.5 files unchanged beside the FM-1 package, because the Hub reads only a repository's
+newest release. The card also names a limit the run showed and that is not mended: a loop filled almost to its 512
+notes with IMPROVISE at 10 makes blocks of sound late, and on the built-in speaker a late block comes at full level
+whatever MASTER says. The owner heard exactly that part of the run, so a test that can overload the FM-1 is run in the
+emulator only from now on. Decided by the owner (the release) and by the lead model (the card's words, the rule).
+
 ## 2026-12-28: The Vibes page asks for votes for FMLOOP until 10 January
 The public vote of the Hub's VIBE Box Challenge is open, with three votes an account. The line names FMLOOP alone, because
 one person can win only one box and one ask is easier to follow than three. The page's builds of FMLOOP and FINGERPAINT
